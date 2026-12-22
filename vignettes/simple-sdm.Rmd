@@ -162,7 +162,11 @@ Pass the same categorical layer names to both fitting and prediction.
 
 Here is a template for a CSV containing one species and a GeoTIFF with
 a categorical layer called `landuse`. Set `categories <- NULL` if every
-predictor is continuous.
+predictor is continuous. Check predictor ranges after reading the file.
+If you combine integer land-use codes and continuous data in one GeoTIFF,
+use a floating-point type such as `datatype = "FLT4S"` in `writeRaster()`
+to preserve fractional values. A layer that becomes constant can prevent
+the model from fitting.
 
 ```{r real-data, eval=FALSE}
 records <- read.csv("occurrences.csv")
@@ -171,6 +175,7 @@ records <- records[complete.cases(records[c("species", "decimalLongitude",
                                            "decimalLatitude")]), ]
 stopifnot(length(unique(records$species)) == 1L)
 layers <- "environment.tif"
+minmax(rast(layers), compute = TRUE)
 categories <- "landuse"
 set.seed(42)
 fit <- FitSpeciesModels(records, file = layers, categorical = categories)
