@@ -20,3 +20,10 @@ This function takes a data.table of Phylogenetic Diversity results and a path to
 It generates a \code{SpatRaster} object using the \code{terra} package, populates it with the Phylogenetic Diversity values,
 and writes the result out as a Cloud-Optimized GeoTIFF.
 }
+\examples{
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_pd(data.frame(cell = 1, Landuse = "meadow", PD = 1), f)
+}
+}

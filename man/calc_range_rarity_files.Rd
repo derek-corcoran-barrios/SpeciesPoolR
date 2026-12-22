@@ -60,3 +60,16 @@ weights, \code{output = "cell_contribution"} multiplies this value by cell area,
 so each species contributes a total of one across its baseline range. On an
 equal-area cell-count analysis, density and cell contribution are the same.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+paths <- stats::setNames(rep(NA_character_, 3), names(r))
+for (i in 1:3) {
+  paths[i] <- tempfile(fileext = ".tif")
+  terra::writeRaster(terra::subset(r, i), paths[i])
+}
+out <- tempfile(fileext = ".tif")
+w <- calc_range_weights_files(paths, r, unit = "cells", verbose = FALSE)
+calc_range_rarity_files(paths, w, r, out, verbose = FALSE)
+unlink(c(paths, out))
+}

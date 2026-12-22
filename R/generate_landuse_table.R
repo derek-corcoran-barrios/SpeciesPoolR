@@ -14,7 +14,7 @@
 #' HabSut <- system.file("ex/HabSut.tif", package = "SpeciesPoolR")
 #'
 #' # Use the function to get the data frame
-#' generate_landuse_table(path = HabSut)
+#' head(generate_landuse_table(path = HabSut))
 #'
 #' @export
 generate_landuse_table <- function(path) {
@@ -43,7 +43,7 @@ generate_landuse_table <- function(path) {
 #' HabSut <- system.file("ex/HabSut.tif", package = "SpeciesPoolR")
 #'
 #' # Use the function to generate and transform the land-use suitability table
-#' generate_long_landuse_table(path = HabSut)
+#' head(generate_long_landuse_table(path = HabSut))
 #'
 #' @export
 generate_long_landuse_table <- function(path) {
@@ -85,6 +85,12 @@ generate_long_landuse_table <- function(path) {
 #' @import data.table
 #'
 #' @export
+#' @examples
+#' make_final_presences(
+#'   data.frame(cell = 1:2, Habitat = c("forest", "meadow")),
+#'   data.frame(cell = 1:2, species = "A"),
+#'   data.frame(species = "A", Landuse = "meadow")
+#' )
 make_final_presences <- function(Long_LU_table, Long_Buffer_gbif, LookUpTable)
   {
   . <- cell <- Habitat <- Landuse <- Pres <- species <- NULL

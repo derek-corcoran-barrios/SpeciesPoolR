@@ -20,3 +20,10 @@ This function takes a data.table of rarity results and a path to a raster templa
 It generates a \code{SpatRaster} object using the \code{terra} package, populates it with the rarity values,
 and writes the result out as a Cloud-Optimized GeoTIFF.
 }
+\examples{
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_rarity(data.frame(cell = 1, Landuse = "meadow", Irr = 1), f)
+}
+}

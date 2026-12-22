@@ -23,6 +23,13 @@
 #' @importFrom terra rast vect crop mask is.factor as.factor
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' load_one_scenario(f)
+#' unlink(f)
 load_one_scenario <- function(path, crop_to = NULL, categorical = NULL) {
   r <- terra::rast(path)
 
@@ -69,6 +76,13 @@ load_one_scenario <- function(path, crop_to = NULL, categorical = NULL) {
 #' @importFrom purrr map
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' load_scenario_collection(c(first = f, second = f))
+#' unlink(f)
 load_scenario_collection <- function(files, crop_to = NULL, categorical = NULL) {
   scenarios <- purrr::map(files, load_one_scenario, crop_to = crop_to, categorical = categorical)
   terra::sprc(scenarios)
@@ -96,6 +110,13 @@ load_scenario_collection <- function(files, crop_to = NULL, categorical = NULL) 
 #' @importFrom purrr map
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' make_landuse_scenarios(f, 1, c(2, 3), c("wet", "dry"))
+#' unlink(f)
 make_landuse_scenarios <- function(file, old_value, new_value, name) {
   LU <- terra::rast(file)
 
@@ -131,6 +152,18 @@ make_landuse_scenarios <- function(file, old_value, new_value, name) {
 #' @importFrom purrr map
 #'
 #' @export
+#' @examples
+#' set.seed(17)
+#' training <- data.frame(species = "A", climate = seq_len(400) / 400,
+#'                        Pres = stats::rbinom(400, 1, 0.4))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 9, xmax = 12,
+#'                  ymin = 54, ymax = 57, vals = seq_len(400) / 400)
+#' names(r) <- "climate"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' scenarios <- load_scenario_collection(c(baseline = f))
+#' PredictScenarios(list(A = ModelSpecies(training)), scenarios)
+#' unlink(f)
 PredictScenarios <- function(Models, Scenarios, categorical = NULL) {
   scenario_list <- as.list(Scenarios)
 

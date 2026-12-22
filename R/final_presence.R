@@ -22,6 +22,10 @@
 #' @importFrom terra mask
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' mask_suitability(r, terra::ifel(r == 1, 1, NA))
 mask_suitability <- function(Model, Mask) {
   masked <- terra::mask(Model, Mask, updatevalue = 0)
   terra::mask(masked, Model)
@@ -48,6 +52,11 @@ mask_suitability <- function(Model, Mask) {
 #' @importFrom terra nlyr ifel
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' th <- data.frame(species = "A", Thres_95 = 0.5)
+#' threshold_suitability(r, th)
 threshold_suitability <- function(Model, Thresholds, threshold = "Thres_95") {
   if (!threshold %in% names(Thresholds) || anyDuplicated(Thresholds$species)) {
     stop("Supply one threshold per species.")
@@ -88,6 +97,13 @@ threshold_suitability <- function(Model, Thresholds, threshold = "Thres_95") {
 #' @importFrom purrr map map_chr
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' mask_suitability_stack(r, list(make_buffer(obs)))
 mask_suitability_stack <- function(Suitability, buffer) {
   buffer_by_species <- stats::setNames(
     buffer,
@@ -124,6 +140,14 @@ mask_suitability_stack <- function(Suitability, buffer) {
 #' @importFrom purrr map
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' scenarios <- terra::sprc(list(a = r, b = r))
+#' mask_suitability_scenarios(scenarios, list(make_buffer(obs)))
 mask_suitability_scenarios <- function(Suitability_scenarios, buffer) {
   results <- purrr::map(as.list(Suitability_scenarios), mask_suitability_stack, buffer = buffer)
   terra::sprc(results)
@@ -148,6 +172,12 @@ mask_suitability_scenarios <- function(Suitability_scenarios, buffer) {
 #' @importFrom purrr map
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' th <- data.frame(species = "A", Thres_95 = 0.5)
+#' scenarios <- terra::sprc(list(a = r, b = r))
+#' threshold_suitability_scenarios(scenarios, th)
 threshold_suitability_scenarios <- function(Masked_scenarios, Thresholds, threshold = "Thres_95") {
   results <- purrr::map(
     as.list(Masked_scenarios), threshold_suitability,

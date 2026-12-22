@@ -8,6 +8,13 @@
 #' @return The paths of the headerless CSV files, invisibly. Records are
 #'   appended to existing files for compatibility with batched workflows.
 #' @export
+#' @examples
+#' records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+#'                       Landuse = "meadow")
+#' folder <- tempfile()
+#' export_final_presences(records, folder)
+#' GetLandusePresences(folder, "meadow")
+#' unlink(folder, recursive = TRUE)
 export_final_presences <- function(DF, folder) {
   required <- c("cell", "species", "Landuse")
   if (!all(required %in% names(DF))) stop("Supply cell, species and Landuse.")

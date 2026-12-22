@@ -23,3 +23,10 @@ Writes one status record to a human-readable CSV file suitable for a
 \code{targets} target with \code{format = "file"}. Failed branches should return this
 marker path instead of returning a zero suitability raster.
 }
+\examples{
+record <- projection_status_record("A", "current", "model_failed")
+f <- tempfile(fileext = ".csv")
+write_projection_status(record, f)
+read_projection_status(f)
+unlink(f)
+}

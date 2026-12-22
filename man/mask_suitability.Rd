@@ -29,3 +29,8 @@ whether the input itself was already \code{NA} there -- so this re-masks
 against the original \code{Model} afterward to restore true \code{NA} wherever the
 environment itself had no data.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+mask_suitability(r, terra::ifel(r == 1, 1, NA))
+}

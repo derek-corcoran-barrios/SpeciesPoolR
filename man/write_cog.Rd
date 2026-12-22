@@ -17,3 +17,10 @@ Invisibly, a file-backed \code{SpatRaster}.
 \description{
 Writes a \code{SpatRaster} using GDAL's Cloud Optimized GeoTIFF driver.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+write_cog(r, f)
+unlink(f)
+}

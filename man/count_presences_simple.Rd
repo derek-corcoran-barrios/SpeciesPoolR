@@ -83,7 +83,7 @@ return possibly-incomplete counts, this raises an error asking you to
 increase \code{facet_limit}.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 f_species <- system.file("ex/Species_List.csv", package = "SpeciesPoolR")
 shp       <- system.file("ex/Aarhus.shp",      package = "SpeciesPoolR")
 sp        <- SpeciesPoolR::get_data(f_species)
@@ -95,8 +95,7 @@ out <- count_presences_simple(
   year    = c(1999, as.integer(format(Sys.Date(), "\%Y")))
 )
 head(out)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=count_presences_auth]{count_presences_auth()}}, \code{\link[=count_presences]{count_presences()}}, \code{\link[=wkt_rect_ccw]{wkt_rect_ccw()}}

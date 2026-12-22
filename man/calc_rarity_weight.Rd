@@ -19,3 +19,7 @@ Calculates rarity weights from species occurrence counts using
 \code{Rarity::rWeights()}. Purely tabular (no geometry involved), unchanged
 from the pre-\code{geotargets} version of this package.
 }
+\examples{
+counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+calc_rarity_weight(counts)
+}

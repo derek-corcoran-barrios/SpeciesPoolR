@@ -20,9 +20,7 @@ Richness_Rar
 A dataset containing species richness results along with associated Index of Relative Rarity (Irr) and land use information.
 }
 \examples{
-\dontrun{
   data(Richness_Rar)
   head(Richness_Rar)
-}
 }
 \keyword{datasets}

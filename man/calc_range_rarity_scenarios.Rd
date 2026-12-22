@@ -30,3 +30,9 @@ value under every scenario, so a scenario is rewarded when it creates or
 retains suitable habitat for species that were geographically restricted
 under the baseline.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+scenarios <- terra::sprc(list(a = r, b = r))
+calc_range_rarity_scenarios(scenarios, calc_range_weights(r), c("a", "b"))
+}

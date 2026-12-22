@@ -13,7 +13,11 @@
 #' @importFrom Rarity Irr
 #'
 #' @export
-
+#' @examples
+#' counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+#' records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+#'                       Landuse = "meadow")
+#' calc_rarity(records, calc_rarity_weight(counts))
 calc_rarity <- function(Fin, RW) {
   Pres <- species <- cell <- Landuse <- NULL
   Fin <- as.data.table(Fin)

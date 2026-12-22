@@ -5,18 +5,14 @@
 #' @param folder A character string specifying the path to the folder containing the land use data files.
 #' @param Landuse A character string specifying the land use type for which the presence data is to be read. The function assumes that the files are located in subdirectories named after the land use type within the specified folder.
 #' @return A data frame containing combined species presence data with columns `cell`, `species`, and `Landuse`.
-#' @examples
-#' \dontrun{
-#'   # Example usage:
-#'   folder <- system.file("ex/", package="SpeciesPoolR")
-#'   list.files(folder, pattern = ".zip")
-#'   Landuse <- "ForestDryPoor"
-#'   presences <- GetLandusePresences(folder, Landuse)
-#'   head(presences)
-#' }
-#' @import data.table
-#' @importFrom purrr map keep
 #' @export
+#' @examples
+#' records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+#'                       Landuse = "meadow")
+#' folder <- tempfile()
+#' export_final_presences(records, folder)
+#' GetLandusePresences(folder, "meadow")
+#' unlink(folder, recursive = TRUE)
 GetLandusePresences <- function(folder, Landuse){
   V1 <- NULL
 

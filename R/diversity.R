@@ -35,6 +35,10 @@ normalize_species_name <- function(x) {
 #' @importFrom terra app
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' calc_richness(r)
 calc_richness <- function(Binary, name = "Richness") {
   if (is.list(Binary)) Binary <- do.call(c, Binary)
   richness <- terra::app(Binary, fun = sum)
@@ -59,6 +63,11 @@ calc_richness <- function(Binary, name = "Richness") {
 #' @importFrom purrr map2
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' scenarios <- terra::sprc(list(a = r, b = r))
+#' calc_richness_scenarios(scenarios, c("a", "b"))
 calc_richness_scenarios <- function(Binary_scenarios, names) {
   scenario_list <- as.list(Binary_scenarios)
   richness_list <- purrr::map2(
@@ -83,6 +92,9 @@ calc_richness_scenarios <- function(Binary_scenarios, names) {
 #' @importFrom Rarity rWeights
 #'
 #' @export
+#' @examples
+#' counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+#' calc_rarity_weight(counts)
 calc_rarity_weight <- function(df) {
   occ <- df$N
   names(occ) <- df$species
@@ -110,6 +122,11 @@ calc_rarity_weight <- function(df) {
 #' @importFrom Rarity Irr
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+#' calc_rarity_raster(r, calc_rarity_weight(counts))
 calc_rarity_raster <- function(Binary, RW) {
   vals <- terra::as.data.frame(Binary, cells = TRUE, na.rm = TRUE)
 
@@ -123,6 +140,7 @@ calc_rarity_raster <- function(Binary, RW) {
   mat <- as.matrix(vals[, setdiff(names(vals), "cell"), drop = FALSE])
   colnames(mat) <- normalize_species_name(colnames(mat))
   mat <- t(mat) # Irr() wants species (rows) x sites (columns)
+  colnames(mat) <- as.character(cell_ids)
 
   rownames(RW) <- normalize_species_name(rownames(RW))
 
@@ -152,6 +170,12 @@ calc_rarity_raster <- function(Binary, RW) {
 #' @importFrom purrr map2
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' scenarios <- terra::sprc(list(a = r, b = r))
+#' counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+#' calc_rarity_scenarios(scenarios, calc_rarity_weight(counts), c("a", "b"))
 calc_rarity_scenarios <- function(Binary_scenarios, RW, names) {
   scenario_list <- as.list(Binary_scenarios)
   results <- purrr::map2(scenario_list, names, function(stack, nm) {
@@ -177,6 +201,11 @@ calc_rarity_scenarios <- function(Binary_scenarios, RW, names) {
 #' @importFrom V.PhyloMaker phylo.maker
 #'
 #' @export
+#' @examples
+#' if (interactive()) {
+#'   generate_tree(data.frame(species = c("Quercus robur", "Fagus sylvatica"),
+#'                            genus = c("Quercus", "Fagus"), family = "Fagaceae"))
+#' }
 generate_tree <- function(DF) {
   species <- genus <- family <- NULL
 
@@ -204,6 +233,11 @@ generate_tree <- function(DF) {
 #' @importFrom picante pd
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+#' calc_pd_raster(r, list(scenario.3 = tree))
 calc_pd_raster <- function(Binary, Tree) {
   vals <- terra::as.data.frame(Binary, cells = TRUE, na.rm = TRUE)
 
@@ -251,6 +285,12 @@ calc_pd_raster <- function(Binary, Tree) {
 #' @importFrom purrr map2
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+#' scenarios <- terra::sprc(list(a = r, b = r))
+#' calc_pd_scenarios(scenarios, list(scenario.3 = tree), c("a", "b"))
 calc_pd_scenarios <- function(Binary_scenarios, Tree, names) {
   scenario_list <- as.list(Binary_scenarios)
   results <- purrr::map2(scenario_list, names, function(stack, nm) {

@@ -132,11 +132,8 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
 #' @importFrom dplyr select
 #' @importFrom purrr keep map reduce
 #' @importFrom terra geom hull vect
-#' @examples
-#' \dontrun{
-#' # Assume `species_list` is a data.frame with a column named `species`
-#' presences <- get_presences(species_list)
-#' }
+#' @examplesIf interactive()
+#' presences <- get_presences("Quercus robur", country = "DK", limit = 50)
 #' @export
 
 get_presences <- function(species, country = NULL, shapefile = NULL, limit = 100000){

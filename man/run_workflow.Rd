@@ -144,22 +144,9 @@ should not be summed or directly compared among groups without an explicit
 normalization step.
 }
 \examples{
-\dontrun{
-run_workflow(
-  file_path = "Clean_Taxa.csv",
-  predictors = readRDS("Predictors/current_predictor_paths.rds"),
-  country = "DK",
-  groups = c(
-    "plant", "bird", "mammal", "amphibian",
-    "reptile", "bee", "butterfly"
-  ),
-  species_per_group = 6L,
-  minimum_count = 20L,
-  minimum_projected_species = 30L,
-  categorical = "Landuse",
-  script = "_TargetsDiversityPilot.R",
-  store = "_targets_diversity_pilot"
-)
-}
+script <- tempfile(fileext = ".R")
+run_workflow("taxa.csv", "climate.tif", country = "DK", script = script, run = FALSE)
+utils::head(readLines(script))
+unlink(script)
 
 }

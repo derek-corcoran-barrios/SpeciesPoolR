@@ -10,7 +10,7 @@
 #' @param expansion Numeric expansion factor applied to the convex hull
 #'   around its centroid. Default 1.2 (a 20% expansion).
 #' @return A polygon representing the expanded convex hull.
-#' @importFrom terra vect convHull geom centroids
+#' @importFrom terra vect hull geom centroids
 #' @importFrom dplyr select
 #' @export
 #'
@@ -29,7 +29,7 @@ Convex_20 <- function(DF, lon = "decimalLongitude", lat = "decimalLatitude",
   x <- y <- NULL
   SppOccur_TV <- terra::vect(DF, crs = proj, geom = c(lon, lat))
 
-  SppConvexTerra <- terra::convHull(SppOccur_TV)
+  SppConvexTerra <- terra::hull(SppOccur_TV, type = "convex")
 
   ncg <- terra::geom(SppConvexTerra) |> as.data.frame() |> dplyr::select(x, y)
 
@@ -72,6 +72,17 @@ Convex_20 <- function(DF, lon = "decimalLongitude", lat = "decimalLatitude",
 #' @importFrom tidyr drop_na
 #'
 #' @export
+#' @examples
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 9, xmax = 12,
+#'                  ymin = 54, ymax = 57, vals = seq_len(400) / 400)
+#' names(r) <- "climate"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' SampleEnv(obs, f)
+#' unlink(f)
 SampleEnv <- function(DF, file, categorical = NULL, type = "pres", n_bg = 10000) {
   species <- decimalLongitude <- decimalLatitude <- NULL
 
@@ -92,9 +103,11 @@ SampleEnv <- function(DF, file, categorical = NULL, type = "pres", n_bg = 10000)
       dplyr::mutate(Pres = 1) |>
       tidyr::drop_na()
   } else if (type == "bg") {
-    Data <- Env |>
-      terra::crop(Convex_20(as.data.frame(Temp, geom = "xy"), lon = "x", lat = "y", proj = terra::crs(Env))) |>
-      terra::spatSample(n_bg, na.rm = TRUE, as.df = TRUE) |>
+    hull <- Convex_20(as.data.frame(Temp, geom = "xy"),
+                      lon = "x", lat = "y", proj = terra::crs(Env))
+    background <- terra::crop(Env, hull)
+    Data <- background |>
+      terra::spatSample(min(n_bg, terra::ncell(background)), na.rm = TRUE, as.df = TRUE) |>
       dplyr::mutate(Pres = 0) |>
       tidyr::drop_na()
   }
@@ -122,6 +135,12 @@ SampleEnv <- function(DF, file, categorical = NULL, type = "pres", n_bg = 10000)
 #' @importFrom maxnet maxnet
 #'
 #' @export
+#' @examples
+#' set.seed(17)
+#' training <- data.frame(species = "A", climate = seq_len(400) / 400,
+#'                        Pres = stats::rbinom(400, 1, 0.4))
+#' model <- ModelSpecies(training)
+#' class(model)
 ModelSpecies <- function(DF) {
   predictors <- setdiff(names(DF), c("species", "Pres"))
 
@@ -360,6 +379,17 @@ predict_maxnet_raster <- function(
 #' @importFrom purrr map map_chr
 #'
 #' @export
+#' @examples
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 9, xmax = 12,
+#'                  ymin = 54, ymax = 57, vals = seq_len(400) / 400)
+#' names(r) <- "climate"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' if (interactive()) FitSpeciesModels(obs, f)
+#' unlink(f)
 FitSpeciesModels <- function(DF, file, categorical = NULL) {
   species <- NULL
   split_species <- dplyr::group_split(DF, species)
@@ -417,6 +447,17 @@ FitSpeciesModels <- function(DF, file, categorical = NULL) {
 #' @importFrom purrr map
 #'
 #' @export
+#' @examples
+#' set.seed(17)
+#' training <- data.frame(species = "A", climate = seq_len(400) / 400,
+#'                        Pres = stats::rbinom(400, 1, 0.4))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 9, xmax = 12,
+#'                  ymin = 54, ymax = 57, vals = seq_len(400) / 400)
+#' names(r) <- "climate"
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' PredictSuitability(list(A = ModelSpecies(training)), f)
+#' unlink(f)
 PredictSuitability <- function(
     Models,
     file,
@@ -537,6 +578,13 @@ PredictSuitability <- function(
 #' @importFrom stats quantile
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' create_thresholds(r, obs)
 create_thresholds <- function(Model, reference) {
   species <- decimalLongitude <- decimalLatitude <- NULL
 

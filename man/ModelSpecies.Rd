@@ -23,3 +23,10 @@ quadratic, hinge, and/or product terms, chosen automatically by
 \code{maxnet::maxnet.formula()} based on sample size. No manual design matrix
 is built -- \code{maxnet} handles both column types directly from raw data.
 }
+\examples{
+set.seed(17)
+training <- data.frame(species = "A", climate = seq_len(400) / 400,
+                       Pres = stats::rbinom(400, 1, 0.4))
+model <- ModelSpecies(training)
+class(model)
+}

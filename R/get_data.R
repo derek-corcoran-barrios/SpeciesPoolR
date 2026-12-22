@@ -14,7 +14,6 @@
 #' @importFrom dplyr filter
 #'
 #' @examples
-#' \dontrun{
 #' # Read in data without filtering
 #' f <- system.file("ex/Species_List.csv", package="SpeciesPoolR")
 #' data <- get_data(f)
@@ -27,7 +26,6 @@
 #'    Class == "Magnoliopsida"
 #'   )
 #' )
-#' }
 #' @export
 
 get_data <- function(file, filter = NULL) {

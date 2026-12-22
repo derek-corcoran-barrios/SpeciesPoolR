@@ -38,3 +38,15 @@ opening the full species stack. At most \code{chunk_size} rasters are opened for
 one intermediate sum. The final result is masked to the common non-missing
 predictor domain.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+paths <- stats::setNames(rep(NA_character_, 3), names(r))
+for (i in 1:3) {
+  paths[i] <- tempfile(fileext = ".tif")
+  terra::writeRaster(terra::subset(r, i), paths[i])
+}
+out <- tempfile(fileext = ".tif")
+sum_binary_files_tree(paths, r, out, "richness", chunk_size = 2)
+unlink(c(paths, out))
+}

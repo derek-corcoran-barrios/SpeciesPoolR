@@ -25,3 +25,8 @@ Plants are recognized from kingdom; vertebrate groups are recognized from
 class; bees and butterflies are recognized from family. Column names are
 matched case-insensitively, so both \code{kingdom} and \code{Kingdom} are accepted.
 }
+\examples{
+classify_rtrees_group(data.frame(kingdom = c("Plantae", "Animalia"),
+                                 class = c("Magnoliopsida", "Aves"),
+                                family = c("Fagaceae", "Corvidae")))
+}

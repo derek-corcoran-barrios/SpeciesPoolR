@@ -72,3 +72,16 @@ equivalent to \code{picante::pd(..., include.root = FALSE)} for assemblages with
 at least two species. Consistent with \code{\link[=calc_pd_raster]{calc_pd_raster()}}, empty and
 single-species cells are recorded as PD zero rather than \code{NA}.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+paths <- stats::setNames(rep(NA_character_, 3), names(r))
+for (i in 1:3) {
+  paths[i] <- tempfile(fileext = ".tif")
+  terra::writeRaster(terra::subset(r, i), paths[i])
+}
+out <- tempfile(fileext = ".tif")
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+calc_pd_files(paths, tree, r, out, verbose = FALSE)
+unlink(c(paths, out))
+}

@@ -17,3 +17,10 @@ source path for each row.
 \description{
 Read projection-status markers
 }
+\examples{
+record <- projection_status_record("A", "current", "model_failed")
+f <- tempfile(fileext = ".csv")
+write_projection_status(record, f)
+read_projection_status(f)
+unlink(f)
+}

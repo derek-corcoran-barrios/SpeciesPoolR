@@ -326,3 +326,45 @@ test_that("only squamates are classified as rtrees reptiles", {
     c("reptile", NA_character_, NA_character_, "reptile")
   )
 })
+
+test_that("tree inputs reject ambiguous taxonomy and invalid tree choices", {
+  tree <- ape::read.tree(text = "(A_a:1,B_b:1);")
+  builder <- function(...) list(...)$tree
+  build <- function(x, trees = tree, index = 1, ...) {
+    build_rtrees_tree(x, "plant", tree = trees, tree_index = index,
+                      .tree_builder = builder, ...)
+  }
+  taxa <- data.frame(species = c("A a", "B b", "A_a"), genus = c("A", "B", "A"),
+                     family = "F", close_genus = "G")
+  expect_equal(attr(build(taxa), "requested_species"), c("A_a", "B_b"))
+  expect_error(build(transform(taxa, genus = c("A", "B", "C"))), "Conflicting")
+  expect_error(build(transform(taxa, genus = "")), "species and genus")
+  expect_error(build(1:2), "character vector")
+  expect_error(build("A a"), "At least two")
+  expect_error(build(taxa, index = 2), "single phylogeny")
+  expect_error(build(taxa, index = 0), "positive integer")
+  expect_error(build(taxa, list(tree), 2), "contains only")
+  expect_error(build(taxa, list(1)), "phylo")
+  expect_error(build(taxa, mc_cores = 2), "more than once")
+  expect_error(build_rtrees_tree(taxa, "other"), "Unsupported")
+})
+
+test_that("file PD handles incomplete trees explicitly and protects input files", {
+  f <- make_pd_file_fixture()
+  on.exit(unlink(f$directory, recursive = TRUE), add = TRUE)
+  file <- file.path(f$directory, "pd.tif")
+  calc <- function(tree = f$tree, dest = file, ...) {
+    calc_pd_files(f$paths, tree, f$template, dest, ...)
+  }
+  expect_error(calc(dest = f$paths[1]), "overwrite")
+  expect_error(calc(max_cells_per_block = 0), "positive")
+  expect_error(calc(ape::read.tree(text = "(A,B);")), "branch lengths")
+  wrong <- f$tree
+  wrong$edge.length[1] <- -1
+  expect_error(calc(wrong), "negative")
+  small <- ape::read.tree(text = "(Species_one:1,Species_two:1);")
+  expect_message(result <- calc(small, unmatched = "drop"), "Dropping")
+  expect_equal(as.numeric(terra::values(result)), c(2, 0, 2, 0))
+  expect_error(calc(overwrite = FALSE), "exists")
+  expect_error(calc(ape::read.tree(text = "(A:1,B:1);"), unmatched = "drop"), "No binary")
+})

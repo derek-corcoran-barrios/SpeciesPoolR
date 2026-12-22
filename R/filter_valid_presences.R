@@ -11,6 +11,11 @@
 #' @importFrom dplyr distinct filter
 #' @importFrom purrr keep map
 #' @export
+#' @examples
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' filter_valid_presences(rbind(obs, obs))
 filter_valid_presences <- function(x) {
   species <- decimalLongitude <- decimalLatitude <- NULL
 

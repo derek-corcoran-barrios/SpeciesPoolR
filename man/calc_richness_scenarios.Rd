@@ -21,3 +21,9 @@ named \code{"Richness_<scenario>"}.
 Applies \code{\link[=calc_richness]{calc_richness()}} to every member of a scenario
 \code{SpatRasterCollection}.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+scenarios <- terra::sprc(list(a = r, b = r))
+calc_richness_scenarios(scenarios, c("a", "b"))
+}

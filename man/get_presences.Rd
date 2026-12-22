@@ -24,8 +24,7 @@ A data.frame containing the occurrence data for the specified species, including
 This function retrieves occurrence data for a given list of species using the \code{GetOccs} function. The function is designed to fetch data from 1999 through the current year and return a cleaned data frame with selected columns.
 }
 \examples{
-\dontrun{
-# Assume `species_list` is a data.frame with a column named `species`
-presences <- get_presences(species_list)
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+presences <- get_presences("Quercus robur", country = "DK", limit = 50)
+\dontshow{\}) # examplesIf}
 }

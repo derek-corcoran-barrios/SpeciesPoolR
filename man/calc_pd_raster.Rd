@@ -22,3 +22,9 @@ Computes \code{picante::pd()} once for every non-\code{NA} cell in a binary
 presence/absence stack, rather than the pre-\code{geotargets} version's
 per-land-use-category loop over a long-format table.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+calc_pd_raster(r, list(scenario.3 = tree))
+}

@@ -96,8 +96,7 @@ wkt_rect_ccw <- function(shapefile) {
 #' return possibly-incomplete counts, this raises an error asking you to
 #' increase `facet_limit`.
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' f_species <- system.file("ex/Species_List.csv", package = "SpeciesPoolR")
 #' shp       <- system.file("ex/Aarhus.shp",      package = "SpeciesPoolR")
 #' sp        <- SpeciesPoolR::get_data(f_species)
@@ -109,7 +108,6 @@ wkt_rect_ccw <- function(shapefile) {
 #'   year    = c(1999, as.integer(format(Sys.Date(), "%Y")))
 #' )
 #' head(out)
-#' }
 #'
 #' @seealso [count_presences_auth()], [count_presences()], [wkt_rect_ccw()]
 #' @family GBIF helpers
@@ -158,11 +156,12 @@ count_presences_simple <- function(
     for (attempt in seq_len(retries)) {
       result <- tryCatch(
         do.call(.gbif_count, args),
-        error = function(e) {
-          last_error <<- e
-          NULL
-        }
+        error = identity
       )
+      if (inherits(result, "error")) {
+        last_error <- result
+        result <- NULL
+      }
 
       if (!is.null(result)) {
         return(result)
@@ -294,8 +293,7 @@ count_presences_simple <- function(
 #'
 #' @return A \code{data.table} with columns \code{family}, \code{genus}, \code{species}, \code{N}.
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive() && identical(Sys.getenv("RUN_GBIF_DOWNLOAD"), "yes")
 #' # Set GBIF creds in ~/.Renviron:
 #' # GBIF_USER=youruser
 #' # GBIF_PWD=yourpassword
@@ -314,7 +312,6 @@ count_presences_simple <- function(
 #'   verbose   = TRUE
 #' )
 #' head(out)
-#' }
 #'
 #' @seealso \code{\link{count_presences_simple}}, \code{\link{count_presences}}, \code{\link{wkt_rect_ccw}}
 #' @family GBIF helpers
@@ -425,8 +422,7 @@ count_presences_auth <- function(
 #'
 #' @return A \code{data.table} with columns \code{family}, \code{genus}, \code{species}, \code{N}.
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' f_species <- system.file("ex/Species_List.csv", package = "SpeciesPoolR")
 #' shp       <- system.file("ex/Aarhus.shp",      package = "SpeciesPoolR")
 #' sp        <- SpeciesPoolR::get_data(f_species)
@@ -435,9 +431,6 @@ count_presences_auth <- function(
 #' # Fast
 #' out1 <- count_presences(clean, shapefile = shp, method = "simple")
 #'
-#' # Robust (requires GBIF_USER/GBIF_PWD/GBIF_EMAIL)
-#' out2 <- count_presences(clean, shapefile = shp, method = "auth", restrict_to_species = TRUE)
-#' }
 #'
 #' @seealso \code{\link{count_presences_simple}}, \code{\link{count_presences_auth}}, \code{\link{wkt_rect_ccw}}
 #' @family GBIF helpers

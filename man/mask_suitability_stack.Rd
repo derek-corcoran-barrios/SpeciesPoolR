@@ -24,3 +24,11 @@ suitability stack (e.g. one scenario's full stack from
 \code{\link[=PredictScenarios]{PredictScenarios()}}), matching each layer to its own buffer via the
 buffer's own \code{species} attribute, not list position or names.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+obs <- data.frame(species = "A", genus = "A", family = "F",
+                  decimalLongitude = c(10, 11, 10, 11),
+                  decimalLatitude = c(55, 55, 56, 56))
+mask_suitability_stack(r, list(make_buffer(obs)))
+}

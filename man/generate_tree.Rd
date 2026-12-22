@@ -18,3 +18,9 @@ vascular-plant megaphylogeny -- so, as in the pre-\code{geotargets} version,
 this only applies to species pools of plants. Unchanged: purely
 tabular input, no geometry involved.
 }
+\examples{
+if (interactive()) {
+  generate_tree(data.frame(species = c("Quercus robur", "Fagus sylvatica"),
+                           genus = c("Quercus", "Fagus"), family = "Fagaceae"))
+}
+}

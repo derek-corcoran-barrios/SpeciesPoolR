@@ -10,6 +10,12 @@
 #' @importFrom terra writeRaster
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' f <- tempfile(fileext = ".tif")
+#' write_cog(r, f)
+#' unlink(f)
 write_cog <- function(SpatRaster, Name) {
   terra::writeRaster(
     x = SpatRaster,

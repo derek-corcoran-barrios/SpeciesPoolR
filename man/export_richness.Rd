@@ -20,3 +20,10 @@ This function takes a data.table of species richness results and a path to a ras
 It generates a \code{SpatRaster} object using the \code{terra} package, populates it with the species richness values,
 and writes the result out as a Cloud-Optimized GeoTIFF.
 }
+\examples{
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_richness(data.frame(cell = 1, Landuse = "meadow", SR = 1), f)
+}
+}

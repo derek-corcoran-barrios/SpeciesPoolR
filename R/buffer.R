@@ -32,13 +32,12 @@
 #' @importFrom terra vect buffer aggregate disagg
 #' @importFrom dplyr select
 #'
-#' @examples
-#' \dontrun{
-#' # Assuming Presences contains species occurrence data
-#' buffer_vect <- make_buffer_rasterized(Presences, dist = 500)
-#' }
-#'
 #' @export
+#' @examples
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' make_buffer(obs, dist = 500)
 make_buffer <- function(DT, dist = 500) {
   decimalLongitude <- decimalLatitude <- family <- genus <- species <- NULL
 

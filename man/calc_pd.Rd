@@ -18,19 +18,8 @@ A data table containing the calculated phylogenetic diversity (PD) for each cell
 This function calculates the phylogenetic diversity (PD) for a given dataset and phylogenetic tree.
 }
 \examples{
-\dontrun{
-  # Example usage:
-  Fin <- data.table(
-    cell = c(1, 1, 2, 2),
-    species = c("species_a", "species_b", "species_a", "species_c"),
-    Landuse = c("forest", "forest", "grassland", "grassland")
-  )
-
-  # Assume this generates a valid tree object
-  Tree <- V.PhyloMaker::phylo.maker(...)
-
-  # Calculate phylogenetic diversity
-  pd_results <- calc_pd(Fin, Tree)
-  print(pd_results)
-}
+records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+                      Landuse = "meadow")
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+calc_pd(records, list(scenario.3 = tree))
 }

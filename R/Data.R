@@ -10,10 +10,8 @@
 #'   \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 #' }
 #' @examples
-#' \dontrun{
 #'   data(Richness_Rar)
 #'   head(Richness_Rar)
-#' }
 "Richness_Rar"
 
 
@@ -29,8 +27,6 @@
 #'   \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 #' }
 #' @examples
-#' \dontrun{
 #'   data(Richness_PD)
 #'   head(Richness_PD)
-#' }
 "Richness_PD"

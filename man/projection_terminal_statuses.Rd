@@ -16,3 +16,6 @@ contrast, \code{"prediction_error"}, \code{"model_branch_missing"}, and
 \code{"projection_missing"} are unresolved failures which should be retried or
 investigated rather than silently excluded.
 }
+\examples{
+projection_terminal_statuses()
+}

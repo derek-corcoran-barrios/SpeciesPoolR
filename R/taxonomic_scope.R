@@ -29,6 +29,8 @@
 #'   `get_data(file, filter = rtrees_supported_filter())`.
 #'
 #' @export
+#' @examples
+#' rtrees_supported_filter()
 rtrees_supported_filter <- function() {
   quote(
     kingdom == "Plantae" |

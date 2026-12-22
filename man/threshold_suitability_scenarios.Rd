@@ -27,3 +27,10 @@ Applies \code{\link[=threshold_suitability]{threshold_suitability()}} to every m
 thresholds are calibrated from real occurrence data, not from any one
 scenario.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+th <- data.frame(species = "A", Thres_95 = 0.5)
+scenarios <- terra::sprc(list(a = r, b = r))
+threshold_suitability_scenarios(scenarios, th)
+}

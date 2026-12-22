@@ -100,11 +100,9 @@ Clean_Taxa_Taxize <- function(Taxons, WriteFile = FALSE, verbose = TRUE) {
 #' @return A data frame containing the GBIF-cleaned taxonomic list.
 #' @export
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' Cleaned_Taxize <- Clean_Taxa_Taxize(c("Abies concolor", "Canis lupus"), verbose = TRUE)
 #' Clean_Taxa_rgbif(Cleaned_Taxize, verbose = TRUE)
-#' }
 Clean_Taxa_rgbif <- function(Cleaned_Taxize, WriteFile = FALSE, Species_Only = TRUE, verbose = FALSE) {
   verbatim_name <- currentCanonicalFull <- Taxa <- confidence <- kingdom <- phylum <- family <- genus <- species <- canonicalName <- NULL
 

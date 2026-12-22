@@ -9,6 +9,12 @@
 #' @param path Path to a single-layer raster template.
 #' @return The output path under `Results/Richness`. Existing files are overwritten.
 #' @export
+#' @examples
+#' if (interactive()) {
+#'   # Writes under Results in the current directory.
+#'   f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+#'   export_richness(data.frame(cell = 1, Landuse = "meadow", SR = 1), f)
+#' }
 export_richness <- function(Results, path) {
   .export_metric(Results, path, "SR", "Richness")
 }

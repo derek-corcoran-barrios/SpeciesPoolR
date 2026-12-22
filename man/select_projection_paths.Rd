@@ -42,3 +42,8 @@ reductions deterministic.
 but new pipelines should derive it with \code{\link[=projection_exclusions]{projection_exclusions()}} from
 standardized status markers.
 }
+\examples{
+models <- data.frame(species = "A", model_ok = TRUE)
+summary <- data.frame(species = "A", scenario = "current", binary_path = "a.tif")
+select_projection_paths(summary, models, "current", require_files = FALSE)
+}

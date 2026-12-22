@@ -58,7 +58,7 @@ test_that("block prediction is file-backed and preserves factor labels", {
   output_file <- tempfile(fileext = ".tif")
   on.exit(unlink(output_file), add = TRUE)
 
-  result <- SpeciesPoolR:::predict_maxnet_raster(
+  result <- predict_maxnet_raster(
     Env = env,
     Mod = model,
     filename = output_file,
@@ -89,7 +89,7 @@ test_that("block prediction preserves cells with incomplete predictors as NA", {
   climate_values[3] <- NA_real_
   terra::values(env[["climate"]]) <- climate_values
 
-  result <- SpeciesPoolR:::predict_maxnet_raster(
+  result <- predict_maxnet_raster(
     Env = env,
     Mod = make_test_maxnet(),
     blocks_in_memory = 4L

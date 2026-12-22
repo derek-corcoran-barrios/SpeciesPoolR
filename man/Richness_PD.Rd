@@ -20,9 +20,7 @@ Richness_PD
 A dataset containing species richness and phylogenetic diversity results along with associated land use information.
 }
 \examples{
-\dontrun{
   data(Richness_PD)
   head(Richness_PD)
-}
 }
 \keyword{datasets}

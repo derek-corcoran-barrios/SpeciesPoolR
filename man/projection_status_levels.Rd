@@ -15,3 +15,6 @@ Returns the controlled vocabulary used by \code{\link[=projection_status_record]
 describes a branch outcome, not biological absence. In particular,
 \code{"no_finite_suitability"} must never be replaced with a zero raster.
 }
+\examples{
+projection_status_levels()
+}

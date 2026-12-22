@@ -51,7 +51,7 @@ Use \code{method = "simple"} for quick exploratory work; switch to \code{"auth"}
 larger lists or when you need a citable, reproducible download record.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 f_species <- system.file("ex/Species_List.csv", package = "SpeciesPoolR")
 shp       <- system.file("ex/Aarhus.shp",      package = "SpeciesPoolR")
 sp        <- SpeciesPoolR::get_data(f_species)
@@ -60,10 +60,7 @@ clean     <- SpeciesPoolR::Clean_Taxa(sp$Species)
 # Fast
 out1 <- count_presences(clean, shapefile = shp, method = "simple")
 
-# Robust (requires GBIF_USER/GBIF_PWD/GBIF_EMAIL)
-out2 <- count_presences(clean, shapefile = shp, method = "auth", restrict_to_species = TRUE)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link{count_presences_simple}}, \code{\link{count_presences_auth}}, \code{\link{wkt_rect_ccw}}
