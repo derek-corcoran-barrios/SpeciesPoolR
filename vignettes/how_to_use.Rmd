@@ -49,7 +49,8 @@ install.packages("remotes")
 
 remotes::install_github(
   "derek-corcoran-barrios/SpeciesPoolR",
-  ref = "Geotargets",
+  ref = "main",
+  build_vignettes = TRUE,
   dependencies = TRUE
 )
 ```
@@ -105,6 +106,8 @@ The diagonal pair 2 and 3 does not count.
 Change the plan and reuse the same database to test another allocation.
 
 ## Evaluate a restoration plan
+
+For an offline comparison of equal-budget restoration plans and 99 random allocations, see `vignette("prioritisation", package = "SpeciesPoolR")`.
 
 For real projections, run `select_projection_paths()` separately for each scenario after auditing failures.
 Pass those named vectors as `list(meadow = meadow_paths, marsh = marsh_paths)`.
