@@ -13,6 +13,16 @@ jobs:
   pkgcheck:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # pkgcheck requests all dependencies, including Enhances. Supply the
+      # legacy tree builder only in this checkout, outside the CRAN build.
+      - name: Locate optional V.PhyloMaker for pkgcheck
+        run: |
+          echo 'Remotes: jinyizju/V.PhyloMaker@9197490c45331aa28bba81327a37cc0bc641bafa' >> DESCRIPTION
       - uses: ropensci-review-tools/pkgcheck-action@main
         with:
+          ref: ''
           post-to-issue: 'false'

@@ -13,6 +13,12 @@ A data frame with 26,433 rows and 4 variables:
 \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 }
 }
+\source{
+Derek Corcoran, SpeciesPoolR repository,
+\code{data-raw/Richness_Rar.csv} and its preparation script (MIT licence).
+Cell identifiers are stored as doubles to preserve values above
+the 32-bit integer limit. Use \code{cell} to join the two example tables.
+}
 \usage{
 Richness_Rar
 }

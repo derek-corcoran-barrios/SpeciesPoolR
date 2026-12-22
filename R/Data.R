@@ -9,6 +9,10 @@
 #'   \item{Richness}{Integer. The species richness value for the cell.}
 #'   \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 #' }
+#' @source Derek Corcoran, SpeciesPoolR repository,
+#'   `data-raw/Richness_Rar.csv` and its preparation script (MIT licence).
+#'   Cell identifiers are stored as doubles to preserve values above
+#'   the 32-bit integer limit. Use `cell` to join the two example tables.
 #' @examples
 #'   data(Richness_Rar)
 #'   head(Richness_Rar)
@@ -26,6 +30,10 @@
 #'   \item{cell}{Numeric. The cell index in the raster.}
 #'   \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 #' }
+#' @source Derek Corcoran, SpeciesPoolR repository,
+#'   `data-raw/Richness_PD.csv` and its preparation script (MIT licence).
+#'   Cell identifiers are stored as doubles to preserve values above
+#'   the 32-bit integer limit. Use `cell` to join the two example tables.
 #' @examples
 #'   data(Richness_PD)
 #'   head(Richness_PD)
