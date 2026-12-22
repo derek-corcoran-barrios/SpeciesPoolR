@@ -66,7 +66,7 @@ PredictSuitability(list(A = ModelSpecies(training)), f)
 #> resolution  : 0.15, 0.15  (x, y)
 #> extent      : 9, 12, 54, 57  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
-#> source      : SpeciesPoolR_suitability_1ec064e9ee97.tif
+#> source      : SpeciesPoolR_suitability_1e7b338c327d.tif
 #> name        :        A
 #> min value   :  0.13129
 #> max value   : 0.787641

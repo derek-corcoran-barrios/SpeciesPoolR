@@ -109,8 +109,8 @@ calc_range_rarity_files(paths, w, r, out, verbose = FALSE)
 #> resolution  : 180, 180  (x, y)
 #> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
-#> source      : file1ec0303e0a97.tif
-#> varname     : SpeciesPoolR_range_rarity_level_1_1ec06fdd964d
+#> source      : file1e7b331c980a.tif
+#> varname     : SpeciesPoolR_range_rarity_level_1_1e7b40022e8a
 #> name        : RangeRarity
 #> min value   :         1.5
 #> max value   :         1.5

@@ -69,8 +69,8 @@ sum_binary_files_tree(paths, r, out, "richness", chunk_size = 2)
 #> resolution  : 180, 180  (x, y)
 #> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
-#> source      : file1ec03a8d7d37.tif
-#> varname     : SpeciesPoolR_richness_level_2_1ec071e2eea
+#> source      : file1e7b40e80661.tif
+#> varname     : SpeciesPoolR_richness_level_2_1e7b5ab66e60
 #> name        : richness
 #> min value   :        2
 #> max value   :        2

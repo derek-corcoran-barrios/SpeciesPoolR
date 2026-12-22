@@ -15,9 +15,22 @@ rarity are reduced in bounded-size trees, and PD reads raster blocks
 into sparse matrices. This avoids constructing a complete
 cells-by-species raster stack in memory.
 
+## Choose a guide
+
+After installation, open the guide that fits your question.
+
+- [`vignette("simple-sdm", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/simple-sdm.md)
+  fits one species offline, maps suitability and compares three cutoffs.
+- [`vignette("prioritisation", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/prioritisation.md)
+  uses one SQLite index to compare richness, species representation and
+  turnover across restoration plans.
+- [`vignette("how_to_use", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/how_to_use.md)
+  walks through the multi-species workflow, projection audits and
+  diversity metrics.
+
 ## Installation
 
-Install the development branch used by the examples in this README:
+Install the package and its three vignettes from the main branch:
 
 ``` r
 
@@ -25,7 +38,8 @@ install.packages("remotes")
 
 remotes::install_github(
   "derek-corcoran-barrios/SpeciesPoolR",
-  ref = "Geotargets",
+  ref = "main",
+  build_vignettes = TRUE,
   dependencies = TRUE
 )
 ```

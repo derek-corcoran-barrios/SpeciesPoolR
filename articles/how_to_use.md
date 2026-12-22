@@ -2,6 +2,10 @@
 
 ## Overview
 
+For a single species, start with
+[`vignette("simple-sdm", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/simple-sdm.md).
+It runs offline and needs no input files.
+
 SpeciesPoolR creates spatial species pools from taxonomic data, GBIF
 occurrences, environmental predictors, and explicit dispersal
 assumptions. The current large-analysis workflow keeps one binary raster
@@ -32,7 +36,8 @@ install.packages("remotes")
 
 remotes::install_github(
   "derek-corcoran-barrios/SpeciesPoolR",
-  ref = "Geotargets",
+  ref = "main",
+  build_vignettes = TRUE,
   dependencies = TRUE
 )
 ```
@@ -104,6 +109,10 @@ does not count. Change the plan and reuse the same database to test
 another allocation.
 
 ### Evaluate a restoration plan
+
+For an offline comparison of equal-budget restoration plans and 99
+random allocations, see
+[`vignette("prioritisation", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/prioritisation.md).
 
 For real projections, run
 [`select_projection_paths()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/select_projection_paths.md)

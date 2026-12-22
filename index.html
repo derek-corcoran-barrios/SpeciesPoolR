@@ -36,6 +36,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/how_to_use.html">How to use SpeciesPoolR</a></li>
+    <li><a class="dropdown-item" href="articles/prioritisation.html">Prioritise habitat restoration with SQLite species pools</a></li>
+    <li><a class="dropdown-item" href="articles/simple-sdm.html">Fit and map a simple species distribution model</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -69,15 +71,29 @@
 </ul>
 <p>The large-raster functions are designed for <code>targets</code> pipelines. Species projections are stored as individual binary GeoTIFFs, richness and range rarity are reduced in bounded-size trees, and PD reads raster blocks into sparse matrices. This avoids constructing a complete cells-by-species raster stack in memory.</p>
 <div class="section level2">
+<h2 id="choose-a-guide">Choose a guide<a class="anchor" aria-label="anchor" href="#choose-a-guide"></a>
+</h2>
+<p>After installation, open the guide that fits your question.</p>
+<ul>
+<li>
+<code><a href="articles/simple-sdm.html">vignette("simple-sdm", package = "SpeciesPoolR")</a></code> fits one species offline, maps suitability and compares three cutoffs.</li>
+<li>
+<code><a href="articles/prioritisation.html">vignette("prioritisation", package = "SpeciesPoolR")</a></code> uses one SQLite index to compare richness, species representation and turnover across restoration plans.</li>
+<li>
+<code><a href="articles/how_to_use.html">vignette("how_to_use", package = "SpeciesPoolR")</a></code> walks through the multi-species workflow, projection audits and diversity metrics.</li>
+</ul>
+</div>
+<div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the development branch used by the examples in this README:</p>
+<p>Install the package and its three vignettes from the main branch:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
 <span>  <span class="st">"derek-corcoran-barrios/SpeciesPoolR"</span>,</span>
-<span>  ref <span class="op">=</span> <span class="st">"Geotargets"</span>,</span>
+<span>  ref <span class="op">=</span> <span class="st">"main"</span>,</span>
+<span>  build_vignettes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  dependencies <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>The group-specific phylogenetic workflow uses <code>ape</code>, <code>rtrees</code> and <code>megatrees</code>. The command above requests the suggested packages as well.</p>

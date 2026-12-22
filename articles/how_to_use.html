@@ -33,6 +33,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/how_to_use.html">How to use SpeciesPoolR</a></li>
+    <li><a class="dropdown-item" href="../articles/prioritisation.html">Prioritise habitat restoration with SQLite species pools</a></li>
+    <li><a class="dropdown-item" href="../articles/simple-sdm.html">Fit and map a simple species distribution model</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -66,6 +68,9 @@
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
+<p>For a single species, start with
+<code><a href="../articles/simple-sdm.html">vignette("simple-sdm", package = "SpeciesPoolR")</a></code>. It runs
+offline and needs no input files.</p>
 <p>SpeciesPoolR creates spatial species pools from taxonomic data, GBIF
 occurrences, environmental predictors, and explicit dispersal
 assumptions. The current large-analysis workflow keeps one binary raster
@@ -96,7 +101,8 @@ represented by an all-zero raster.</p>
 <span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
 <span>  <span class="st">"derek-corcoran-barrios/SpeciesPoolR"</span>,</span>
-<span>  ref <span class="op">=</span> <span class="st">"Geotargets"</span>,</span>
+<span>  ref <span class="op">=</span> <span class="st">"main"</span>,</span>
+<span>  build_vignettes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  dependencies <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>The group-specific phylogenetic workflow uses <code>ape</code>,
@@ -160,6 +166,9 @@ another allocation.</p>
 <div class="section level3">
 <h3 id="evaluate-a-restoration-plan">Evaluate a restoration plan<a class="anchor" aria-label="anchor" href="#evaluate-a-restoration-plan"></a>
 </h3>
+<p>For an offline comparison of equal-budget restoration plans and 99
+random allocations, see
+<code><a href="../articles/prioritisation.html">vignette("prioritisation", package = "SpeciesPoolR")</a></code>.</p>
 <p>For real projections, run <code><a href="../reference/select_projection_paths.html">select_projection_paths()</a></code>
 separately for each scenario after auditing failures. Pass those named
 vectors as
