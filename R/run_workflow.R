@@ -852,6 +852,8 @@
 #' utils::head(readLines(script))
 #' unlink(script)
 #'
+#' @importFrom crew crew_controller_local crew_controller_group
+#' @importFrom geotargets tar_terra_vect
 #' @importFrom targets tar_helper tar_make tar_option_set tar_target
 #'   tar_visnetwork
 #' @export

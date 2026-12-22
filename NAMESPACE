@@ -72,14 +72,19 @@ export(wkt_rect_ccw)
 export(workflow_steps)
 export(write_cog)
 export(write_projection_status)
-import(data.table)
 importFrom(Rarity,
   Irr,
   rWeights
 )
 importFrom(V.PhyloMaker,phylo.maker)
+importFrom(crew,
+  crew_controller_group,
+  crew_controller_local
+)
 importFrom(data.table,
   "%chin%",
+  ":=",
+  .N,
   as.data.table,
   dcast,
   melt
@@ -97,6 +102,7 @@ importFrom(dplyr,
   select,
   ungroup
 )
+importFrom(geotargets,tar_terra_vect)
 importFrom(janitor,make_clean_names)
 importFrom(maxnet,maxnet)
 importFrom(picante,pd)

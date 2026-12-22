@@ -82,7 +82,6 @@ generate_long_landuse_table <- function(path) {
 #'
 #' @importFrom data.table as.data.table %chin%
 #' @importFrom dplyr mutate
-#' @import data.table
 #'
 #' @export
 #' @examples
