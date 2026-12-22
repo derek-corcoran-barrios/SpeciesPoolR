@@ -53,7 +53,7 @@ build_pool_index <- function(paths, db, block_rows = 256L) {
   if (file.exists(db)) stop("Database already exists.")
   grid <- terra::rast(paths[[1L]][[1L]])
   tmp <- tempfile(tmpdir = dirname(db), fileext = ".sqlite")
-  on.exit(unlink(tmp))
+  on.exit(unlink(tmp), add = TRUE)
   .write_pool_index(tmp, paths, grid, species, block_rows)
   if (file.exists(db) || !file.rename(tmp, db)) stop("Could not publish database.")
   invisible(db)
@@ -61,7 +61,7 @@ build_pool_index <- function(paths, db, block_rows = 256L) {
 
 .write_pool_index <- function(tmp, paths, grid, species, block_rows) {
   con <- DBI::dbConnect(RSQLite::SQLite(), tmp)
-  on.exit(DBI::dbDisconnect(con))
+  on.exit(DBI::dbDisconnect(con), add = TRUE)
   DBI::dbWithTransaction(con, {
     DBI::dbWriteTable(con, "grid", data.frame(nr = nrow(grid), nc = ncol(grid),
       crs = terra::crs(grid), xmin = terra::xmin(grid), xmax = terra::xmax(grid),
@@ -90,7 +90,7 @@ build_pool_index <- function(paths, db, block_rows = 256L) {
 
 .index_raster <- function(con, r, s, i, block_rows) {
   terra::readStart(r)
-  on.exit(terra::readStop(r))
+  on.exit(terra::readStop(r), add = TRUE)
   for (row in seq(1, nrow(r), by = block_rows)) {
     v <- terra::readValues(r, row = row, nrows = min(block_rows, nrow(r) - row + 1))
     if (any(v != 0 & v != 1, na.rm = TRUE)) stop("Expected binary raster values.")
@@ -131,7 +131,7 @@ build_pool_index <- function(paths, db, block_rows = 256L) {
 #' @export
 query_pool <- function(db, selection) {
   con <- DBI::dbConnect(RSQLite::SQLite(), db, flags = RSQLite::SQLITE_RO)
-  on.exit(DBI::dbDisconnect(con))
+  on.exit(DBI::dbDisconnect(con), add = TRUE)
   .pool_selection(con, selection)
   DBI::dbGetQuery(con, "SELECT c.cell, s.scenario, t.species
     FROM chosen c CROSS JOIN presence p ON c.sid = p.sid AND c.cell = p.cell
@@ -147,7 +147,7 @@ summarise_pool <- function(db, selection, cell_area_km2, thresholds_km2 = c(10, 
   if (!is.numeric(thresholds_km2) || !length(thresholds_km2) ||
       any(!is.finite(thresholds_km2) | thresholds_km2 < 0)) stop("Invalid thresholds.")
   con <- DBI::dbConnect(RSQLite::SQLite(), db, flags = RSQLite::SQLITE_RO)
-  on.exit(DBI::dbDisconnect(con))
+  on.exit(DBI::dbDisconnect(con), add = TRUE)
   nc <- .pool_selection(con, selection)
   cells <- DBI::dbGetQuery(con, "SELECT c.cell, s.scenario, count(p.id) AS richness
     FROM chosen c JOIN scenarios s ON c.sid = s.sid

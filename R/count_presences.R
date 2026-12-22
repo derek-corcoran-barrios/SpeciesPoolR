@@ -208,8 +208,16 @@ count_presences_simple <- function(
     facetLimit = as.integer(facet_limit)
   )
 
-  dt <- gbif_request(args)
-  dt <- data.table::as.data.table(dt)
+  response <- gbif_request(args)
+  # occ_count normally returns a flat table. Accept nested GBIF facets too,
+  # but never treat an unrecognised non-empty response as zero occurrences.
+  if (is.list(response) && !is.data.frame(response) && length(response) &&
+      !"count" %in% names(response)) {
+    parsed <- extract_gbif_facet_counts(response, "speciesKey")
+    if (!nrow(parsed)) stop("Unexpected GBIF facet structure.")
+    response <- data.frame(speciesKey = parsed$species, count = parsed$N)
+  }
+  dt <- data.table::as.data.table(response)
 
   if (nrow(dt) == 0L) {
     if (verbose) message("GBIF returned no occurrence counts.")
@@ -469,7 +477,7 @@ extract_gbif_facet_counts <- function(facets, facet = "species") {
   if (is.null(x) && is.null(names(facets))) {
     for (item in facets) {
       if (!is.list(item)) next
-      if (is.null(item$field) || identical(tolower(item$field), tolower(facet))) {
+      if (is.null(item$field) || identical(gsub("_", "", tolower(item$field)), tolower(facet))) {
         x <- item
         break
       }

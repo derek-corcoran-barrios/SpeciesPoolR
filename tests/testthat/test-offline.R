@@ -72,3 +72,11 @@ test_that("failed GBIF requests and malformed responses do not yield false zeros
   local_mocked_bindings(.gbif_data = function(...) stop("offline"))
   expect_error(workflow_steps()$get_presences_with_retry("A a", retries = 1), "failed")
 })
+
+test_that("nested species key facets reach the public counts table", {
+  local_mocked_bindings(.gbif_count = function(...) {
+    list(list(field = "SPECIES_KEY", counts = list(list(name = "78", count = 19))))
+  })
+  taxa <- data.frame(species = "A a", genus = "A", family = "F", gbif_speciesKey = 78)
+  expect_equal(count_presences(taxa, country = "DK", verbose = FALSE)$N, 19)
+})
