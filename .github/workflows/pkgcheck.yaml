@@ -2,9 +2,9 @@ name: rOpenSci pkgcheck
 on:
   workflow_dispatch:
   push:
-    branches: [master, Geotargets]
+    branches: [main, Geotargets]
   pull_request:
-    branches: [master, Geotargets]
+    branches: [main, Geotargets]
 
 permissions:
   contents: read
