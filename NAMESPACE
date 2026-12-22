@@ -13,6 +13,7 @@ export(PredictSuitability)
 export(SampleEnv)
 export(assess_projection_status)
 export(audit_tree_coverage)
+export(build_pool_index)
 export(build_rtrees_tree)
 export(calc_pd)
 export(calc_pd_files)
@@ -57,15 +58,18 @@ export(projection_exclusions)
 export(projection_status_levels)
 export(projection_status_record)
 export(projection_terminal_statuses)
+export(query_pool)
 export(read_projection_status)
 export(rtrees_supported_filter)
 export(run_workflow)
 export(select_projection_paths)
 export(sum_binary_files_tree)
 export(summarise_model_branches)
+export(summarise_pool)
 export(threshold_suitability)
 export(threshold_suitability_scenarios)
 export(wkt_rect_ccw)
+export(workflow_steps)
 export(write_cog)
 export(write_projection_status)
 import(data.table)
@@ -82,7 +86,6 @@ importFrom(data.table,
 )
 importFrom(dplyr,
   across,
-  between,
   bind_rows,
   distinct,
   filter,

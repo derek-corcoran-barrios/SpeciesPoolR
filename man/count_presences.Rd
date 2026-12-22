@@ -8,7 +8,7 @@ count_presences(
   species,
   shapefile = NULL,
   country = NULL,
-  method = c("simple"),
+  method = c("simple", "auth"),
   year = c(1999L, as.integer(format(Sys.Date(), "\%Y"))),
   ...
 )

@@ -1,0 +1,18 @@
+name: rOpenSci pkgcheck
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, Geotargets]
+  pull_request:
+    branches: [master, Geotargets]
+
+permissions:
+  contents: read
+
+jobs:
+  pkgcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ropensci-review-tools/pkgcheck-action@main
+        with:
+          post-to-issue: 'false'

@@ -124,10 +124,12 @@ count_presences_simple <- function(
     verbose = TRUE
 ) {
 
+  N <- NULL
   if (!xor(!is.null(shapefile), !is.null(country))) {
     stop("Provide either 'shapefile' OR 'country' exclusively.")
   }
 
+  family <- genus <- gbif_speciesKey <- count <- NULL
   required <- c("family", "genus", "species", "gbif_speciesKey")
 
   if (!all(required %in% names(species))) {
@@ -143,7 +145,7 @@ count_presences_simple <- function(
   if (length(keys) == 0L) {
     warning("No GBIF species keys available; returning zero counts.")
     want[, N := 0L]
-    return(want[, .(family, genus, species, N)])
+    return(want[, list(family, genus, species, N)])
   }
 
   geometry <- if (!is.null(shapefile)) wkt_rect_ccw(shapefile) else NULL
@@ -155,7 +157,7 @@ count_presences_simple <- function(
 
     for (attempt in seq_len(retries)) {
       result <- tryCatch(
-        do.call(rgbif::occ_count, args),
+        do.call(.gbif_count, args),
         error = function(e) {
           last_error <<- e
           NULL
@@ -212,7 +214,7 @@ count_presences_simple <- function(
   if (nrow(dt) == 0L) {
     if (verbose) message("GBIF returned no occurrence counts.")
     want[, N := 0L]
-    return(want[, .(family, genus, species, N)])
+    return(want[, list(family, genus, species, N)])
   }
 
   # A full facet result hitting the requested limit may have been
@@ -236,7 +238,7 @@ count_presences_simple <- function(
   }
   key_column <- key_column[[1L]]
 
-  dt <- dt[!is.na(get(key_column)), .(
+  dt <- dt[!is.na(get(key_column)), list(
     gbif_speciesKey = as.integer(get(key_column)),
     N = as.integer(count)
   )]
@@ -245,13 +247,13 @@ count_presences_simple <- function(
   dt <- dt[gbif_speciesKey %in% keys]
 
   # defensive aggregation in case GBIF/rgbif ever returns duplicate facet keys
-  dt <- dt[, .(N = sum(N)), by = gbif_speciesKey]
+  dt <- dt[, list(N = sum(N)), by = gbif_speciesKey]
 
   out <- dt[want, on = "gbif_speciesKey"]
   out[is.na(N), N := 0L]
 
   data.table::setcolorder(out, c("family", "genus", "species", "N"))
-  out[, .(family, genus, species, N)]
+  out[, list(family, genus, species, N)]
 }
 
 
@@ -317,6 +319,7 @@ count_presences_auth <- function(
     restrict_to_species = TRUE,
     verbose   = TRUE
 ) {
+  N <- NULL
   if (!xor(!is.null(shapefile), !is.null(country))) {
     stop("Provide either 'shapefile' OR 'country' (exclusively).")
   }
@@ -373,10 +376,9 @@ count_presences_auth <- function(
 
   occs_dt <- data.table::as.data.table(occs)
   name_col <- if ("species" %in% names(occs_dt)) "species" else "scientificName"
-  dt <- occs_dt[!is.na(get(name_col)), .N, by = .(species = get(name_col))]
+  dt <- occs_dt[!is.na(get(name_col)), .N, by = list(species = get(name_col))]
 
-  out <- dt[want, on = "species"][, `:=`(family = i.family, genus = i.genus)][
-    , c("i.family","i.genus") := NULL][]
+  out <- dt[want, on = "species"]
   out[is.na(N), N := 0L][]
   data.table::setcolorder(out, c("family","genus","species","N"))
   out[]
@@ -436,7 +438,7 @@ count_presences <- function(
     species,
     shapefile = NULL,
     country   = NULL,
-    method    = c("simple"),
+    method    = c("simple", "auth"),
     year      = c(1999L, as.integer(format(Sys.Date(), "%Y"))),
     ...
 ) {
@@ -447,14 +449,8 @@ count_presences <- function(
     stop("`species` must have columns: family, genus, species")
   }
 
-  m <- tolower(method[1L])
-  if (!m %in% c("simple")) {
-    stop("`method` must be one of: 'simple'")
-  }
-
-  fun <- switch(m,
-                simple = count_presences_simple
-  )
+  m <- match.arg(tolower(method[1L]), c("simple", "auth"))
+  fun <- switch(m, simple = count_presences_simple, auth = count_presences_auth)
 
   fun(
     species   = species,
@@ -465,66 +461,28 @@ count_presences <- function(
   )
 }
 
-extract_gbif_facet_counts <- function(facets, facet) {
-  empty <- data.table::data.table(value = character(), N = integer())
 
-  if (is.null(facets) || length(facets) == 0L) {
-    return(empty)
-  }
-
-  if (is.null(facets[[facet]])) {
-    return(empty)
-  }
-
-  facet_counts <- facets[[facet]]
-
-  # Some rgbif versions / structures may wrap counts inside $counts
-  if (
-    is.list(facet_counts) &&
-    !is.data.frame(facet_counts) &&
-    "counts" %in% names(facet_counts)
-  ) {
-    facet_counts <- facet_counts$counts
-  }
-
-  dt <- data.table::as.data.table(facet_counts)
-
-  if (nrow(dt) == 0L) {
-    return(empty)
-  }
-
-  if (!"count" %in% names(dt)) {
-    stop(
-      "GBIF facet table did not contain a `count` column. Columns were: ",
-      paste(names(dt), collapse = ", ")
-    )
-  }
-
-  value_col <- NULL
-
-  candidates <- c(facet, "name", "key", "value")
-  candidates <- candidates[candidates %in% names(dt)]
-
-  if (length(candidates) > 0L) {
-    value_col <- candidates[[1L]]
-  } else {
-    possible <- setdiff(names(dt), "count")
-    if (length(possible) > 0L) {
-      value_col <- possible[[1L]]
+extract_gbif_facet_counts <- function(facets, facet = "species") {
+  empty <- data.table::data.table(species = character(), N = integer())
+  if (!is.list(facets) || !length(facets)) return(empty)
+  x <- facets[[facet]]
+  if (is.null(x) && is.null(names(facets))) {
+    for (item in facets) {
+      if (!is.list(item)) next
+      if (is.null(item$field) || identical(tolower(item$field), tolower(facet))) {
+        x <- item
+        break
+      }
     }
   }
-
-  if (is.null(value_col)) {
-    stop(
-      "Could not identify the facet value column. Columns were: ",
-      paste(names(dt), collapse = ", ")
-    )
-  }
-
-  dt <- dt[!is.na(get(value_col)), .(
-    value = as.character(get(value_col)),
-    N = as.integer(count)
-  )]
-
-  dt[]
+  if (!is.list(x)) return(empty)
+  if (!is.null(x$counts)) x <- x$counts
+  if (is.list(x) && is.null(names(x))) x <- data.table::rbindlist(x, fill = TRUE)
+  column <- intersect(c(facet, "name", "key", "value"), names(x))
+  if (!length(column) || !"count" %in% names(x)) return(empty)
+  values <- x[[column[1L]]]
+  keep <- !is.na(values)
+  data.table::data.table(species = as.character(values[keep]), N = as.integer(x$count[keep]))
 }
+
+.gbif_count <- function(...) rgbif::occ_count(...)

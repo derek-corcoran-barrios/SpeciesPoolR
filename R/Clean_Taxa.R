@@ -15,7 +15,7 @@
 #'
 #' @export
 #'
-#' @examples
+#' @examplesIf interactive()
 #' Clean_Taxa_Taxize(
 #'   Taxons =  c("Abies concolor", "Abies lowiana", "Canis lupus", "Cannis lupus"),
 #'   verbose = TRUE
@@ -26,25 +26,25 @@
 #' @importFrom readr write_csv
 #' @importFrom tibble rowid_to_column
 Clean_Taxa_Taxize <- function(Taxons, WriteFile = FALSE, verbose = TRUE) {
-  score <- matched_name2 <- TaxaID <- user_supplied_name <- Taxa <- fuzzyLessScore <- currentCanonicalFull <- submittedName <- NULL
+  score <- TaxaID <- user_supplied_name <- Taxa <- fuzzyLessScore <- currentCanonicalFull <- submittedName <- NULL
 
-  NewTaxa <- data.frame(Taxa = Taxons, score = NA, matched_name2 = NA) |>
+  NewTaxa <- data.frame(Taxa = Taxons, score = NA_real_, currentCanonicalFull = NA_character_) |>
     tibble::rowid_to_column(var = "TaxaID")
 
   if (WriteFile) dir.create("Results", showWarnings = FALSE)
 
   # Try vectorized form first
   Temp <- tryCatch(
-    taxize::gna_verifier(NewTaxa$Taxa, data_sources = 11, capitalize = TRUE, fuzzy_uninomial = TRUE),
+    .verify_taxa(NewTaxa$Taxa, data_sources = 11, capitalize = TRUE, fuzzy_uninomial = TRUE),
     error = function(e) NULL
   )
 
   # If vectorized form fails, use loop
   if (is.null(Temp)) {
     if (verbose) message("Vectorized form did not work, switching to loop.")
-    for (i in 1:nrow(NewTaxa)) {
+    for (i in seq_len(nrow(NewTaxa))) {
       try({
-        Temp <- taxize::gna_verifier(
+        Temp <- .verify_taxa(
           NewTaxa$Taxa[i],
           data_sources = 11,
           capitalize = TRUE,
@@ -110,7 +110,7 @@ Clean_Taxa_rgbif <- function(Cleaned_Taxize, WriteFile = FALSE, Species_Only = T
 
   if (WriteFile) dir.create("Results", showWarnings = FALSE)
 
-  rgbif_find <- rgbif::name_backbone_checklist(Cleaned_Taxize$currentCanonicalFull) |>
+  rgbif_find <- .match_taxa(Cleaned_Taxize$currentCanonicalFull) |>
     dplyr::rename(currentCanonicalFull = verbatim_name) |>
     dplyr::relocate(currentCanonicalFull, .before = dplyr::everything()) |>
     dplyr::left_join(Cleaned_Taxize, by = "currentCanonicalFull") |>
@@ -192,7 +192,7 @@ Clean_Taxa_rgbif <- function(Cleaned_Taxize, WriteFile = FALSE, Species_Only = T
 #'
 #' @export
 #'
-#' @examples
+#' @examplesIf interactive()
 #' Cleaned <- Clean_Taxa(c("Canis lupus", "C. lupus"), verbose = TRUE)
 Clean_Taxa <- function(Taxons, WriteFile = FALSE, Species_Only = TRUE, verbose = TRUE) {
   if (length(Taxons) < 10000) {
@@ -211,3 +211,6 @@ Clean_Taxa <- function(Taxons, WriteFile = FALSE, Species_Only = TRUE, verbose =
   }
   return(Final_Result)
 }
+
+.verify_taxa <- function(...) taxize::gna_verifier(...)
+.match_taxa <- function(...) rgbif::name_backbone_checklist(...)

@@ -8,7 +8,7 @@
 #'
 #' @return A list of cleaned, non-empty presence data frames.
 #'
-#' @importFrom dplyr between distinct filter
+#' @importFrom dplyr distinct filter
 #' @importFrom purrr keep map
 #' @export
 filter_valid_presences <- function(x) {
@@ -43,8 +43,8 @@ filter_valid_presences <- function(x) {
           nzchar(species),
           is.finite(decimalLongitude),
           is.finite(decimalLatitude),
-          between(decimalLongitude, -180, 180),
-          between(decimalLatitude, -90, 90)
+          dplyr::between(decimalLongitude, -180, 180),
+          dplyr::between(decimalLatitude, -90, 90)
         ) |>
         distinct(
           species,

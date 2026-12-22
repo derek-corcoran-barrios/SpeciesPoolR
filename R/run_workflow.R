@@ -194,7 +194,7 @@
       x$N,
       x$species
     ), , drop = FALSE]
-    out$selection_rank <- ave(
+    out$selection_rank <- stats::ave(
       seq_len(nrow(out)),
       out$rtrees_group,
       FUN = seq_along
@@ -312,7 +312,7 @@
   }
 
   keep <-
-    as.character(x$species) == expected_species &
+    !is.na(x$species) & as.character(x$species) == expected_species &
     !is.na(x$family) &
     !is.na(x$genus) &
     is.finite(x$decimalLongitude) &
@@ -839,6 +839,8 @@
 #' @param pd_max_cells_per_block Maximum raster cells processed in one PD block.
 #' @param error Global targets error mode. The default, `"null"`, permits the
 #'   explicit status and audit targets to record branch exclusions.
+#' @param run Set to `FALSE` to write the script for inspection without
+#'   launching workers, downloading records or plotting the pipeline.
 #' @param plot If `TRUE`, open [targets::tar_visnetwork()] after the run.
 #'
 #' @return Invisibly, a list containing `script`, `store`, and `output_dir`.
@@ -894,7 +896,11 @@ run_workflow <- function(
     metric_chunk_size = 50L,
     pd_max_cells_per_block = 20000L,
     error = "null",
-    plot = TRUE) {
+    plot = TRUE,
+    run = TRUE) {
+  if (!is.logical(run) || length(run) != 1L || is.na(run)) {
+    stop("`run` must be TRUE or FALSE.", call. = FALSE)
+  }
   if (!xor(!is.null(country), !is.null(shapefile))) {
     stop("Supply exactly one of `country` and `shapefile`.", call. = FALSE)
   }
@@ -996,16 +1002,9 @@ run_workflow <- function(
   ) {
     stop("`dist` must be one positive distance in metres.", call. = FALSE)
   }
-  if (
-    !is.infinite(species_per_group) &&
-      (
-        !is.numeric(species_per_group) ||
-          length(species_per_group) != 1L ||
-          is.na(species_per_group) ||
-          species_per_group != floor(species_per_group) ||
-          species_per_group < 1L
-      )
-  ) {
+  if (!is.numeric(species_per_group) || length(species_per_group) != 1L ||
+      is.na(species_per_group) || species_per_group < 1L ||
+      species_per_group != floor(species_per_group)) {
     stop("`species_per_group` must be a positive integer or Inf.", call. = FALSE)
   }
 
@@ -1062,6 +1061,7 @@ run_workflow <- function(
         VECLIB_MAXIMUM_THREADS = "1"
       )
 
+      steps <- SpeciesPoolR::workflow_steps()
       controller_compute <- crew::crew_controller_local(
         name = "compute",
         workers = !!workers,
@@ -1123,9 +1123,9 @@ run_workflow <- function(
         targets::tar_target(
           Data,
           {
-            out <- SpeciesPoolR:::.workflow_prepare_taxa(Taxa_file)
+            out <- steps$prepare_taxa(Taxa_file)
             out <- dplyr::filter(out, !!filter_expression)
-            SpeciesPoolR:::.workflow_apply_scope(
+            steps$apply_scope(
               out,
               groups = !!groups,
               terrestrial_only = !!terrestrial_only
@@ -1159,7 +1159,7 @@ run_workflow <- function(
         targets::tar_target(
           Selected_taxa,
           {
-            out <- SpeciesPoolR:::.workflow_systematic_group_sample(
+            out <- steps$systematic_group_sample(
               Eligible_taxa,
               groups = !!groups,
               number_per_group = !!species_per_group
@@ -1225,7 +1225,7 @@ run_workflow <- function(
         ),
         targets::tar_target(
           Presences_raw,
-          SpeciesPoolR:::.workflow_get_presences_with_retry(
+          steps$get_presences_with_retry(
             Species,
             country = !!country,
             shapefile = Study_area_file,
@@ -1242,7 +1242,7 @@ run_workflow <- function(
         targets::tar_target(
           Valid_Presences,
           {
-            out <- SpeciesPoolR:::.workflow_validate_presence_branches(
+            out <- steps$validate_presence_branches(
               Presences_raw,
               Species,
               minimum_records = !!minimum_records
@@ -1261,7 +1261,7 @@ run_workflow <- function(
         ),
         targets::tar_target(
           Presence_audit,
-          SpeciesPoolR:::.workflow_presence_audit(
+          steps$presence_audit(
             Presences_raw,
             Species,
             Valid_Presences,
@@ -1270,7 +1270,7 @@ run_workflow <- function(
         ),
         targets::tar_target(
           Species_file_index,
-          SpeciesPoolR:::.workflow_species_file_index(
+          steps$species_file_index(
             names(Valid_Presences)
           )
         ),
@@ -1310,7 +1310,7 @@ run_workflow <- function(
           Current_species_products,
           {
             Species_file_index
-            SpeciesPoolR:::.workflow_project_current_species(
+            steps$project_current_species(
               models = SpeciesModels,
               presences = Valid_Presences,
               buffer = Buffer,
@@ -1328,13 +1328,13 @@ run_workflow <- function(
         ),
         targets::tar_target(
           Current_summary,
-          SpeciesPoolR:::.workflow_read_projection_summaries(
+          steps$read_projection_summaries(
             Current_species_products
           )
         ),
         targets::tar_target(
           Current_status_files,
-          SpeciesPoolR:::.workflow_collect_product_files(
+          steps$collect_product_files(
             Current_species_products,
             "_status.csv"
           ),
@@ -1502,7 +1502,7 @@ run_workflow <- function(
               name = "Richness_all",
               chunk_size = !!metric_chunk_size
             )
-            SpeciesPoolR:::.workflow_raster_output_path(result, path)
+            steps$raster_output_path(result, path)
           },
           format = "file",
           resources = targets::tar_resources(
@@ -1523,7 +1523,7 @@ run_workflow <- function(
               name = paste0("Richness_", Metric_groups),
               chunk_size = !!metric_chunk_size
             )
-            SpeciesPoolR:::.workflow_raster_output_path(result, path)
+            steps$raster_output_path(result, path)
           },
           pattern = map(Group_paths, Metric_groups),
           iteration = "vector",
@@ -1576,7 +1576,7 @@ run_workflow <- function(
               align = "error",
               verbose = TRUE
             )
-            SpeciesPoolR:::.workflow_raster_output_path(result, path)
+            steps$raster_output_path(result, path)
           },
           format = "file",
           resources = targets::tar_resources(
@@ -1601,7 +1601,7 @@ run_workflow <- function(
               align = "error",
               verbose = TRUE
             )
-            SpeciesPoolR:::.workflow_raster_output_path(result, path)
+            steps$raster_output_path(result, path)
           },
           pattern = map(Group_paths, Metric_groups),
           iteration = "vector",
@@ -1629,7 +1629,7 @@ run_workflow <- function(
               max_cells_per_block = !!pd_max_cells_per_block,
               verbose = TRUE
             )
-            SpeciesPoolR:::.workflow_raster_output_path(result, path)
+            steps$raster_output_path(result, path)
           },
           pattern = map(Group_paths, Phylo_tree, Metric_groups),
           iteration = "vector",
@@ -1735,8 +1735,8 @@ run_workflow <- function(
     tidy_eval = TRUE
   )
 
-  targets::tar_make(script = script, store = store)
-  if (isTRUE(plot)) {
+  if (run) targets::tar_make(script = script, store = store)
+  if (run && isTRUE(plot)) {
     targets::tar_visnetwork(script = script, store = store)
   }
 
@@ -1745,4 +1745,29 @@ run_workflow <- function(
     store = store,
     output_dir = output_dir
   ))
+}
+
+#' Access the functions used by generated targets scripts
+#'
+#' [run_workflow()] binds this list in the pipeline so workers can use
+#' the installed package without reaching into its private namespace.
+#' Regenerate the script after upgrading the package.
+#' @return A named list of functions for use by the generated script.
+#' @examples
+#' names(workflow_steps())
+#' @export
+workflow_steps <- function() {
+  list(
+    apply_scope = .workflow_apply_scope,
+    collect_product_files = .workflow_collect_product_files,
+    get_presences_with_retry = .workflow_get_presences_with_retry,
+    prepare_taxa = .workflow_prepare_taxa,
+    presence_audit = .workflow_presence_audit,
+    project_current_species = .workflow_project_current_species,
+    raster_output_path = .workflow_raster_output_path,
+    read_projection_summaries = .workflow_read_projection_summaries,
+    species_file_index = .workflow_species_file_index,
+    systematic_group_sample = .workflow_systematic_group_sample,
+    validate_presence_branches = .workflow_validate_presence_branches
+  )
 }

@@ -297,7 +297,7 @@ predict_maxnet_raster <- function(
 
     if (any(complete)) {
       predicted <- as.numeric(
-        predict(
+        stats::predict(
           Mod,
           newdata = newdata[complete, , drop = FALSE],
           type = type

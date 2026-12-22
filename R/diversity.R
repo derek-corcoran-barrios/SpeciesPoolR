@@ -65,7 +65,7 @@ calc_richness_scenarios <- function(Binary_scenarios, names) {
     scenario_list, names,
     \(stack, nm) calc_richness(stack, name = paste0("Richness_", nm))
   )
-  terra::rast(richness_list)
+  terra::rast(unname(richness_list))
 }
 
 #' Calculate Rarity Weights for Species
@@ -159,7 +159,7 @@ calc_rarity_scenarios <- function(Binary_scenarios, RW, names) {
     names(r) <- paste0("Rarity_", nm)
     r
   })
-  terra::rast(results)
+  terra::rast(unname(results))
 }
 
 #' Generate a Phylogenetic Tree for a Species List
@@ -258,5 +258,5 @@ calc_pd_scenarios <- function(Binary_scenarios, Tree, names) {
     names(r) <- paste0("PD_", nm)
     r
   })
-  terra::rast(results)
+  terra::rast(unname(results))
 }

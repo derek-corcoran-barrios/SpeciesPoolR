@@ -49,11 +49,11 @@ mask_suitability <- function(Model, Mask) {
 #'
 #' @export
 threshold_suitability <- function(Model, Thresholds, threshold = "Thres_95") {
-  th <- Thresholds[
-    match(names(Model), Thresholds$species),
-    threshold
-  ]
-  if (anyNA(th)) {
+  if (!threshold %in% names(Thresholds) || anyDuplicated(Thresholds$species)) {
+    stop("Supply one threshold per species.")
+  }
+  th <- Thresholds[[threshold]][match(names(Model), Thresholds$species)]
+  if (!is.numeric(th) || any(!is.finite(th))) {
     stop("Missing threshold for one or more species.")
   }
   out <- Model

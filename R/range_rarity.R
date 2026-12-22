@@ -247,5 +247,5 @@ calc_range_rarity_scenarios <- function(
     }
   )
 
-  terra::rast(results)
+  terra::rast(unname(results))
 }

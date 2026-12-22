@@ -22,5 +22,7 @@ A data frame with the cleaned taxa and their scores.
 This function cleans a vector of taxa using Taxize and rgbif sequentially.
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 Cleaned <- Clean_Taxa(c("Canis lupus", "C. lupus"), verbose = TRUE)
+\dontshow{\}) # examplesIf}
 }

@@ -21,7 +21,7 @@ species occurrences. Default is \code{NULL}.}
 A data.frame containing the occurrence data for the specified species, including the columns: \code{scientificName}, \code{decimalLatitude}, \code{decimalLongitude}, \code{family}, \code{genus}, and \code{species}.
 }
 \description{
-This function retrieves occurrence data for a given list of species using the \code{GetOccs} function. The function is designed to fetch data for species in Denmark (\code{country = "DK"}) from 1999 to 2023 and return a cleaned data frame with selected columns.
+This function retrieves occurrence data for a given list of species using the \code{GetOccs} function. The function is designed to fetch data from 1999 through the current year and return a cleaned data frame with selected columns.
 }
 \examples{
 \dontrun{

@@ -33,7 +33,8 @@ run_workflow(
   metric_chunk_size = 50L,
   pd_max_cells_per_block = 20000L,
   error = "null",
-  plot = TRUE
+  plot = TRUE,
+  run = TRUE
 )
 }
 \arguments{
@@ -117,6 +118,9 @@ richness or range-rarity reduction group.}
 explicit status and audit targets to record branch exclusions.}
 
 \item{plot}{If \code{TRUE}, open \code{\link[targets:tar_visnetwork]{targets::tar_visnetwork()}} after the run.}
+
+\item{run}{Set to \code{FALSE} to write the script for inspection without
+launching workers, downloading records or plotting the pipeline.}
 }
 \value{
 Invisibly, a list containing \code{script}, \code{store}, and \code{output_dir}.

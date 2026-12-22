@@ -24,9 +24,10 @@ This function cleans a vector of taxa using the Global Names Architecture
 via the \pkg{taxize} package.
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 Clean_Taxa_Taxize(
   Taxons =  c("Abies concolor", "Abies lowiana", "Canis lupus", "Cannis lupus"),
   verbose = TRUE
 )
-
+\dontshow{\}) # examplesIf}
 }
