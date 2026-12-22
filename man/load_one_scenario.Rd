@@ -31,3 +31,11 @@ storage round trip, which is exactly the kind of mismatch that breaks
 prediction against a model trained on the real labels. \code{tar_terra_rast()}
 does support \code{preserve_metadata}, hence loading scenarios one at a time.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+load_one_scenario(f)
+unlink(f)
+}

@@ -7,16 +7,23 @@
 export_rarity(Results, path)
 }
 \arguments{
-\item{Results}{A data.table containing rarity results. This data.table must contain at least the columns
-\code{cell} and \code{Irr}, where \code{cell} refers to the cell index in the raster and \code{Irr} refers to the rarity value.}
+\item{Results}{Data frame with one \code{Landuse}, unique \code{cell} numbers and
+a numeric \code{Irr} column. Supply only cells within the grid.}
 
-\item{path}{A character string specifying the file path to a raster template. This raster is used as a template for the output raster.}
+\item{path}{Path to a single-layer raster template.}
 }
 \value{
-A character string indicating the file path of the output Cloud-Optimized GeoTIFF.
+The output path under \code{Results/Rarity}. Existing files are overwritten.
 }
 \description{
 This function takes a data.table of rarity results and a path to a raster template.
 It generates a \code{SpatRaster} object using the \code{terra} package, populates it with the rarity values,
 and writes the result out as a Cloud-Optimized GeoTIFF.
+}
+\examples{
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_rarity(data.frame(cell = 1, Landuse = "meadow", Irr = 1), f)
+}
 }

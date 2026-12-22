@@ -27,8 +27,8 @@ A data frame containing the GBIF-cleaned taxonomic list.
 Clean the taxonomic list using GBIF.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 Cleaned_Taxize <- Clean_Taxa_Taxize(c("Abies concolor", "Canis lupus"), verbose = TRUE)
 Clean_Taxa_rgbif(Cleaned_Taxize, verbose = TRUE)
-}
+\dontshow{\}) # examplesIf}
 }

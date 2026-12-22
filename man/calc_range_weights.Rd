@@ -51,3 +51,8 @@ independently for each scenario would make successful range expansion reduce
 a species' rarity weight and would therefore partly penalize a scenario for
 improving habitat.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+calc_range_weights(r, unit = "cells")
+}

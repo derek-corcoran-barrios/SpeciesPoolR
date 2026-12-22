@@ -4,7 +4,7 @@
 \alias{PredictSuitability}
 \title{Predict Habitat Suitability From Already-Fitted Models}
 \usage{
-PredictSuitability(Models, file, categorical = NULL)
+PredictSuitability(Models, file, categorical = NULL, blocks_in_memory = 4L)
 }
 \arguments{
 \item{Models}{A named list of fitted \code{maxnet} models (or \code{NULL} entries),
@@ -18,6 +18,10 @@ the models.}
 
 \item{categorical}{Optional character vector naming which layer(s) are
 categorical. See \code{\link[=SampleEnv]{SampleEnv()}}.}
+
+\item{blocks_in_memory}{Positive integer passed to the internal block-based
+raster predictor. Default \code{4L}. Lower-memory systems can increase this
+value to request smaller processing blocks.}
 }
 \value{
 A multi-layer \code{SpatRaster}, one layer per species (named by
@@ -32,4 +36,16 @@ the current land-use raster for a baseline prediction, or a hypothetical
 scenario raster (same layers, different values) to see how suitability
 would shift under that scenario -- same models either time, so any
 difference reflects the land-use change itself, not modeling noise.
+}
+\examples{
+set.seed(17)
+training <- data.frame(species = "A", climate = seq_len(400) / 400,
+                       Pres = stats::rbinom(400, 1, 0.4))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 9, xmax = 12,
+                 ymin = 54, ymax = 57, vals = seq_len(400) / 400)
+names(r) <- "climate"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+PredictSuitability(list(A = ModelSpecies(training)), f)
+unlink(f)
 }

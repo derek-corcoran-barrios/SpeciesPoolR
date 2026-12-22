@@ -33,3 +33,11 @@ branching with \code{\link[=load_one_scenario]{load_one_scenario()}} via \code{g
 instead of wrapping this in \code{tar_terra_sprc()} -- see \code{\link[=load_one_scenario]{load_one_scenario()}}
 for why.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+load_scenario_collection(c(first = f, second = f))
+unlink(f)
+}

@@ -39,3 +39,8 @@ Species weights are matched to raster layers BY NAME, not by position.
 Species missing from the weight table cause an error. Species with baseline
 weight 0 contribute 0 to the score.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+calc_range_rarity(r, calc_range_weights(r))
+}

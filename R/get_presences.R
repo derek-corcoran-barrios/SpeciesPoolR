@@ -20,11 +20,9 @@
 #' @importFrom rgbif occ_data
 #' @importFrom janitor make_clean_names
 #' @importFrom utils write.table
-#' @examples
+#' @examplesIf interactive()
 #' # Get occurrence data for species in FinalSpeciesList
-#' \donttest{
 #' Presences <- GetOccs(Species = c("Abies concolor", "Canis lupus"), WriteFile = FALSE)
-#' }
 
 GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL, shapefile = NULL, limit = 10000, Log = FALSE, ...){
 
@@ -44,25 +42,25 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
     stop("Limit argument must be a numeric value")
   }
 
-  if(WriteFile == T){
+  if (WriteFile){
     dir.create("Occs", showWarnings = FALSE)
-  } else if(WriteFile == F){
+  } else if (!WriteFile){
     Presences <- list()
   }
 
-  if(Log == T){
+  if (Log){
     log_file <- paste0("Occs_Log_", format(Sys.time(), "%Y-%m-%d_%H-%M-%S"), ".csv")
     write.table(data.frame(Species = character(), Start_time = character(), End_time = character(), Error = character(), Num_presences = numeric()), file = log_file, row.names = FALSE, sep = ",")
   }
 
-  for(i in 1:length(Species)){
+  for(i in seq_along(Species)){
     message(paste("Starting species", i))
 
     # Check if RDS file already exists
     rds_file <- paste0("Occs/",janitor::make_clean_names(unique(Species[i])),".rds")
-    if (file.exists(rds_file)) {
+    if (WriteFile && file.exists(rds_file)) {
       message(paste("Skipping", Species[i], "- RDS file already exists"))
-      if(Log == T){
+      if (Log){
         log_entry <- data.frame(Species = Species[i], Start_time = NA, End_time = NA, Error = "RDS file exists", Num_presences = NA)
         write.table(log_entry, file = log_file, append = TRUE, row.names = FALSE, col.names = FALSE, sep = ",")
       }
@@ -72,8 +70,8 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
     # Download occurrence data
     Occs <- tryCatch(
       expr = {
-        rgbif::occ_data(scientificName = Species[i],
-                        hasCoordinate = T,
+        .gbif_data(scientificName = Species[i],
+                        hasCoordinate = TRUE,
                         continent = continent,
                         country = country,
                         hasGeospatialIssue = FALSE,
@@ -82,7 +80,7 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
       },
       error = function(e) {
         message(paste("Error for species", Species[i], Sys.time()))
-        if(Log == T){
+        if (Log){
           log_entry <- data.frame(Species = Species[i], Start_time = NA, End_time = format(Sys.time()), Error = "Error downloading occurrence data", Num_presences = NA)
           write.table(log_entry, file = log_file, append = TRUE, row.names = FALSE, col.names = FALSE, sep = ",")
         }
@@ -93,12 +91,12 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
     if (is.null(Occs)) {
       message(paste("Skipping", Species[i], "- Error downloading occurrence data"))
     } else {
-      if(WriteFile == T){
+      if (WriteFile){
         try({saveRDS(Occs$data, rds_file)})
-      } else if(WriteFile == F){
+      } else if (!WriteFile){
         Presences[[i]] <- Occs$data
       }
-      if(Log == T){
+      if (Log){
         if(is.null(Occs$data)){
           log_entry <- data.frame(Species = Species[i], Start_time = format(Sys.time()), End_time = format(Sys.time()), Error = NA, Num_presences = 0)
         } else if (!is.null(Occs$data)){
@@ -114,14 +112,14 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
     message(paste(i, "of", length(Species), "ready!", Sys.time()))
   }
 
-  if(WriteFile == F){
+  if (!WriteFile){
     return(Presences)
   }
 }
 
 #' Get Occurrence Data for a Given Species List
 #'
-#' This function retrieves occurrence data for a given list of species using the `GetOccs` function. The function is designed to fetch data for species in Denmark (`country = "DK"`) from 1999 to 2023 and return a cleaned data frame with selected columns.
+#' This function retrieves occurrence data for a given list of species using the `GetOccs` function. The function is designed to fetch data from 1999 through the current year and return a cleaned data frame with selected columns.
 #'
 #' @param species A vector of species to use.
 #' @param shapefile A shapefile (with lat/long coordinates) defining the area of interest.
@@ -134,18 +132,15 @@ GetOccs <- function(Species, WriteFile = FALSE, continent = NULL, country = NULL
 #' @importFrom dplyr select
 #' @importFrom purrr keep map reduce
 #' @importFrom terra geom hull vect
-#' @examples
-#' \dontrun{
-#' # Assume `species_list` is a data.frame with a column named `species`
-#' presences <- get_presences(species_list)
-#' }
+#' @examplesIf interactive()
+#' presences <- get_presences("Quercus robur", country = "DK", limit = 50)
 #' @export
 
 get_presences <- function(species, country = NULL, shapefile = NULL, limit = 100000){
   scientificName <- decimalLatitude <- decimalLongitude <- family <- genus <- NULL
   geometry <- NULL
 
-  if(!is.null(shapefile) & is.null(country)){
+  if (!is.null(shapefile) && is.null(country)){
     try({
       geometry <- wkt_rect_ccw(shapefile)
       message("Geometry created: ", geometry)
@@ -156,11 +151,7 @@ get_presences <- function(species, country = NULL, shapefile = NULL, limit = 100
     }
   }
 
-  # Directly use species without unique() or as.character()
   species_list <- species
-
-  # Check the type and content of species_list
-
   if (length(species_list) == 0) {
     stop("Species list is empty. Please check the input data.")
   }
@@ -173,9 +164,11 @@ get_presences <- function(species, country = NULL, shapefile = NULL, limit = 100
                 year=paste0("1999,", format(Sys.time(), "%Y")),
                 geometry = geometry)
 
-  try({DF <- DF |>
-    purrr::keep(\(x) !is.null(x)) |>
-    purrr::map(~dplyr::select(.x,scientificName, decimalLatitude, decimalLongitude, family, genus, species)) |>
-    purrr::reduce(dplyr::bind_rows)})
-  return(DF)
+  columns <- c("scientificName", "decimalLatitude", "decimalLongitude",
+               "family", "genus", "species")
+  DF <- purrr::keep(DF, is.data.frame)
+  if (!length(DF)) stop("No occurrence tables returned by GBIF.")
+  dplyr::bind_rows(DF) |> dplyr::select(dplyr::all_of(columns))
 }
+
+.gbif_data <- function(...) rgbif::occ_data(...)

@@ -41,8 +41,8 @@ If \code{WriteFile = TRUE}, this function does not return anything. If \code{Wri
 This function uses the \code{rgbif} package to get occurrence data from the Global Biodiversity Information Facility (GBIF) API.
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Get occurrence data for species in FinalSpeciesList
-\donttest{
 Presences <- GetOccs(Species = c("Abies concolor", "Canis lupus"), WriteFile = FALSE)
-}
+\dontshow{\}) # examplesIf}
 }

@@ -51,7 +51,7 @@ A convenient place to define them is your \code{~/.Renviron}.
 }
 
 \examples{
-\dontrun{
+\dontshow{if (interactive() && identical(Sys.getenv("RUN_GBIF_DOWNLOAD"), "yes")) withAutoprint(\{ # examplesIf}
 # Set GBIF creds in ~/.Renviron:
 # GBIF_USER=youruser
 # GBIF_PWD=yourpassword
@@ -70,8 +70,7 @@ out <- count_presences_auth(
   verbose   = TRUE
 )
 head(out)
-}
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link{count_presences_simple}}, \code{\link{count_presences}}, \code{\link{wkt_rect_ccw}}

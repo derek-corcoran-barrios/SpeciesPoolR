@@ -28,3 +28,11 @@ extent (e.g. testing/demo purposes). For a real analysis with
 externally-produced scenarios or a larger source extent that needs
 cropping to a study area, use \code{\link[=load_scenario_collection]{load_scenario_collection()}} instead.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+make_landuse_scenarios(f, 1, c(2, 3), c("wet", "dry"))
+unlink(f)
+}

@@ -7,13 +7,23 @@
 export_pd(Results, path)
 }
 \arguments{
-\item{Results}{A data.table containing Phylogenetic Diversity results. This data.table must contain at least the columns
-\code{cell} and \code{PD}, where \code{cell} refers to the cell index in the raster and \code{PD} refers to the Phylogenetic Diversity value.}
+\item{Results}{Data frame with one \code{Landuse}, unique \code{cell} numbers and
+a numeric \code{PD} column. Supply only cells within the grid.}
 
-\item{path}{A character string specifying the file path to a raster template. This raster is used as a template for the output raster.}
+\item{path}{Path to a single-layer raster template.}
+}
+\value{
+The output path under \code{Results/PD}. Existing files are overwritten.
 }
 \description{
 This function takes a data.table of Phylogenetic Diversity results and a path to a raster template.
 It generates a \code{SpatRaster} object using the \code{terra} package, populates it with the Phylogenetic Diversity values,
 and writes the result out as a Cloud-Optimized GeoTIFF.
+}
+\examples{
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_pd(data.frame(cell = 1, Landuse = "meadow", PD = 1), f)
+}
 }

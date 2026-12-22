@@ -21,7 +21,6 @@ You can optionally apply a filter expression to the dataset before returning it.
 The function returns a \code{data.frame} with the filtered results for further processing in the pipeline.
 }
 \examples{
-\dontrun{
 # Read in data without filtering
 f <- system.file("ex/Species_List.csv", package="SpeciesPoolR")
 data <- get_data(f)
@@ -34,5 +33,4 @@ filtered_data <- get_data(
    Class == "Magnoliopsida"
   )
 )
-}
 }

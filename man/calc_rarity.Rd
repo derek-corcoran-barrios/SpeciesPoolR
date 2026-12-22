@@ -17,3 +17,9 @@ A data frame containing the Index of Relative Rarity (Irr) for each cell, along 
 \description{
 This function calculates the Index of Relative Rarity (Irr) for species assemblages based on their occurrences in specific land-use types. It uses the rarity weights calculated from the \code{calc_rarity_weight} function.
 }
+\examples{
+counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+                      Landuse = "meadow")
+calc_rarity(records, calc_rarity_weight(counts))
+}

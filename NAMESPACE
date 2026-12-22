@@ -11,18 +11,26 @@ export(ModelSpecies)
 export(PredictScenarios)
 export(PredictSuitability)
 export(SampleEnv)
+export(assess_projection_status)
+export(audit_tree_coverage)
+export(build_pool_index)
+export(build_rtrees_tree)
 export(calc_pd)
+export(calc_pd_files)
 export(calc_pd_raster)
 export(calc_pd_scenarios)
 export(calc_range_rarity)
+export(calc_range_rarity_files)
 export(calc_range_rarity_scenarios)
 export(calc_range_weights)
+export(calc_range_weights_files)
 export(calc_rarity)
 export(calc_rarity_raster)
 export(calc_rarity_scenarios)
 export(calc_rarity_weight)
 export(calc_richness)
 export(calc_richness_scenarios)
+export(classify_rtrees_group)
 export(count_presences)
 export(count_presences_auth)
 export(count_presences_simple)
@@ -42,31 +50,46 @@ export(load_scenario_collection)
 export(make_buffer)
 export(make_final_presences)
 export(make_landuse_scenarios)
+export(make_projection_audit)
 export(mask_suitability)
 export(mask_suitability_scenarios)
 export(mask_suitability_stack)
+export(projection_exclusions)
+export(projection_status_levels)
+export(projection_status_record)
+export(projection_terminal_statuses)
+export(query_pool)
+export(read_projection_status)
 export(rtrees_supported_filter)
 export(run_workflow)
+export(select_projection_paths)
+export(sum_binary_files_tree)
+export(summarise_model_branches)
+export(summarise_pool)
 export(threshold_suitability)
 export(threshold_suitability_scenarios)
 export(wkt_rect_ccw)
+export(workflow_steps)
 export(write_cog)
-import(data.table)
+export(write_projection_status)
 importFrom(Rarity,
   Irr,
   rWeights
 )
-importFrom(V.PhyloMaker,phylo.maker)
-importFrom(crew,crew_controller_local)
+importFrom(crew,
+  crew_controller_group,
+  crew_controller_local
+)
 importFrom(data.table,
   "%chin%",
+  ":=",
+  .N,
   as.data.table,
   dcast,
   melt
 )
 importFrom(dplyr,
   across,
-  between,
   bind_rows,
   distinct,
   filter,
@@ -78,7 +101,7 @@ importFrom(dplyr,
   select,
   ungroup
 )
-importFrom(geotargets,tar_terra_rast)
+importFrom(geotargets,tar_terra_vect)
 importFrom(janitor,make_clean_names)
 importFrom(maxnet,maxnet)
 importFrom(picante,pd)
@@ -96,7 +119,6 @@ importFrom(readr,
 )
 importFrom(readxl,read_xlsx)
 importFrom(rgbif,occ_data)
-importFrom(rlang,enquo)
 importFrom(stats,quantile)
 importFrom(stringr,str_replace_all)
 importFrom(targets,
@@ -108,16 +130,15 @@ importFrom(targets,
 )
 importFrom(taxize,gna_verifier)
 importFrom(terra,
-  "values<-",
   aggregate,
   allNA,
   app,
   as.data.frame,
   as.factor,
+  blocks,
   buffer,
   cellSize,
   centroids,
-  convHull,
   crop,
   crs,
   disagg,
@@ -127,18 +148,24 @@ importFrom(terra,
   global,
   hull,
   ifel,
+  init,
   is.factor,
   is.lonlat,
   mask,
-  ncell,
   nlyr,
   project,
   rast,
+  readStart,
+  readStop,
+  readValues,
   spatSample,
   sprc,
   values,
   vect,
   writeRaster,
+  writeStart,
+  writeStop,
+  writeValues,
   xmax,
   xmin,
   ymax,

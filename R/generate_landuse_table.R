@@ -14,7 +14,7 @@
 #' HabSut <- system.file("ex/HabSut.tif", package = "SpeciesPoolR")
 #'
 #' # Use the function to get the data frame
-#' generate_landuse_table(path = HabSut)
+#' head(generate_landuse_table(path = HabSut))
 #'
 #' @export
 generate_landuse_table <- function(path) {
@@ -43,7 +43,7 @@ generate_landuse_table <- function(path) {
 #' HabSut <- system.file("ex/HabSut.tif", package = "SpeciesPoolR")
 #'
 #' # Use the function to generate and transform the land-use suitability table
-#' generate_long_landuse_table(path = HabSut)
+#' head(generate_long_landuse_table(path = HabSut))
 #'
 #' @export
 generate_long_landuse_table <- function(path) {
@@ -82,9 +82,14 @@ generate_long_landuse_table <- function(path) {
 #'
 #' @importFrom data.table as.data.table %chin%
 #' @importFrom dplyr mutate
-#' @import data.table
 #'
 #' @export
+#' @examples
+#' make_final_presences(
+#'   data.frame(cell = 1:2, Habitat = c("forest", "meadow")),
+#'   data.frame(cell = 1:2, species = "A"),
+#'   data.frame(species = "A", Landuse = "meadow")
+#' )
 make_final_presences <- function(Long_LU_table, Long_Buffer_gbif, LookUpTable)
   {
   . <- cell <- Habitat <- Landuse <- Pres <- species <- NULL
@@ -102,18 +107,18 @@ make_final_presences <- function(Long_LU_table, Long_Buffer_gbif, LookUpTable)
     Long_LU_table[, Habitat := as.character(Habitat)]
 
     # Check feasible habitats for the particular species
-    Feasible_Landuses <- LookUpTable[species %chin% unique(Long_Buffer_gbif$species)]
+    Feasible_Landuses <- as.data.table(LookUpTable)[species %in% unique(Long_Buffer_gbif$species)]
 
     # Transform Landuse into habitat and remove the prefix
     Feasible_Landuses[, Habitat := Landuse]
-    Feasible_Landuses[, Pres := NULL]
+    if ("Pres" %in% names(Feasible_Landuses)) Feasible_Landuses[, Pres := NULL]
     Feasible_Landuses <- Feasible_Landuses[Landuse != "Exclude"]
 
     # Get only the cells that can become the feasible Landuses
     Available_Cells <- Long_LU_table[Habitat %chin% unique(as.character(Feasible_Landuses$Habitat))]
 
     # Check which of the available cells for the species can be in a habitat suitable for the species
-    FeasibleCells <- Long_Buffer_gbif[cell %chin% unique(Available_Cells$cell)]
+    FeasibleCells <- as.data.table(Long_Buffer_gbif)[cell %in% unique(Available_Cells$cell)]
 
     # Join all three data.tables
     result <- FeasibleCells[Available_Cells, on = "cell", nomatch = 0, allow.cartesian = TRUE]

@@ -18,12 +18,10 @@ A data frame containing combined species presence data with columns \code{cell},
 This function reads and combines species presence data from multiple files within a specified folder for a given land use type.
 }
 \examples{
-\dontrun{
-  # Example usage:
-  folder <- system.file("ex/", package="SpeciesPoolR")
-  list.files(folder, pattern = ".zip")
-  Landuse <- "ForestDryPoor"
-  presences <- GetLandusePresences(folder, Landuse)
-  head(presences)
-}
+records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+                      Landuse = "meadow")
+folder <- tempfile()
+export_final_presences(records, folder)
+GetLandusePresences(folder, "meadow")
+unlink(folder, recursive = TRUE)
 }
