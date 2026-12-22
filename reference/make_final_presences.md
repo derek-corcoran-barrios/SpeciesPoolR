@@ -34,3 +34,16 @@ make_final_presences(Long_LU_table, Long_Buffer_gbif, LookUpTable)
 A data table with the filtered species presences. The returned data
 table includes the `cell` identifier and the corresponding `species`
 that can thrive in that cell based on the habitat suitability.
+
+## Examples
+
+``` r
+make_final_presences(
+  data.frame(cell = 1:2, Habitat = c("forest", "meadow")),
+  data.frame(cell = 1:2, species = "A"),
+  data.frame(species = "A", Landuse = "meadow")
+)
+#>     cell species Landuse
+#>    <int>  <char>  <char>
+#> 1:     2       A  meadow
+```

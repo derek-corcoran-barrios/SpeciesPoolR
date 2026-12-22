@@ -18,8 +18,9 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/how_to_use.html">How to use the SpeciesPoolR package</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/how_to_use.html">How to use SpeciesPoolR</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/derek-corcoran-barrios/SpeciesPoolR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -34,7 +35,7 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="build-and-inspect-a-workflow">Build and inspect a workflow<a class="anchor" aria-label="anchor" href="#build-and-inspect-a-workflow"></a></h2>
 
 
 
@@ -44,6 +45,52 @@
 
 
       <dl><dt>
+
+          <code><a href="run_workflow.html">run_workflow()</a></code>
+
+        </dt>
+        <dd>Run a file-backed SpeciesPoolR diversity workflow</dd>
+
+        <dt>
+
+          <code><a href="workflow_steps.html">workflow_steps()</a></code>
+
+        </dt>
+        <dd>Access the functions used by generated targets scripts</dd>
+      </dl></div><div class="section level2">
+      <h2 id="query-species-pools-and-evaluate-plans">Query species pools and evaluate plans<a class="anchor" aria-label="anchor" href="#query-species-pools-and-evaluate-plans"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="build_pool_index.html">build_pool_index()</a></code> <code><a href="build_pool_index.html">query_pool()</a></code> <code><a href="build_pool_index.html">summarise_pool()</a></code>
+
+        </dt>
+        <dd>Index and evaluate species pools across scenarios</dd>
+      </dl></div><div class="section level2">
+      <h2 id="prepare-taxa-and-retrieve-occurrences">Prepare taxa and retrieve occurrences<a class="anchor" aria-label="anchor" href="#prepare-taxa-and-retrieve-occurrences"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="get_data.html">get_data()</a></code>
+
+        </dt>
+        <dd>Read in Data from a CSV or XLSX File</dd>
+
+        <dt>
 
           <code><a href="Clean_Taxa.html">Clean_Taxa()</a></code>
 
@@ -66,24 +113,31 @@
 
         <dt>
 
-          <code><a href="Convex_20.html">Convex_20()</a></code>
+          <code><a href="count_presences.html">count_presences()</a></code>
 
         </dt>
-        <dd>Convex_20</dd>
+        <dd>Unified interface for GBIF presence counts</dd>
 
         <dt>
 
-          <code><a href="FitSpeciesModels.html">FitSpeciesModels()</a></code>
+          <code><a href="count_presences_simple.html">count_presences_simple()</a></code>
 
         </dt>
-        <dd>Fit Species Distribution Models</dd>
+        <dd>Fast presence counts via GBIF facets</dd>
 
         <dt>
 
-          <code><a href="GetLandusePresences.html">GetLandusePresences()</a></code>
+          <code><a href="count_presences_auth.html">count_presences_auth()</a></code>
 
         </dt>
-        <dd>Get Landuse Presences</dd>
+        <dd>Reproducible presence counts via GBIF downloads (authenticated)</dd>
+
+        <dt>
+
+          <code><a href="get_presences.html">get_presences()</a></code>
+
+        </dt>
+        <dd>Get Occurrence Data for a Given Species List</dd>
 
         <dt>
 
@@ -91,6 +145,71 @@
 
         </dt>
         <dd>Get occurrence data</dd>
+
+        <dt>
+
+          <code><a href="filter_valid_presences.html">filter_valid_presences()</a></code>
+
+        </dt>
+        <dd>Filter Valid Species Presences</dd>
+
+        <dt>
+
+          <code><a href="wkt_rect_ccw.html">wkt_rect_ccw()</a></code>
+
+        </dt>
+        <dd>Build a CCW WKT polygon from a shapefile (lon/lat)</dd>
+
+        <dt>
+
+          <code><a href="rtrees_supported_filter.html">rtrees_supported_filter()</a></code>
+
+        </dt>
+        <dd>Filter for Species Covered by rtrees Megatrees</dd>
+
+        <dt>
+
+          <code><a href="classify_rtrees_group.html">classify_rtrees_group()</a></code>
+
+        </dt>
+        <dd>Classify taxa into rtrees megatree groups</dd>
+      </dl></div><div class="section level2">
+      <h2 id="fit-models-and-project-scenarios">Fit models and project scenarios<a class="anchor" aria-label="anchor" href="#fit-models-and-project-scenarios"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="make_buffer.html">make_buffer()</a></code>
+
+        </dt>
+        <dd>Build buffered occurrence geometries around species records</dd>
+
+        <dt>
+
+          <code><a href="Convex_20.html">Convex_20()</a></code>
+
+        </dt>
+        <dd>Convex_20</dd>
+
+        <dt>
+
+          <code><a href="SampleEnv.html">SampleEnv()</a></code>
+
+        </dt>
+        <dd>Sample Environmental Data for Species Presences or Background Locations</dd>
+
+        <dt>
+
+          <code><a href="FitSpeciesModels.html">FitSpeciesModels()</a></code>
+
+        </dt>
+        <dd>Fit Species Distribution Models</dd>
 
         <dt>
 
@@ -115,209 +234,6 @@
 
         <dt>
 
-          <code><a href="Richness_PD.html">Richness_PD</a></code>
-
-        </dt>
-        <dd>Species Richness and Phylogenetic Diversity Data</dd>
-
-        <dt>
-
-          <code><a href="Richness_Rar.html">Richness_Rar</a></code>
-
-        </dt>
-        <dd>Species Richness and Rarity Data</dd>
-
-        <dt>
-
-          <code><a href="SampleEnv.html">SampleEnv()</a></code>
-
-        </dt>
-        <dd>Sample Environmental Data for Species Presences or Background Locations</dd>
-
-        <dt>
-
-          <code><a href="calc_pd.html">calc_pd()</a></code>
-
-        </dt>
-        <dd>Calculate Phylogenetic Diversity</dd>
-
-        <dt>
-
-          <code><a href="calc_pd_raster.html">calc_pd_raster()</a></code>
-
-        </dt>
-        <dd>Calculate Phylogenetic Diversity, Cell by Cell</dd>
-
-        <dt>
-
-          <code><a href="calc_pd_scenarios.html">calc_pd_scenarios()</a></code>
-
-        </dt>
-        <dd>Calculate Phylogenetic Diversity Across a Collection of Scenarios</dd>
-
-        <dt>
-
-          <code><a href="calc_range_rarity.html">calc_range_rarity()</a></code>
-
-        </dt>
-        <dd>Calculate Range-Size Rarity / Irreplaceability</dd>
-
-        <dt>
-
-          <code><a href="calc_range_rarity_scenarios.html">calc_range_rarity_scenarios()</a></code>
-
-        </dt>
-        <dd>Calculate Range-Size Rarity Across Scenarios</dd>
-
-        <dt>
-
-          <code><a href="calc_range_weights.html">calc_range_weights()</a></code>
-
-        </dt>
-        <dd>Calculate Baseline Range-Size Rarity Weights</dd>
-
-        <dt>
-
-          <code><a href="calc_rarity.html">calc_rarity()</a></code>
-
-        </dt>
-        <dd>Calculate the Index of Relative Rarity for Species Assemblages</dd>
-
-        <dt>
-
-          <code><a href="calc_rarity_raster.html">calc_rarity_raster()</a></code>
-
-        </dt>
-        <dd>Calculate the Index of Relative Rarity, Cell by Cell</dd>
-
-        <dt>
-
-          <code><a href="calc_rarity_scenarios.html">calc_rarity_scenarios()</a></code>
-
-        </dt>
-        <dd>Calculate Rarity Across a Collection of Scenarios</dd>
-
-        <dt>
-
-          <code><a href="calc_rarity_weight.html">calc_rarity_weight()</a></code>
-
-        </dt>
-        <dd>Calculate Rarity Weights for Species</dd>
-
-        <dt>
-
-          <code><a href="calc_richness.html">calc_richness()</a></code>
-
-        </dt>
-        <dd>Compute Species Richness</dd>
-
-        <dt>
-
-          <code><a href="calc_richness_scenarios.html">calc_richness_scenarios()</a></code>
-
-        </dt>
-        <dd>Compute Richness Across a Collection of Scenarios</dd>
-
-        <dt>
-
-          <code><a href="count_presences.html">count_presences()</a></code>
-
-        </dt>
-        <dd>Unified interface for GBIF presence counts</dd>
-
-        <dt>
-
-          <code><a href="count_presences_auth.html">count_presences_auth()</a></code>
-
-        </dt>
-        <dd>Reproducible presence counts via GBIF downloads (authenticated)</dd>
-
-        <dt>
-
-          <code><a href="count_presences_simple.html">count_presences_simple()</a></code>
-
-        </dt>
-        <dd>Fast presence counts via GBIF facets</dd>
-
-        <dt>
-
-          <code><a href="create_thresholds.html">create_thresholds()</a></code>
-
-        </dt>
-        <dd>Create Prediction Thresholds for Species Distribution Models</dd>
-
-        <dt>
-
-          <code><a href="export_final_presences.html">export_final_presences()</a></code>
-
-        </dt>
-        <dd>Export Final Species Presences to CSV Files</dd>
-
-        <dt>
-
-          <code><a href="export_pd.html">export_pd()</a></code>
-
-        </dt>
-        <dd>Export Phylogenetic Diversity to Cloud-Optimized GeoTIFF</dd>
-
-        <dt>
-
-          <code><a href="export_rarity.html">export_rarity()</a></code>
-
-        </dt>
-        <dd>Export Rarity to Cloud-Optimized GeoTIFF</dd>
-
-        <dt>
-
-          <code><a href="export_richness.html">export_richness()</a></code>
-
-        </dt>
-        <dd>Export Species Richness to Cloud-Optimized GeoTIFF</dd>
-
-        <dt>
-
-          <code><a href="filter_valid_presences.html">filter_valid_presences()</a></code>
-
-        </dt>
-        <dd>Filter Valid Species Presences</dd>
-
-        <dt>
-
-          <code><a href="generate_landuse_table.html">generate_landuse_table()</a></code>
-
-        </dt>
-        <dd>Generate a Land-Use Suitability Table</dd>
-
-        <dt>
-
-          <code><a href="generate_long_landuse_table.html">generate_long_landuse_table()</a></code>
-
-        </dt>
-        <dd>Generate and Transform a Land-Use Suitability Table</dd>
-
-        <dt>
-
-          <code><a href="generate_tree.html">generate_tree()</a></code>
-
-        </dt>
-        <dd>Generate a Phylogenetic Tree for a Species List</dd>
-
-        <dt>
-
-          <code><a href="get_data.html">get_data()</a></code>
-
-        </dt>
-        <dd>Read in Data from a CSV or XLSX File</dd>
-
-        <dt>
-
-          <code><a href="get_presences.html">get_presences()</a></code>
-
-        </dt>
-        <dd>Get Occurrence Data for a Given Species List</dd>
-
-        <dt>
-
           <code><a href="load_one_scenario.html">load_one_scenario()</a></code>
 
         </dt>
@@ -332,24 +248,17 @@
 
         <dt>
 
-          <code><a href="make_buffer.html">make_buffer()</a></code>
-
-        </dt>
-        <dd>Build buffered occurrence geometries around species records</dd>
-
-        <dt>
-
-          <code><a href="make_final_presences.html">make_final_presences()</a></code>
-
-        </dt>
-        <dd>Filter Species Presences by Habitat Suitability</dd>
-
-        <dt>
-
           <code><a href="make_landuse_scenarios.html">make_landuse_scenarios()</a></code>
 
         </dt>
         <dd>Build Land-Use Scenario Rasters by Recoding a Category (Convenience Helper)</dd>
+
+        <dt>
+
+          <code><a href="create_thresholds.html">create_thresholds()</a></code>
+
+        </dt>
+        <dd>Create Prediction Thresholds for Species Distribution Models</dd>
 
         <dt>
 
@@ -374,20 +283,6 @@
 
         <dt>
 
-          <code><a href="rtrees_supported_filter.html">rtrees_supported_filter()</a></code>
-
-        </dt>
-        <dd>Filter for Species Covered by rtrees Megatrees</dd>
-
-        <dt>
-
-          <code><a href="run_workflow.html">run_workflow()</a></code>
-
-        </dt>
-        <dd>Run the SpeciesPoolR Workflow</dd>
-
-        <dt>
-
           <code><a href="threshold_suitability.html">threshold_suitability()</a></code>
 
         </dt>
@@ -399,13 +294,301 @@
 
         </dt>
         <dd>Threshold Every Scenario's Masked Suitability into Binary Presence</dd>
+      </dl></div><div class="section level2">
+      <h2 id="audit-projections-and-select-files">Audit projections and select files<a class="anchor" aria-label="anchor" href="#audit-projections-and-select-files"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="assess_projection_status.html">assess_projection_status()</a></code>
+
+        </dt>
+        <dd>Assess a completed continuous projection and threshold</dd>
 
         <dt>
 
-          <code><a href="wkt_rect_ccw.html">wkt_rect_ccw()</a></code>
+          <code><a href="make_projection_audit.html">make_projection_audit()</a></code>
 
         </dt>
-        <dd>Build a CCW WKT polygon from a shapefile (lon/lat)</dd>
+        <dd>Build a complete projection audit</dd>
+
+        <dt>
+
+          <code><a href="projection_status_levels.html">projection_status_levels()</a></code>
+
+        </dt>
+        <dd>List recognized projection statuses</dd>
+
+        <dt>
+
+          <code><a href="projection_terminal_statuses.html">projection_terminal_statuses()</a></code>
+
+        </dt>
+        <dd>List terminal projection exclusions</dd>
+
+        <dt>
+
+          <code><a href="projection_status_record.html">projection_status_record()</a></code>
+
+        </dt>
+        <dd>Create one standardized projection-status record</dd>
+
+        <dt>
+
+          <code><a href="write_projection_status.html">write_projection_status()</a></code>
+
+        </dt>
+        <dd>Write a projection-status marker</dd>
+
+        <dt>
+
+          <code><a href="read_projection_status.html">read_projection_status()</a></code>
+
+        </dt>
+        <dd>Read projection-status markers</dd>
+
+        <dt>
+
+          <code><a href="projection_exclusions.html">projection_exclusions()</a></code>
+
+        </dt>
+        <dd>Derive terminal species exclusions from a projection audit</dd>
+
+        <dt>
+
+          <code><a href="select_projection_paths.html">select_projection_paths()</a></code>
+
+        </dt>
+        <dd>Validate and select binary projection paths</dd>
+
+        <dt>
+
+          <code><a href="summarise_model_branches.html">summarise_model_branches()</a></code>
+
+        </dt>
+        <dd>Summarize per-species model branches</dd>
+      </dl></div><div class="section level2">
+      <h2 id="measure-richness-and-rarity">Measure richness and rarity<a class="anchor" aria-label="anchor" href="#measure-richness-and-rarity"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="calc_richness.html">calc_richness()</a></code>
+
+        </dt>
+        <dd>Compute Species Richness</dd>
+
+        <dt>
+
+          <code><a href="calc_richness_scenarios.html">calc_richness_scenarios()</a></code>
+
+        </dt>
+        <dd>Compute Richness Across a Collection of Scenarios</dd>
+
+        <dt>
+
+          <code><a href="sum_binary_files_tree.html">sum_binary_files_tree()</a></code>
+
+        </dt>
+        <dd>Sum many binary raster files with bounded memory</dd>
+
+        <dt>
+
+          <code><a href="calc_range_weights.html">calc_range_weights()</a></code>
+
+        </dt>
+        <dd>Calculate Baseline Range-Size Rarity Weights</dd>
+
+        <dt>
+
+          <code><a href="calc_range_weights_files.html">calc_range_weights_files()</a></code>
+
+        </dt>
+        <dd>Calculate baseline range-size weights from raster files</dd>
+
+        <dt>
+
+          <code><a href="calc_range_rarity.html">calc_range_rarity()</a></code>
+
+        </dt>
+        <dd>Calculate Range-Size Rarity / Irreplaceability</dd>
+
+        <dt>
+
+          <code><a href="calc_range_rarity_files.html">calc_range_rarity_files()</a></code>
+
+        </dt>
+        <dd>Calculate file-backed range-size rarity</dd>
+
+        <dt>
+
+          <code><a href="calc_range_rarity_scenarios.html">calc_range_rarity_scenarios()</a></code>
+
+        </dt>
+        <dd>Calculate Range-Size Rarity Across Scenarios</dd>
+
+        <dt>
+
+          <code><a href="calc_rarity_weight.html">calc_rarity_weight()</a></code>
+
+        </dt>
+        <dd>Calculate Rarity Weights for Species</dd>
+
+        <dt>
+
+          <code><a href="calc_rarity.html">calc_rarity()</a></code>
+
+        </dt>
+        <dd>Calculate the Index of Relative Rarity for Species Assemblages</dd>
+
+        <dt>
+
+          <code><a href="calc_rarity_raster.html">calc_rarity_raster()</a></code>
+
+        </dt>
+        <dd>Calculate the Index of Relative Rarity, Cell by Cell</dd>
+
+        <dt>
+
+          <code><a href="calc_rarity_scenarios.html">calc_rarity_scenarios()</a></code>
+
+        </dt>
+        <dd>Calculate Rarity Across a Collection of Scenarios</dd>
+      </dl></div><div class="section level2">
+      <h2 id="measure-phylogenetic-diversity">Measure phylogenetic diversity<a class="anchor" aria-label="anchor" href="#measure-phylogenetic-diversity"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="build_rtrees_tree.html">build_rtrees_tree()</a></code>
+
+        </dt>
+        <dd>Build one rtrees phylogeny</dd>
+
+        <dt>
+
+          <code><a href="audit_tree_coverage.html">audit_tree_coverage()</a></code>
+
+        </dt>
+        <dd>Audit species coverage in a phylogenetic tree</dd>
+
+        <dt>
+
+          <code><a href="generate_tree.html">generate_tree()</a></code>
+
+        </dt>
+        <dd>Generate a Phylogenetic Tree for a Species List</dd>
+
+        <dt>
+
+          <code><a href="calc_pd.html">calc_pd()</a></code>
+
+        </dt>
+        <dd>Calculate Phylogenetic Diversity</dd>
+
+        <dt>
+
+          <code><a href="calc_pd_raster.html">calc_pd_raster()</a></code>
+
+        </dt>
+        <dd>Calculate Phylogenetic Diversity, Cell by Cell</dd>
+
+        <dt>
+
+          <code><a href="calc_pd_files.html">calc_pd_files()</a></code>
+
+        </dt>
+        <dd>Calculate file-backed phylogenetic diversity</dd>
+
+        <dt>
+
+          <code><a href="calc_pd_scenarios.html">calc_pd_scenarios()</a></code>
+
+        </dt>
+        <dd>Calculate Phylogenetic Diversity Across a Collection of Scenarios</dd>
+      </dl></div><div class="section level2">
+      <h2 id="work-with-habitat-tables-and-export-results">Work with habitat tables and export results<a class="anchor" aria-label="anchor" href="#work-with-habitat-tables-and-export-results"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="generate_landuse_table.html">generate_landuse_table()</a></code>
+
+        </dt>
+        <dd>Generate a Land-Use Suitability Table</dd>
+
+        <dt>
+
+          <code><a href="generate_long_landuse_table.html">generate_long_landuse_table()</a></code>
+
+        </dt>
+        <dd>Generate and Transform a Land-Use Suitability Table</dd>
+
+        <dt>
+
+          <code><a href="make_final_presences.html">make_final_presences()</a></code>
+
+        </dt>
+        <dd>Filter Species Presences by Habitat Suitability</dd>
+
+        <dt>
+
+          <code><a href="export_final_presences.html">export_final_presences()</a></code>
+
+        </dt>
+        <dd>Export Final Species Presences to CSV Files</dd>
+
+        <dt>
+
+          <code><a href="GetLandusePresences.html">GetLandusePresences()</a></code>
+
+        </dt>
+        <dd>Get Landuse Presences</dd>
+
+        <dt>
+
+          <code><a href="export_pd.html">export_pd()</a></code>
+
+        </dt>
+        <dd>Export Phylogenetic Diversity to Cloud-Optimized GeoTIFF</dd>
+
+        <dt>
+
+          <code><a href="export_rarity.html">export_rarity()</a></code>
+
+        </dt>
+        <dd>Export Rarity to Cloud-Optimized GeoTIFF</dd>
+
+        <dt>
+
+          <code><a href="export_richness.html">export_richness()</a></code>
+
+        </dt>
+        <dd>Export Species Richness to Cloud-Optimized GeoTIFF</dd>
 
         <dt>
 
@@ -413,8 +596,32 @@
 
         </dt>
         <dd>Write Cloud-Optimized GeoTIFF (COG)</dd>
+      </dl></div><div class="section level2">
+      <h2 id="example-data">Example data<a class="anchor" aria-label="anchor" href="#example-data"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="Richness_Rar.html">Richness_Rar</a></code>
+
+        </dt>
+        <dd>Species Richness and Rarity Data</dd>
+
+        <dt>
+
+          <code><a href="Richness_PD.html">Richness_PD</a></code>
+
+        </dt>
+        <dd>Species Richness and Phylogenetic Diversity Data</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

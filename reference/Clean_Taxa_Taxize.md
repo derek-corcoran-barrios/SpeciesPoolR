@@ -33,14 +33,10 @@ A data frame with the cleaned taxa and their scores.
 ## Examples
 
 ``` r
+if (FALSE) { # interactive()
 Clean_Taxa_Taxize(
   Taxons =  c("Abies concolor", "Abies lowiana", "Canis lupus", "Cannis lupus"),
   verbose = TRUE
 )
-#> 4 of 4 names resolved; 2 unique accepted names (non-synonyms).
-#> # A tibble: 2 × 4
-#>   Taxa           score currentCanonicalFull TaxaID
-#>   <chr>          <dbl> <chr>                 <int>
-#> 1 Abies concolor     1 Abies concolor            1
-#> 2 Canis lupus        1 Canis lupus               3
+}
 ```

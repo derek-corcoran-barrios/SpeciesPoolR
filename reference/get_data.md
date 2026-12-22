@@ -33,10 +33,16 @@ filtered.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 # Read in data without filtering
 f <- system.file("ex/Species_List.csv", package="SpeciesPoolR")
 data <- get_data(f)
+#> Rows: 200 Columns: 8
+#> ── Column specification ────────────────────────────────────────────────────────
+#> Delimiter: ","
+#> chr (8): redlist_2010, Kingdom, Phyllum, Class, Order, Family, Genus, Species
+#> 
+#> ℹ Use `spec()` to retrieve the full column specification for this data.
+#> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 
 # Read in data and filter for Plantae kingdom and certain taxon ranges
 filtered_data <- get_data(
@@ -46,5 +52,11 @@ filtered_data <- get_data(
    Class == "Magnoliopsida"
   )
 )
-} # }
+#> Rows: 200 Columns: 8
+#> ── Column specification ────────────────────────────────────────────────────────
+#> Delimiter: ","
+#> chr (8): redlist_2010, Kingdom, Phyllum, Class, Order, Family, Genus, Species
+#> 
+#> ℹ Use `spec()` to retrieve the full column specification for this data.
+#> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 ```

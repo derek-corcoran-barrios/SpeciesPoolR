@@ -14,7 +14,7 @@ count_presences(
   species,
   shapefile = NULL,
   country = NULL,
-  method = c("simple"),
+  method = c("simple", "auth"),
   year = c(1999L, as.integer(format(Sys.Date(), "%Y"))),
   ...
 )
@@ -85,7 +85,7 @@ Other GBIF helpers:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive()
 f_species <- system.file("ex/Species_List.csv", package = "SpeciesPoolR")
 shp       <- system.file("ex/Aarhus.shp",      package = "SpeciesPoolR")
 sp        <- SpeciesPoolR::get_data(f_species)
@@ -94,7 +94,5 @@ clean     <- SpeciesPoolR::Clean_Taxa(sp$Species)
 # Fast
 out1 <- count_presences(clean, shapefile = shp, method = "simple")
 
-# Robust (requires GBIF_USER/GBIF_PWD/GBIF_EMAIL)
-out2 <- count_presences(clean, shapefile = shp, method = "auth", restrict_to_species = TRUE)
-} # }
+}
 ```

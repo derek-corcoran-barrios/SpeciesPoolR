@@ -43,3 +43,22 @@ load_scenario_collection(files, crop_to = NULL, categorical = NULL)
 ## Value
 
 A `SpatRasterCollection`, one member per scenario, named as in `files`.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+load_scenario_collection(c(first = f, second = f))
+#> class       : SpatRasterCollection
+#> length      : 2
+#> nrow        : 2, 2
+#> ncol        : 2, 2
+#> nlyr        : 1, 1
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> crs (first) : lon/lat WGS 84 (EPSG:4326)
+#> names       : first, second
+unlink(f)
+```

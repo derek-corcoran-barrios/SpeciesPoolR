@@ -1,339 +1,916 @@
-# How to use the SpeciesPoolR package
+# How to use SpeciesPoolR
 
-## SpeciesPoolR
+## Overview
 
-[![R-CMD-check](https://github.com/derek-corcoran-barrios/SpeciesPoolR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/derek-corcoran-barrios/SpeciesPoolR/actions/workflows/R-CMD-check.yaml)
+SpeciesPoolR creates spatial species pools from taxonomic data, GBIF
+occurrences, environmental predictors, and explicit dispersal
+assumptions. The current large-analysis workflow keeps one binary raster
+per projected species and calculates biodiversity metrics without
+loading the full cells-by-species stack into memory.
 
-The goal of the SpeciesPoolR package is to generate potential species
-pools and their summary metrics in a spatial way. You can install the
-package directly from GitHub:
+The small example runs during the build. The remaining workflow
+templates require your own files and access to external services. They
+follow the multi-group pilot.
+
+1.  define the taxonomic and environmental scope;
+2.  count and download occurrences;
+3.  fit and project one model per species;
+4.  record and audit branch outcomes;
+5.  select a complete, comparable projection set;
+6.  calculate richness and range-size rarity; and
+7.  build, audit, and apply one `rtrees` phylogeny per taxonomic group.
+
+The examples are deliberately explicit about validation. A model or
+projection failure is not a biological absence and must not be
+represented by an all-zero raster.
+
+## Installation
 
 ``` r
 
-#install.packages("remotes")
-remotes::install_github("derek-corcoran-barrios/SpeciesPoolR")
+install.packages("remotes")
+
+remotes::install_github(
+  "derek-corcoran-barrios/SpeciesPoolR",
+  ref = "Geotargets",
+  dependencies = TRUE
+)
 ```
 
-No you can load the package
+The group-specific phylogenetic workflow uses `ape`, `rtrees` and
+`megatrees`. The command above requests the suggested packages as well.
+
+Load the packages used interactively in this vignette:
 
 ``` r
 
 library(SpeciesPoolR)
-#> Warning: replacing previous import 'data.table::between' by 'dplyr::between'
-#> when loading 'SpeciesPoolR'
+library(dplyr)
+library(terra)
+library(targets)
 ```
 
-## Motivation for the pacakge
+## Explore a small species pool
 
-### Rare species are common and important
+A species pool is the set of species that could occur in a place under a
+given habitat scenario. To compare habitat plans, keep the individual
+predictions. A richness map alone cannot tell you which species two
+cells share.
 
-In ecological research, the debate on whether rare species outnumber
-common species within communities is pivotal for understanding
-biodiversity and guiding conservation efforts. Numerous studies have
-shown that rare species typically dominate large ecological assemblages,
-although common species often exert a more substantial influence on
-overall species richness patterns (Magurran and Henderson 2003; Bregović
-et al. 2019; Schalkwyk et al. 2019). This complexity underscores the
-need for innovative approaches in studying biodiversity, particularly
-since rare species are challenging to model using traditional Species
-Distribution Models (SDMs) due to their low occurrence rates (Boyd et
-al. 2022).
-
-Given the limitations of SDMs in capturing the dynamics of rare species,
-it is essential to develop alternative methods for integrating these
-species into biodiversity assessments and conservation planning.
-Although rare species contribute uniquely to functional diversity and
-ecosystem stability, especially in specific habitats (Chapman et al.
-2018; Säterberg et al. 2019), their elusiveness in ecological models
-presents a significant challenge. The question of the minimum number of
-presence records required for reliable SDMs is crucial. Research has
-shown that while as few as 10-15 presence observations can produce
-nonrandom models for some species (Støa et al. 2019), others require
-higher thresholds—ranging from 14 to 25 records depending on the
-species’ prevalence and geographic range (Proosdij et al. 2016; Sampaio
-and Cavalcante 2023). These findings suggest that even sparse datasets
-can be useful, but the threshold varies significantly depending on
-species traits and habitat characteristics. Therefore, researchers must
-explore novel analytical frameworks and conservation strategies that
-better accommodate the ecological importance of rare species, thereby
-enhancing our ability to manage and preserve biodiversity effectively
-(Reddin et al. 2015).
-
-In highly degraded habitats, such as Denmark, where over 60% of the land
-is dominated by agriculture and less than 10% remains as natural
-habitat, traditional SDMs may face further limitations. The scarcity of
-natural habitats means that presence records are often skewed towards
-human-modified landscapes, complicating the modeling of species’
-ecological preferences. In such contexts, where the majority of
-occurrences may not reflect the species’ natural behaviors or habitat
-use, relying on complex SDMs could lead to misleading predictions.
-Instead, simpler algorithms that incorporate basic dispersal mechanisms
-and habitat filtering might be more effective. By reducing assumptions
-about habitat preferences, these methods can provide a more realistic
-framework for conservation planning, particularly when dealing with the
-restoration of agricultural lands into natural habitats.
-
-For rare species, and indeed for many others, this approach may offer a
-more practical solution in scenarios where detailed ecological data is
-sparse or unreliable. Studies have suggested that in such landscapes,
-simplistic models that prioritize dispersal and broad habitat
-suitability over intricate ecological niches can better capture species’
-potential distributions and their responses to environmental changes
-(Guisan et al. 2006; Thuiller et al. 2005), an example to this approach
-would be range bagging (Drake 2015). This pragmatic approach is
-especially pertinent when planning conservation actions in areas where
-habitat degradation has left little intact nature, and it ensures that
-even under data constraints, effective biodiversity management can still
-be pursued.
-
-## Required Data Files
-
-To effectively execute the `SpeciesPoolR` workflow, a set of essential
-data files must be provided. These files contain the necessary spatial
-and taxonomic information that underpin the various analytical steps in
-the package. Below, we detail each required file and its role within the
-workflow.
-
-### Species List File
-
-- **File Type**: CSV or Excel file
-
-- **Description**: The species list file serves as the foundational
-  dataset, comprising the species of interest for your analysis. At a
-  minimum, this file must include a column for the scientific names of
-  species (`Species`). Additional taxonomic columns, such as `Kingdom`,
-  `Class`, and `Family`, may also be included to facilitate filtering
-  and subgroup analyses.
-
-An example of this file is provided within the package and can be
-accessed using the following code:
+This example runs offline. Each file represents one species on a
+two-by-two grid of 200 m squares. Cell numbers start at the upper left
+and run across each row.
 
 ``` r
 
-exampleSpecies <- system.file("ex/Species_List.csv", package="SpeciesPoolR")
-print(exampleSpecies)
-#> [1] "/home/runner/work/_temp/Library/SpeciesPoolR/ex/Species_List.csv"
-```
+library(SpeciesPoolR)
+write_grid <- function(values) {
+  r <- terra::rast(nrows = 2, ncols = 2, xmin = 500000, xmax = 500400,
+                   ymin = 6200000, ymax = 6200400, crs = "EPSG:25832",
+                   vals = values)
+  path <- tempfile(fileext = ".tif")
+  terra::writeRaster(r, path)
+  path
+}
 
-This dataset is further discussed in the section on [Reading and
-Filtering Data](#step-1-reading-and-filtering-data), with a filtered
-subset displayed in Table @ref(tab:tablespecies).
-
-### Shapefile
-
-- **File Type**: Shapefile (.shp)
-
-- **Description**: The shapefile delineates the geographic area of
-  interest, which can range from a broad region, such as a country, to a
-  more specific locality, such as a nature reserve. This file is
-  utilized to spatially constrain species occurrences, ensuring that
-  only those within the defined boundaries are included in the analysis.
-
-If a shapefile is unavailable, a two-letter country code (e.g., “DK” for
-Denmark) may be provided as an alternative to specify the area of
-interest.
-
-An example shapefile is included in the package and can be accessed as
-follows:
-
-``` r
-
-shp <- system.file("ex/Aarhus.shp", package="SpeciesPoolR")
-print(shp)
-#> [1] "/home/runner/work/_temp/Library/SpeciesPoolR/ex/Aarhus.shp"
-```
-
-The shapefile’s application is illustrated in the section on [Counting
-Species Presences](#step-3-counting-species-presences), where it is used
-to delineate the boundaries of Aarhus commune, as shown in Figure
-@ref(fig:plotshapefile).
-
-![Outline of the comune of
-Aarhus](how_to_use_files/figure-html/plotshapefile-1.png)
-
-Outline of the comune of Aarhus
-
-### Raster Template File
-
-- **File Type**: Raster file (e.g., .tif)
-
-- **Description**: The raster template file is employed as a spatial
-  reference for rasterizing species presence buffers. It must cover the
-  entire area of interest and possess a resolution appropriate for the
-  intended analysis. This template ensures consistent spatial alignment
-  across all raster-based operations.
-
-You can explore an example of this file using the following code:
-
-``` r
-
-template <- system.file("ex/LU_Aarhus.tif", package="SpeciesPoolR")
-print(template)
-#> [1] "/home/runner/work/_temp/Library/SpeciesPoolR/ex/LU_Aarhus.tif"
-```
-
-The raster template’s role in buffer creation is further explained in
-the section on [Creating Buffers Around Species
-Presences](#step-1-creating-buffers-around-species-presences), with an
-example shown in Figure @ref(fig:plottemplate).
-
-![Raster of the Aarhus comune, the package will use Non NA cells as part
-of the template](how_to_use_files/figure-html/plottemplate-1.png)
-
-Raster of the Aarhus comune, the package will use Non NA cells as part
-of the template
-
-### Land-Use Raster File
-
-- **File Type**: Raster file (e.g., .tif)
-
-- **Description**: This file contains land-use classifications for the
-  study area, where each raster cell is assigned to a specific land-use
-  category (e.g., forest, wetland, urban). This data is crucial for
-  modeling habitat suitability, enabling the filtering of species
-  occurrences based on the prevalent land uses within their potential
-  habitats.
-
-An example file is provided in the package:
-
-``` r
-
-LU <- system.file("ex/LU_Aarhus.tif", package="SpeciesPoolR")
-print(LU)
-#> [1] "/home/runner/work/_temp/Library/SpeciesPoolR/ex/LU_Aarhus.tif"
-```
-
-The land-use raster is identical to the template shown in Figure
-@ref(fig:plottemplate).
-
-### Land-Use Suitability Raster File
-
-- **File Type**: Raster file (e.g., .tif)
-
-- **Description**: This file comprises binary suitability values for
-  various land-use types within the study area, indicating whether each
-  land-use type is suitable (value = 1) or unsuitable (value = 0) for
-  the habitat of interest. The data is subsequently transformed into a
-  long-format table, which is integral to the habitat filtering and
-  species distribution modeling processes.
-
-An example raster file is available in the package, and its application
-is discussed in the section on [Preparing Land-Use
-Data](#preparing-land-use-data). A visualization of this file is
-presented in Figure @ref(fig:plotexampleLU).
-
-![Landuse suitability for 8 different landuses in the aarhus
-commune](how_to_use_files/figure-html/plotexampleLU-1.png)
-
-Landuse suitability for 8 different landuses in the aarhus commune
-
-## Using SpeciesPoolR Manually
-
-### Importing and Downloading Species Presences
-
-#### Step 1: Reading and Filtering Data
-
-If you are going to use each of the functions of the SpeciesPoolR
-manually and sequentially, the first step would be to read in a species
-list from either a CSV or an XLSX file. You can use the get_data
-function for this. The function allows you to filter your data in a
-dplyr-like style:
-
-``` r
-
-f <- system.file("ex/Species_List.csv", package="SpeciesPoolR")
-filtered_data <- get_data(
-   file = f,
-   filter = quote(Kingdom == "Plantae" & 
-                    Class == "Magnoliopsida" & 
-                    Family == "Fabaceae")
+paths <- list(
+  meadow = c(clover = write_grid(c(1, 1, 0, 0)),
+             willow = write_grid(c(0, 1, 0, 0))),
+  marsh = c(clover = write_grid(c(0, 0, 0, 0)),
+            willow = write_grid(c(1, 0, 1, 1)))
 )
-#> Rows: 200 Columns: 8
-#> ── Column specification ────────────────────────────────────────────────────────
-#> Delimiter: ","
-#> chr (8): redlist_2010, Kingdom, Phyllum, Class, Order, Family, Genus, Species
-#> 
-#> ℹ Use `spec()` to retrieve the full column specification for this data.
-#> ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+db <- tempfile(fileext = ".sqlite")
+build_pool_index(paths, db)
+plan <- data.frame(cell = 1:3, scenario = c("meadow", "meadow", "marsh"))
+query_pool(db, plan)
+#>   cell scenario species
+#> 1    1   meadow  clover
+#> 2    2   meadow  clover
+#> 3    2   meadow  willow
+#> 4    3    marsh  willow
+result <- summarise_pool(db, plan, cell_area_km2 = 0.04, thresholds_km2 = 0.04)
+result$species
+#>   species cells area_km2
+#> 1  clover     2     0.08
+#> 2  willow     2     0.08
+result$turnover
+#>   pairs empty_pairs  sorensen jaccard
+#> 1     2           0 0.6666667    0.75
 ```
 
-This will generate a dataset that can be used subsequently to count
-species presences and download species data as seen in table
-@ref(tab:tablespecies)
+Each species occupies two selected cells, or 0.08 km². Cells 1 and 2
+share clover. Cells 1 and 3 share no species. The diagonal pair 2 and 3
+does not count. Change the plan and reuse the same database to test
+another allocation.
 
-| redlist_2010 | Kingdom | Phyllum | Class | Order | Family | Genus | Species |
-|:---|:---|:---|:---|:---|:---|:---|:---|
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Vicia | Vicia sepium |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Genista | Genista tinctoria |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Trifolium | Trifolium vesiculosum |
-| LC | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Vicia | Vicia sativa |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Lathyrus | Lathyrus latifolius |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Anthyllis | Anthyllis vulneraria |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Vicia | Vicia sepium |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Lathyrus | Lathyrus japonicus |
-| NA | Plantae | Magnoliophyta | Magnoliopsida | Fabales | Fabaceae | Vicia | Vicia villosa |
+### Evaluate a restoration plan
 
-Species that will be used to generate species pools {.table}
+For real projections, run
+[`select_projection_paths()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/select_projection_paths.md)
+separately for each scenario after auditing failures. Pass those named
+vectors as `list(meadow = meadow_paths, marsh = marsh_paths)`. Use
+exactly the same species in every scenario so the denominator stays
+comparable. Rebuild the index when a prediction changes. A plan must
+refer to the same grid, including its extent, resolution and coordinate
+system.
 
-## References
+``` r
 
-Boyd, Jennifer Nagel, Jill T. Anderson, Jessica R. Brzyski, Carol J.
-Baskauf, and J. Cruse-Sanders. 2022. “Eco-Evolutionary Causes and
-Consequences of Rarity in Plants: A Meta-Analysis.” *The New
-Phytologist*, ahead of print. <https://doi.org/10.1111/nph.18172>.
+result$thresholds
+#>   threshold_km2 proportion
+#> 1          0.04          1
+result$cells
+#>   cell scenario richness
+#> 1    1   meadow        1
+#> 2    2   meadow        2
+#> 3    3    marsh        1
 
-Bregović, Petra, C. Fišer, and M. Zagmajster. 2019. “Contribution of
-Rare and Common Species to Subterranean Species Richness Patterns.”
-*Ecology and Evolution* 9: 11606–18.
-<https://doi.org/10.1002/ece3.5604>.
+alternative <- transform(plan, scenario = "marsh")
+second <- summarise_pool(db, alternative, 0.04, 0.04)
+second$thresholds
+#>   threshold_km2 proportion
+#> 1          0.04        0.5
+second$cells
+#>   cell scenario richness
+#> 1    1    marsh        1
+#> 2    2    marsh        0
+#> 3    3    marsh        1
+```
 
-Chapman, Abbie S. A., V. Tunnicliffe, and A. Bates. 2018. “Both Rare and
-Common Species Make Unique Contributions to Functional Diversity in an
-Ecosystem Unaffected by Human Activities.” *Diversity and Distributions*
-24: 568–78. <https://doi.org/10.1111/ddi.12712>.
+The alternative has no clover, so only half the indexed species exceed
+0.04 km². A valid empty cell has richness zero. If even one prediction
+is missing for a selected cell, the query stops. Use an equal-area grid
+and supply the area of one cell in km². The default cutoffs of 10 and
+500 km² are strict. At 0.04 km² per cell a species needs 251 or 12,501
+cells, respectively. These are model-based comparisons of selected
+habitat. They cannot establish persistence or a formal Red List
+category.
 
-Drake, John M. 2015. “Range Bagging: A New Method for Ecological Niche
-Modelling from Presence-Only Data.” *Journal of the Royal Society
-Interface* 12 (107): 20150086.
+The turnover table reports one minus the median similarity for each
+index. For richness values *a* and *b* and *c* shared species, Sørensen
+similarity is *2c/(a+b)* and Jaccard similarity is *c/(a+b−c)*. A pair
+with one empty cell has zero similarity. Pairs with two empty cells are
+reported separately and omitted from the medians.
 
-Guisan, Antoine, Olivier Broennimann, Robin Engler, et al. 2006. “Using
-Niche-Based Models to Improve the Sampling of Rare Species.”
-*Conservation Biology* 20 (2): 501–11.
+The SQLite file stores presences under a scenario, cell and species
+index.
+[`query_pool()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/build_pool_index.md)
+materialises every matching presence. For large selections use
+[`summarise_pool()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/build_pool_index.md),
+which returns counts per cell and species and computes medians from a
+vector of neighbouring pairs. The database can be large for widespread
+species. Keep it on a local disk and restrict access if the predictions
+concern sensitive taxa.
 
-Magurran, A., and P. Henderson. 2003. “Explaining the Excess of Rare
-Species in Natural Species Abundance Distributions.” *Nature* 422:
-714–16. <https://doi.org/10.1038/nature01547>.
+## Input data
 
-Proosdij, A. V., M. Sosef, J. Wieringa, and N. Raes. 2016. “Minimum
-Required Number of Specimen Records to Develop Accurate Species
-Distribution Models.” *Ecography* 39: 542–52.
-<https://doi.org/10.1111/ECOG.01509>.
+### Taxonomic table
 
-Reddin, Carl J., J. Bothwell, and J. Lennon. 2015. “Between-Taxon
-Matching of Common and Rare Species Richness Patterns.” *Global Ecology
-and Biogeography* 24: 1476–86. <https://doi.org/10.1111/GEB.12372>.
+[`run_workflow()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/run_workflow.md)
+accepts a CSV or XLSX taxon file. For a large analysis, first create and
+retain the output of
+[`Clean_Taxa()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/Clean_Taxa.md)
+so GBIF taxonomic resolution does not need to be repeated every time the
+target graph changes.
 
-Sampaio, A. C. G., and A. Cavalcante. 2023. “Accurate Species
-Distribution Models: Minimum Required Number of Specimen Records in the
-Caatinga Biome.” *Anais Da Academia Brasileira de Ciencias* 95 2:
-e20201421. <https://doi.org/10.1590/0001-3765202320201421>.
+The cleaned table should contain these lower-case columns:
 
-Säterberg, Torbjörn, T. Jonsson, J. Yearsley, Sofia Berg, and B.
-Ebenman. 2019. “A Potential Role for Rare Species in Ecosystem
-Dynamics.” *Scientific Reports* 9.
-<https://doi.org/10.1038/s41598-019-47541-6>.
+- `species`;
+- `genus`;
+- `family`;
+- `kingdom`;
+- `class`;
+- `order`; and
+- `gbif_speciesKey`.
 
-Schalkwyk, J., J. Pryke, and M. Samways. 2019. “Contribution of Common
-Vs. Rare Species to Species Diversity Patterns in Conservation
-Corridors.” *Ecological Indicators*, ahead of print.
-<https://doi.org/10.1016/J.ECOLIND.2019.05.014>.
+``` r
 
-Støa, Bente, R. Halvorsen, J. Stokland, and V. I. Gusarov. 2019. “How
-Much Is Enough? Influence of Number of Presence Observations on the
-Performance of Species Distribution Models.” *Sommerfeltia* 39: 1–28.
-<https://doi.org/10.2478/som-2019-0001>.
+taxa <- SpeciesPoolR::get_data("Clean_Taxa.csv")
 
-Thuiller, Wilfried, Sandra Lavorel, Miguel B. Araújo, Martin T. Sykes,
-and I. Colin Prentice. 2005. “Climate Change Threats to Plant Diversity
-in Europe.” *Proceedings of the National Academy of Sciences* 102 (23):
-8245–50. <https://doi.org/10.1073/pnas.0409902102>.
+required <- c(
+  "species",
+  "genus",
+  "family",
+  "kingdom",
+  "class",
+  "order",
+  "gbif_speciesKey"
+)
+stopifnot(all(required %in% names(taxa)))
+```
+
+For a simpler input file containing a `Species` column:
+
+``` r
+
+raw_taxa <- SpeciesPoolR::get_data("Species_List.csv")
+taxa <- SpeciesPoolR::Clean_Taxa(raw_taxa$Species)
+readr::write_csv(taxa, "Clean_Taxa.csv")
+```
+
+### Study area
+
+Use either a two-letter country code or a vector file. The GBIF count
+and occurrence functions require exactly one of them.
+
+``` r
+
+country <- "DK"
+study_area_file <- NULL
+```
+
+When a vector file is used, SpeciesPoolR queries the bounding rectangle
+of that geometry. For coastal or island regions, a GBIF country code is
+often a closer match to the intended area.
+
+### Environmental predictors
+
+Predictors may combine categorical and continuous raster layers. All
+files must describe the same model domain and have compatible geometry.
+
+``` r
+
+current_predictors <- readRDS(
+  "Predictors/current_predictor_paths.rds"
+)
+stopifnot(all(file.exists(current_predictors)))
+
+predictor_stack <- terra::rast(current_predictors)
+predictor_stack
+```
+
+In the examples below, the categorical layer is called `Landuse` and the
+other layers are continuous climate predictors.
+
+## Define taxonomic and environmental scope
+
+### rtrees-supported taxa
+
+[`classify_rtrees_group()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/classify_rtrees_group.md)
+assigns the exact labels expected by
+[`rtrees::get_tree()`](https://daijiang.github.io/rtrees/reference/get_tree.html):
+
+``` r
+
+taxa$rtrees_group <- SpeciesPoolR::classify_rtrees_group(taxa)
+
+taxa |>
+  count(rtrees_group, sort = TRUE)
+```
+
+The possible non-missing groups are:
+
+- `plant`;
+- `bird`;
+- `mammal`;
+- `amphibian`;
+- `reptile`;
+- `fish`;
+- `shark_ray`;
+- `bee`; and
+- `butterfly`.
+
+The `rtrees` reptile megatree is restricted to Squamata. Species are
+therefore classified as `reptile` only when their `class` or `order` is
+`Squamata`. Turtles and crocodilians remain unsupported rather than
+being forced into the wrong tree.
+
+The equivalent filter can be applied while reading a cleaned table:
+
+``` r
+
+supported_taxa <- SpeciesPoolR::get_data(
+  "Clean_Taxa.csv",
+  filter = SpeciesPoolR::rtrees_supported_filter()
+)
+```
+
+### Predictor-domain scope
+
+Tree support alone does not determine whether a taxon can be modeled
+with a particular predictor stack. For example, a fin whale is supported
+by the mammal tree, but a terrestrial CHELSA plus land-use raster is not
+a defensible environmental domain for that species.
+
+The tested terrestrial pilot retained these groups:
+
+``` r
+
+terrestrial_groups <- c(
+  "plant",
+  "bird",
+  "mammal",
+  "amphibian",
+  "reptile",
+  "bee",
+  "butterfly"
+)
+```
+
+It also excluded marine mammal, sirenian, and pinniped families.
+`run_workflow(terrestrial_only = TRUE)` applies both rules
+automatically. Do not change this to `FALSE` unless the predictor stack
+and mask represent the additional aquatic environment.
+
+## Count and select candidates
+
+[`count_presences_simple()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/count_presences_simple.md)
+makes one regional GBIF facet request and joins counts back to the
+requested species keys. It avoids building a query whose size grows with
+the number of candidate taxa.
+
+``` r
+
+counts <- SpeciesPoolR::count_presences_simple(
+  taxa,
+  country = country,
+  retries = 5L,
+  verbose = TRUE
+)
+
+eligible_taxa <- taxa |>
+  inner_join(
+    counts |>
+      select(species, N) |>
+      distinct(species, .keep_all = TRUE),
+    by = "species"
+  ) |>
+  filter(
+    rtrees_group %in% terrestrial_groups,
+    is.finite(N),
+    N >= 20L
+  )
+```
+
+A balanced pilot should not simply take the six commonest species in
+each group. The tested workflow orders candidates by regional GBIF count
+and selects evenly spaced ranks, thereby sampling uncommon,
+intermediate, and common taxa reproducibly. The public
+[`run_workflow()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/run_workflow.md)
+performs that systematic selection when `species_per_group` is finite.
+
+## Download and validate occurrences
+
+Download one species per target branch so temporary GBIF failures can be
+retried independently.
+
+``` r
+
+presences <- SpeciesPoolR::get_presences(
+  "Natrix natrix",
+  country = country,
+  limit = 5000L
+)
+```
+
+At minimum, verify:
+
+- exact agreement with the expected species name;
+- non-missing family and genus;
+- finite longitude and latitude inside valid bounds;
+- unique species-coordinate combinations; and
+- enough records after validation.
+
+[`filter_valid_presences()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/filter_valid_presences.md)
+performs general coordinate and duplicate checks. In a branched
+workflow, also compare every result to the expected branch species and
+record rejected branches in a presence audit.
+
+``` r
+
+valid <- SpeciesPoolR::filter_valid_presences(presences)[[1L]]
+
+valid <- valid |>
+  filter(
+    species == "Natrix natrix",
+    !is.na(family),
+    !is.na(genus)
+  )
+
+stopifnot(nrow(valid) >= 7L)
+```
+
+## Fit and project species models
+
+### Fit once from current predictors
+
+[`FitSpeciesModels()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/FitSpeciesModels.md)
+samples current environmental values at presence and background
+locations and fits `maxnet` models. Keep fitting separate from
+projection so the same fitted model is used for current and scenario
+conditions.
+
+``` r
+
+models <- SpeciesPoolR::FitSpeciesModels(
+  valid,
+  file = current_predictors,
+  categorical = "Landuse"
+)
+```
+
+In a dynamic branch, `models` should be a one-element named list. A
+`NULL` element is a recorded `model_failed` outcome, not a zero
+distribution.
+
+### Project, assess, mask, and threshold
+
+The order matters:
+
+``` r
+
+species <- names(models)[[1L]]
+
+complete_presences <- SpeciesPoolR::SampleEnv(
+  DF = valid,
+  file = current_predictors,
+  categorical = "Landuse",
+  type = "pres"
+)
+
+suitability <- SpeciesPoolR::PredictSuitability(
+  Models = models,
+  file = current_predictors,
+  categorical = "Landuse",
+  blocks_in_memory = 16L
+)
+
+thresholds <- SpeciesPoolR::create_thresholds(
+  Model = suitability,
+  reference = valid
+)
+
+assessment <- SpeciesPoolR::assess_projection_status(
+  suitability = suitability,
+  thresholds = thresholds,
+  species = species,
+  scenario = "current",
+  threshold = "Thres_95",
+  complete_presence_records = nrow(complete_presences),
+  minimum_complete_presences = 7L
+)
+
+stopifnot(assessment$status == "projected")
+
+buffer <- SpeciesPoolR::make_buffer(valid, dist = 500)
+masked <- SpeciesPoolR::mask_suitability(
+  Model = suitability,
+  Mask = buffer
+)
+binary <- SpeciesPoolR::threshold_suitability(
+  Model = masked,
+  Thresholds = thresholds,
+  threshold = "Thres_95"
+)
+```
+
+[`mask_suitability()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/mask_suitability.md)
+writes real zeros outside the species buffer while preserving
+predictor-domain `NA` cells.
+[`threshold_suitability()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/threshold_suitability.md)
+then produces the binary raster used by all three diversity metrics.
+
+## Status records and projection audits
+
+Each per-species branch should return products plus one standardized
+status CSV.
+
+``` r
+
+status <- SpeciesPoolR::projection_status_record(
+  species = species,
+  scenario = "current",
+  status = "projected",
+  binary_path = "Results/species_binary.tif",
+  threshold_path = "Results/species_threshold.rds",
+  summary_path = "Results/species_summary.csv",
+  finite_cells = assessment$finite_cells,
+  complete_presence_records = nrow(complete_presences)
+)
+
+SpeciesPoolR::write_projection_status(
+  status,
+  "Results/species_status.csv"
+)
+```
+
+The controlled vocabulary is available from:
+
+``` r
+
+SpeciesPoolR::projection_status_levels()
+SpeciesPoolR::projection_terminal_statuses()
+```
+
+Terminal statuses describe reason-coded scientific exclusions.
+`prediction_error`, `model_branch_missing`, and `projection_missing` are
+unresolved and should stop metric calculation.
+
+Aggregate the model and projection information before opening any
+species rasters:
+
+``` r
+
+model_audit <- SpeciesPoolR::summarise_model_branches(model_branches)
+statuses <- SpeciesPoolR::read_projection_status(status_files)
+
+projection_audit <- SpeciesPoolR::make_projection_audit(
+  valid_presences = valid_presences,
+  model_audit = model_audit,
+  current_summary = current_summary,
+  scenarios = character(),
+  projection_statuses = statuses
+)
+
+exclusions <- SpeciesPoolR::projection_exclusions(
+  projection_audit
+)
+
+current_paths <- SpeciesPoolR::select_projection_paths(
+  projection_summary = current_summary,
+  model_audit = model_audit,
+  scenario = "current",
+  exclusions = exclusions
+)
+```
+
+`current_paths` is a named character vector with one existing binary
+raster for every successfully fitted, non-excluded species. Its names
+are species names, which allows the rarity and PD functions to match
+biological identities instead of relying on list order.
+
+## Species richness
+
+For a small interactive example,
+[`calc_richness()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/calc_richness.md)
+can sum an in-memory binary stack. For large analyses, use the
+file-backed reduction:
+
+``` r
+
+richness <- SpeciesPoolR::sum_binary_files_tree(
+  paths = current_paths,
+  predictors = current_predictors,
+  filename = "Results/metrics/Richness_all.tif",
+  name = "Richness_all",
+  chunk_size = 50L
+)
+```
+
+At most `chunk_size` species rasters are opened for a first-level
+partial sum. The output data type supports up to 65,534 species, which
+is sufficient for a planned 40,000-species analysis. Disk throughput and
+the number of projected occupied cells, rather than summation
+arithmetic, are likely to be the limiting factors at that scale.
+
+## Range-size rarity
+
+The file-backed range-rarity implementation uses the predicted current
+range of each species, not its GBIF record count.
+
+For species $`i`$, the current range area is
+
+``` math
+A_i = \sum_j B_{ij}a_j,
+```
+
+where $`B_{ij}`$ is binary presence in cell $`j`$ and $`a_j`$ is cell
+area in square kilometres. The species weight is $`w_i = 1/A_i`$ for a
+positive range.
+
+``` r
+
+range_weights <- SpeciesPoolR::calc_range_weights_files(
+  paths = current_paths,
+  template = current_predictors,
+  unit = "km2",
+  align = "error",
+  verbose = TRUE
+)
+
+readr::write_csv(
+  range_weights,
+  "Results/audits/range_weights.csv"
+)
+```
+
+Use square kilometres for longitude/latitude rasters. Raw cell counts
+are only an area measure on a suitable equal-area grid.
+
+``` r
+
+range_rarity <- SpeciesPoolR::calc_range_rarity_files(
+  paths = current_paths,
+  Weights = range_weights,
+  template = current_predictors,
+  filename = "Results/metrics/RangeRarity_all.tif",
+  name = "RangeRarity_all",
+  output = "cell_contribution",
+  chunk_size = 50L,
+  align = "error",
+  verbose = TRUE
+)
+```
+
+`output = "cell_contribution"` multiplies range-rarity density by cell
+area. Each positive-range species then contributes one across its
+current range, so:
+
+``` r
+
+positive_ranges <- sum(
+  is.finite(range_weights$range_size) &
+    range_weights$range_size > 0
+)
+
+total_contribution <- terra::global(
+  range_rarity,
+  "sum",
+  na.rm = TRUE
+)[[1L]]
+
+difference <- total_contribution - positive_ranges
+stopifnot(
+  abs(difference) <= 1e-6 * max(1, positive_ranges)
+)
+```
+
+Calculate these weights once from current conditions and reuse them
+unchanged for all scenarios.
+
+## Phylogenetic diversity
+
+### Build one tree per group
+
+Do not combine species from several rtrees megatrees into one call.
+Subset the projected taxa and binary paths by `rtrees_group`:
+
+``` r
+
+projected_taxa <- selected_taxa |>
+  filter(species %in% names(current_paths)) |>
+  mutate(
+    binary_path = unname(
+      current_paths[match(species, names(current_paths))]
+    )
+  )
+
+group <- "reptile"
+group_taxa <- projected_taxa |>
+  filter(rtrees_group == group)
+
+group_paths <- stats::setNames(
+  group_taxa$binary_path,
+  group_taxa$species
+)
+```
+
+At least two projected species are required to build a tree and
+calculate informative `include_root = FALSE` PD.
+
+``` r
+
+tree <- SpeciesPoolR::build_rtrees_tree(
+  species = group_taxa |>
+    select(species, genus, family),
+  group = group,
+  tree_index = 1L,
+  scenario = "at_basal_node",
+  show_grafted = FALSE,
+  progress = "none"
+)
+```
+
+For posterior megatree collections, `tree_index` selects one
+reproducible tree before grafting species. A one-worker tree queue is
+recommended because loading several large reference trees concurrently
+can waste memory.
+
+### Audit tree coverage
+
+``` r
+
+coverage <- SpeciesPoolR::audit_tree_coverage(
+  species = group_taxa$species,
+  Tree = tree,
+  group = group
+)
+
+if (any(!coverage$matched)) {
+  stop(
+    "Tree coverage is incomplete: ",
+    paste(coverage$species[!coverage$matched], collapse = ", ")
+  )
+}
+```
+
+Run this audit before PD rather than using `unmatched = "drop"`
+silently. Dropping is available for an explicitly justified analysis,
+but `"error"` is the safe default.
+
+### Calculate file-backed PD
+
+``` r
+
+pd <- SpeciesPoolR::calc_pd_files(
+  paths = group_paths,
+  Tree = tree,
+  template = current_predictors,
+  filename = file.path(
+    "Results",
+    "metrics",
+    paste0("PD_", group, ".tif")
+  ),
+  name = paste0("PD_", group),
+  include_root = FALSE,
+  unmatched = "error",
+  align = "error",
+  max_cells_per_block = 20000L,
+  verbose = TRUE
+)
+```
+
+[`calc_pd_files()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/calc_pd_files.md)
+reads binary rasters in spatial blocks and represents both cell
+assemblages and tree edges sparsely. The complete cells-by-species
+matrix is not retained in memory.
+
+With `include_root = FALSE`, empty and one-species cells have PD zero.
+For two or more species, the result is the branch length of the minimal
+subtree connecting the species present in that cell.
+
+### Do not sum raw PD across groups
+
+Each group-specific PD raster is expressed in the branch-length units of
+its own selected megatree. Those scales are not guaranteed to be
+comparable among plants, birds, mammals, amphibians, Squamata, bees, and
+butterflies.
+
+Keep the group rasters separate for interpretation. If a cross-group
+composite is scientifically necessary, define the normalization first,
+for example relative to the maximum attainable PD within each group, and
+document that choice.
+
+## Run the complete current-condition pipeline
+
+To inspect a pipeline first, supply `run = FALSE` in the call below.
+This writes the script at the specified path without executing it.
+Choose a new path if you already have a targets script. Use
+`targets::tar_manifest(script = result$script)` to inspect the
+dependencies before launching the run.
+
+[`run_workflow()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/run_workflow.md)
+generates a dedicated targets script and executes it. This example
+reproduces the structure of the validated diversity pilot:
+
+``` r
+
+result <- SpeciesPoolR::run_workflow(
+  file_path = "Clean_Taxa.csv",
+  predictors = readRDS(
+    "Predictors/current_predictor_paths.rds"
+  ),
+  country = "DK",
+  groups = c(
+    "plant",
+    "bird",
+    "mammal",
+    "amphibian",
+    "reptile",
+    "bee",
+    "butterfly"
+  ),
+  terrestrial_only = TRUE,
+  species_per_group = 6L,
+  minimum_count = 20L,
+  minimum_records = 7L,
+  minimum_projected_species = 30L,
+  minimum_pd_groups = 5L,
+  dist = 500,
+  limit = 5000L,
+  retries = 5L,
+  categorical = "Landuse",
+  workers = 6L,
+  gbif_workers = 2L,
+  reduce_workers = 2L,
+  seed = 20260830L,
+  projection_blocks_in_memory = 16L,
+  metric_chunk_size = 20L,
+  pd_max_cells_per_block = 100000L,
+  script = "_TargetsDiversityPilot.R",
+  store = "_targets_diversity_pilot",
+  output_dir = file.path("Results", "diversity_pilot")
+)
+```
+
+The generated script is overwritten when
+[`run_workflow()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/run_workflow.md)
+is called with the same `script` path. Keep manual project-specific
+changes in a separate targets script, or commit the generated script
+before adapting it.
+
+Use the same script and store in every targets command:
+
+``` r
+
+targets::tar_visnetwork(
+  script = "_TargetsDiversityPilot.R",
+  store = "_targets_diversity_pilot"
+)
+
+targets::tar_meta(
+  store = "_targets_diversity_pilot",
+  fields = c(name, error, warnings),
+  complete_only = FALSE
+)
+```
+
+## Interpreting the audit products
+
+The workflow writes:
+
+- `selected_taxa.csv`: deterministic candidates and group membership;
+- `selection_audit.csv`: eligible and selected counts by group;
+- `presence_audit.csv`: download and validation outcomes;
+- `projection_audit.csv`: model and projection status by species;
+- `range_weights.csv`: current range area and inverse-area weight;
+- `tree_coverage.csv`: requested species matched to group tree tips;
+- `pd_group_stats.csv`: basic summaries for each PD raster; and
+- `workflow_audit.csv`: final invariants and species counts.
+
+Inspect failures before interpreting maps:
+
+``` r
+
+projection_audit <- readr::read_csv(
+  "Results/diversity_pilot/audits/projection_audit.csv",
+  show_col_types = FALSE
+)
+
+projection_audit |>
+  count(status, sort = TRUE)
+
+projection_audit |>
+  filter(status != "projected") |>
+  select(any_of(c("species", "rtrees_group", "status", "reason")))
+```
+
+The number of selected candidates, valid occurrence datasets, successful
+models, and projected species will usually decrease at successive
+stages. That is acceptable when every loss has a recorded reason and the
+final projection set is complete after justified terminal exclusions.
+
+## Scenario comparisons
+
+The convenience workflow above establishes the current-condition
+baseline. A comparable scenario pipeline should preserve the following
+quantities:
+
+- fitted species models;
+- current occurrence-calibrated thresholds;
+- species dispersal buffers, unless the scenario explicitly changes
+  dispersal; and
+- current range-size rarity weights.
+
+Only the predictor values and resulting binary occupancy should change
+among scenarios. Use
+[`load_one_scenario()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/load_one_scenario.md)
+in a
+[`geotargets::tar_terra_rast()`](https://docs.ropensci.org/geotargets/reference/tar_terra_rast.html)
+branch so categorical metadata is preserved. Then use
+[`make_projection_audit()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/make_projection_audit.md)
+and
+[`select_projection_paths()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/select_projection_paths.md)
+separately for each scenario before calculating metrics.
+
+All scenario binary rasters must match the selected comparison template.
+The file-backed metric functions default to `align = "error"` so a
+geometry mistake cannot be hidden by automatic resampling. When
+alignment is scientifically justified, use nearest-neighbor alignment
+for binary rasters and document why it was needed.
+
+## Plotting outputs
+
+Use `terra` methods explicitly after reading a target or GeoTIFF:
+
+``` r
+
+rarity <- terra::rast(
+  "Results/diversity_pilot/metrics/RangeRarity_all.tif"
+)
+
+terra::plot(
+  rarity,
+  main = "Current range-rarity contribution"
+)
+```
+
+If several richness rasters do not share geometry, do not combine them
+directly with `terra::rast(files)`. First inspect
+[`terra::crs()`](https://rspatial.github.io/terra/reference/crs.html),
+[`terra::ext()`](https://rspatial.github.io/terra/reference/ext.html),
+[`terra::res()`](https://rspatial.github.io/terra/reference/dimensions.html),
+[`terra::origin()`](https://rspatial.github.io/terra/reference/origin.html),
+and
+[`terra::compareGeom()`](https://rspatial.github.io/terra/reference/compareGeom.html)
+and resolve the upstream template mismatch.

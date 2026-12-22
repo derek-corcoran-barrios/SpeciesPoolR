@@ -28,3 +28,21 @@ calc_pd_raster(Binary, Tree)
 
 A single-layer `SpatRaster` of PD values, `NA` wherever `Binary` was
 `NA`. Cells with no species matching the tree get PD 0.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+calc_pd_raster(r, list(scenario.3 = tree))
+#> class       : SpatRaster
+#> size        : 1, 2, 1  (nrow, ncol, nlyr)
+#> resolution  : 180, 180  (x, y)
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
+#> source(s)   : memory
+#> name        : PD
+#> min value   :  2
+#> max value   :  4
+```

@@ -37,13 +37,7 @@ A data frame with the cleaned taxa and their scores.
 ## Examples
 
 ``` r
+if (FALSE) { # interactive()
 Cleaned <- Clean_Taxa(c("Canis lupus", "C. lupus"), verbose = TRUE)
-#> 1 of 2 names resolved; 1 unique accepted names (non-synonyms).
-#> Warning: There were 2 warnings in `dplyr::mutate()`.
-#> The first warning was:
-#> ℹ In argument: `gbif_speciesKey = dplyr::case_when(...)`.
-#> Caused by warning:
-#> ! NAs introduced by coercion
-#> ℹ Run `dplyr::last_dplyr_warnings()` to see the 1 remaining warning.
-#> 1 taxa retained after GBIF cleaning (species only).
+}
 ```

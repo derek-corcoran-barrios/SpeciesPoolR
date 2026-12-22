@@ -42,8 +42,8 @@ A data frame containing the GBIF-cleaned taxonomic list.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive()
 Cleaned_Taxize <- Clean_Taxa_Taxize(c("Abies concolor", "Canis lupus"), verbose = TRUE)
 Clean_Taxa_rgbif(Cleaned_Taxize, verbose = TRUE)
-} # }
+}
 ```

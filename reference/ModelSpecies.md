@@ -26,3 +26,14 @@ ModelSpecies(DF)
 
 A fitted `maxnet` model object, or `NULL` if fitting failed or the
 predictors have no variability to model against.
+
+## Examples
+
+``` r
+set.seed(17)
+training <- data.frame(species = "A", climate = seq_len(400) / 400,
+                       Pres = stats::rbinom(400, 1, 0.4))
+model <- ModelSpecies(training)
+class(model)
+#> [1] "maxnet" "lognet" "glmnet"
+```

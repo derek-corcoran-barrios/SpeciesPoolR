@@ -32,3 +32,21 @@ threshold_suitability_scenarios(
 ## Value
 
 A `SpatRasterCollection`, one binary multi-species stack per scenario.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+th <- data.frame(species = "A", Thres_95 = 0.5)
+scenarios <- terra::sprc(list(a = r, b = r))
+threshold_suitability_scenarios(scenarios, th)
+#> class       : SpatRasterCollection
+#> length      : 2
+#> nrow        : 2, 2
+#> ncol        : 2, 2
+#> nlyr        : 1, 1
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> crs (first) : lon/lat WGS 84 (CRS84) (OGC:CRS84)
+#> names       : a, b
+```

@@ -37,3 +37,22 @@ make_landuse_scenarios(file, old_value, new_value, name)
 ## Value
 
 A `SpatRasterCollection`, one member per scenario.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+make_landuse_scenarios(f, 1, c(2, 3), c("wet", "dry"))
+#> class       : SpatRasterCollection
+#> length      : 2
+#> nrow        : 2, 2
+#> ncol        : 2, 2
+#> nlyr        : 1, 1
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> crs (first) : lon/lat WGS 84 (EPSG:4326)
+#> names       : wet, dry
+unlink(f)
+```

@@ -52,8 +52,19 @@ or CRS changes) without repeating the buffering step.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Assuming Presences contains species occurrence data
-buffer_vect <- make_buffer_rasterized(Presences, dist = 500)
-} # }
+obs <- data.frame(species = "A", genus = "A", family = "F",
+                  decimalLongitude = c(10, 11, 10, 11),
+                  decimalLatitude = c(55, 55, 56, 56))
+make_buffer(obs, dist = 500)
+#> class       : SpatVector
+#> geometry    : polygons
+#> dimensions  : 4, 4  (geometries, attributes)
+#> extent      : 9.991986, 11.00801, 54.99551, 56.00449  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326)
+#> names       : family genus species n_records
+#> type        :  <chr> <chr>   <chr>     <int>
+#> values      :      F     A       A         4
+#>                    F     A       A         4
+#>                    F     A       A         4
+#>               ...
 ```

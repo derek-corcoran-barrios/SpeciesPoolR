@@ -41,3 +41,23 @@ load_one_scenario(path, crop_to = NULL, categorical = NULL)
 ## Value
 
 A single `SpatRaster` for this one scenario.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+load_one_scenario(f)
+#> class       : SpatRaster
+#> size        : 2, 2, 1  (nrow, ncol, nlyr)
+#> resolution  : 180, 90  (x, y)
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326)
+#> source      : file1ec01922ffeb.tif
+#> name        : A
+#> min value   : 0
+#> max value   : 1
+unlink(f)
+```

@@ -15,12 +15,24 @@ export_richness(Results, path)
 
 - Results:
 
-  A data.table containing species richness results. This data.table must
-  contain at least the columns `cell` and `SR`, where `cell` refers to
-  the cell index in the raster and `SR` refers to the species richness
-  value.
+  Data frame with one `Landuse`, unique `cell` numbers and a numeric
+  `SR` column. Supply only cells within the grid.
 
 - path:
 
-  A character string specifying the file path to a raster template. This
-  raster is used as a template for the output raster.
+  Path to a single-layer raster template.
+
+## Value
+
+The output path under `Results/Richness`. Existing files are
+overwritten.
+
+## Examples
+
+``` r
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_richness(data.frame(cell = 1, Landuse = "meadow", SR = 1), f)
+}
+```

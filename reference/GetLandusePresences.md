@@ -31,12 +31,15 @@ A data frame containing combined species presence data with columns
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-  # Example usage:
-  folder <- system.file("ex/", package="SpeciesPoolR")
-  list.files(folder, pattern = ".zip")
-  Landuse <- "ForestDryPoor"
-  presences <- GetLandusePresences(folder, Landuse)
-  head(presences)
-} # }
+records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+                      Landuse = "meadow")
+folder <- tempfile()
+export_final_presences(records, folder)
+GetLandusePresences(folder, "meadow")
+#>   cell species Landuse
+#> 1    1       A  meadow
+#> 2    2       A  meadow
+#> 3    1       B  meadow
+#> 4    2       C  meadow
+unlink(folder, recursive = TRUE)
 ```

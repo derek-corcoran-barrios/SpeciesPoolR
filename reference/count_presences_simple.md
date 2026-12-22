@@ -112,7 +112,7 @@ Other GBIF helpers:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive()
 f_species <- system.file("ex/Species_List.csv", package = "SpeciesPoolR")
 shp       <- system.file("ex/Aarhus.shp",      package = "SpeciesPoolR")
 sp        <- SpeciesPoolR::get_data(f_species)
@@ -124,5 +124,5 @@ out <- count_presences_simple(
   year    = c(1999, as.integer(format(Sys.Date(), "%Y")))
 )
 head(out)
-} # }
+}
 ```

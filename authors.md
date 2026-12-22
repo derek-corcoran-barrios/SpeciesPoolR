@@ -10,12 +10,12 @@
 Source:
 [`DESCRIPTION`](https://github.com/derek-corcoran-barrios/SpeciesPoolR/blob/main/DESCRIPTION)
 
-Corcoran D (2026). *SpeciesPoolR: Creates Species Pools For Potential
-Habitats*. R package version 1.0.0,
+Corcoran D (2026). *SpeciesPoolR: Spatial Species Pools for Habitat
+Scenarios*. R package version 1.0.0,
 <https://github.com/derek-corcoran-barrios/SpeciesPoolR>.
 
     @Manual{,
-      title = {SpeciesPoolR: Creates Species Pools For Potential Habitats},
+      title = {SpeciesPoolR: Spatial Species Pools for Habitat Scenarios},
       author = {Derek Corcoran},
       year = {2026},
       note = {R package version 1.0.0},

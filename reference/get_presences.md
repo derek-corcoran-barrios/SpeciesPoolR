@@ -1,9 +1,9 @@
 # Get Occurrence Data for a Given Species List
 
 This function retrieves occurrence data for a given list of species
-using the `GetOccs` function. The function is designed to fetch data for
-species in Denmark (`country = "DK"`) from 1999 to 2023 and return a
-cleaned data frame with selected columns.
+using the `GetOccs` function. The function is designed to fetch data
+from 1999 through the current year and return a cleaned data frame with
+selected columns.
 
 ## Usage
 
@@ -41,8 +41,7 @@ including the columns: `scientificName`, `decimalLatitude`,
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Assume `species_list` is a data.frame with a column named `species`
-presences <- get_presences(species_list)
-} # }
+if (FALSE) { # interactive()
+presences <- get_presences("Quercus robur", country = "DK", limit = 50)
+}
 ```

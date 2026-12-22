@@ -11,7 +11,7 @@ Richness_PD
 
 ## Format
 
-A data.table and data.frame with 26,433 rows and 4 variables:
+A data frame with 26,433 rows and 4 variables:
 
 - PD:
 
@@ -24,18 +24,30 @@ A data.table and data.frame with 26,433 rows and 4 variables:
 
 - cell:
 
-  Integer. The cell index in the raster.
+  Numeric. The cell index in the raster.
 
 - Landuse:
 
   Character. The type of land use associated with the cell (e.g.,
   "ForestDryPoor").
 
+## Source
+
+Derek Corcoran, SpeciesPoolR repository, `data-raw/Richness_PD.csv` and
+its preparation script (MIT licence). Cell identifiers are stored as
+doubles to preserve values above the 32-bit integer limit. Use `cell` to
+join the two example tables.
+
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
   data(Richness_PD)
   head(Richness_PD)
-} # }
+#>   PD SR cell       Landuse
+#> 1  0  1   10 ForestDryPoor
+#> 2  0  1   13 ForestDryPoor
+#> 3  0  1   24 ForestDryPoor
+#> 4  0  1   28 ForestDryPoor
+#> 5  0  1   57 ForestDryPoor
+#> 6  0  1   88 ForestDryPoor
 ```

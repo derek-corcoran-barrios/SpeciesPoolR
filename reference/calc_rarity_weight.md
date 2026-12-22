@@ -5,16 +5,9 @@ Calculates rarity weights from species occurrence counts using
 Purely tabular (no geometry involved), unchanged from the
 pre-`geotargets` version of this package.
 
-This function calculates rarity weights for a given set of species
-occurrences using the `rWeights` function from the `Rarity` package. The
-weights are based on the species' occurrences and are used to assess
-their rarity within the dataset.
-
 ## Usage
 
 ``` r
-calc_rarity_weight(df)
-
 calc_rarity_weight(df)
 ```
 
@@ -22,9 +15,9 @@ calc_rarity_weight(df)
 
 - df:
 
-  A data frame containing at least two columns: `species` and `N`, where
-  `species` represents the species names and `N` represents the number
-  of occurrences for each species.
+  A data frame with columns `species` and `N` (occurrence counts), e.g.
+  [`count_presences()`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/reference/count_presences.md)'s
+  output.
 
 ## Value
 
@@ -33,5 +26,14 @@ A data.frame (from
 columns `Q`, `R`, `W`, `cut.off`), with species as row names – not a
 named vector.
 
-A data frame with rarity weights for each species, calculated using the
-`rWeights` function.
+## Examples
+
+``` r
+counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+calc_rarity_weight(counts)
+#> Rarity cut-off point: 0.35 / 3.5 
+#>    Q R W cut.off
+#> A  2 1 1    0.35
+#> B  5 0 0    0.35
+#> C 10 0 0    0.35
+```

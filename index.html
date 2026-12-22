@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Creates Species Pools For Potential Habitats • SpeciesPoolR</title>
+<title>Spatial Species Pools for Habitat Scenarios • SpeciesPoolR</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Creates Species Pools For Potential Habitats">
-<meta name="description" content="What the package does (one paragraph).">
-<meta property="og:description" content="What the package does (one paragraph).">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Spatial Species Pools for Habitat Scenarios">
+<meta name="description" content="Build spatial species pools from occurrence records, environmental predictors and dispersal limits. Audit model projections, calculate richness, range-size rarity and phylogenetic diversity from raster files, and query indexed assemblages to compare habitat allocations. The optional legacy plant tree builder uses V.PhyloMaker, available from &lt;https://github.com/jinyizju/V.PhyloMaker&gt;.">
+<meta property="og:description" content="Build spatial species pools from occurrence records, environmental predictors and dispersal limits. Audit model projections, calculate richness, range-size rarity and phylogenetic diversity from raster files, and query indexed assemblages to compare habitat allocations. The optional legacy plant tree builder uses V.PhyloMaker, available from &lt;https://github.com/jinyizju/V.PhyloMaker&gt;.">
 <meta property="og:image" content="https://derek-corcoran-barrios.github.io/SpeciesPoolR/logo.png">
 </head>
 <body>
@@ -35,9 +35,10 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/how_to_use.html">How to use the SpeciesPoolR package</a></li>
+<li><a class="dropdown-item" href="articles/how_to_use.html">How to use SpeciesPoolR</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -51,1502 +52,383 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><ul>
-<li>
-<a href="#id_1-speciespoolr">1 SpeciesPoolR</a><a href="https://derek-corcoran-barrios.github.io/SpeciesPoolR/"><img src="reference/figures/logo.png" align="right" height="120" alt="SpeciesPoolR website"></a>
-</li>
-<li>
-<a href="#id_2-motivation-for-the-pacakge">2 Motivation for the pacakge</a>
-<ul>
-<li><a href="#id_21-rare-species-are-common-and-important">2.1 Rare species are common and important</a></li>
-</ul>
-</li>
-<li>
-<a href="#id_3-required-data-files">3 Required Data Files</a>
-<ul>
-<li><a href="#id_31-species-list-file">3.1 Species List File</a></li>
-<li><a href="#id_32-shapefile">3.2 Shapefile</a></li>
-<li><a href="#id_33-raster-template-file">3.3 Raster Template File</a></li>
-<li><a href="#id_34-land-use-raster-file">3.4 Land-Use Raster File</a></li>
-<li><a href="#id_35-land-use-suitability-raster-file">3.5 Land-Use Suitability Raster File</a></li>
-</ul>
-</li>
-<li>
-<a href="#id_4-using-speciespoolr-manually">4 Using SpeciesPoolR Manually</a>
-<ul>
-<li><a href="#id_41-importing-and-downloading-species-presences">4.1 Importing and Downloading Species Presences</a></li>
-<li><a href="#id_42-creating-spatial-buffers-and-habitat-filtering">4.2 Creating Spatial Buffers and Habitat Filtering</a></li>
-<li><a href="#id_43-generating-summary-biodiversity-statistics">4.3 Generating summary biodiversity statistics</a></li>
-</ul>
-</li>
-<li>
-<a href="#id_5-running-the-speciespoolr-workflow">5 Running the SpeciesPoolR Workflow</a>
-<ul>
-<li><a href="#id_51-how-it-works">5.1 How It Works</a></li>
-</ul>
-</li>
-<li><a href="#id_6-references">6 References</a></li>
-</ul>
-<!-- README.md is generated from README.Rmd. Please edit that file --><div class="section level1">
+  <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="id_1-speciespoolr">1 SpeciesPoolR
-<a class="anchor" aria-label="anchor" href="#id_1-speciespoolr"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="speciespoolr">SpeciesPoolR
+<a class="anchor" aria-label="anchor" href="#speciespoolr"></a>
 </h1>
 </div>
 <!-- badges: start -->
 
 <!-- badges: end -->
-<p>The goal of the SpeciesPoolR package is to generate potential species pools and their summary metrics in a spatial way. You can install the package directly from GitHub:</p>
+<p>SpeciesPoolR builds spatial species pools from occurrence records, environmental predictors, dispersal buffers, and thresholded species models. The file-backed workflow produces the following outputs.</p>
+<ul>
+<li>species richness;</li>
+<li>range-size rarity based on current-condition range area; and</li>
+<li>Faith’s phylogenetic diversity (PD) for each supported phylogenetic group.</li>
+</ul>
+<p>The large-raster functions are designed for <code>targets</code> pipelines. Species projections are stored as individual binary GeoTIFFs, richness and range rarity are reduced in bounded-size trees, and PD reads raster blocks into sparse matrices. This avoids constructing a complete cells-by-species raster stack in memory.</p>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>Install the development branch used by the examples in this README:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"derek-corcoran-barrios/SpeciesPoolR"</span><span class="op">)</span></span></code></pre></div>
-<p>No you can load the package</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/derek-corcoran-barrios/SpeciesPoolR" class="external-link">SpeciesPoolR</a></span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level1">
-<h1 id="id_2-motivation-for-the-pacakge">2 Motivation for the pacakge<a class="anchor" aria-label="anchor" href="#id_2-motivation-for-the-pacakge"></a>
-</h1>
-<div class="section level2">
-<h2 id="id_21-rare-species-are-common-and-important">2.1 Rare species are common and important<a class="anchor" aria-label="anchor" href="#id_21-rare-species-are-common-and-important"></a>
-</h2>
-<p>In ecological research, the debate on whether rare species outnumber common species within communities is pivotal for understanding biodiversity and guiding conservation efforts. Numerous studies have shown that rare species typically dominate large ecological assemblages, although common species often exert a more substantial influence on overall species richness patterns (Magurran and Henderson 2003; Bregović, Fišer, and Zagmajster 2019; Schalkwyk, Pryke, and Samways 2019). This complexity underscores the need for innovative approaches in studying biodiversity, particularly since rare species are challenging to model using traditional Species Distribution Models (SDMs) due to their low occurrence rates (Boyd et al. 2022).</p>
-<p>Given the limitations of SDMs in capturing the dynamics of rare species, it is essential to develop alternative methods for integrating these species into biodiversity assessments and conservation planning. Although rare species contribute uniquely to functional diversity and ecosystem stability, especially in specific habitats (Chapman, Tunnicliffe, and Bates 2018; Säterberg et al. 2019), their elusiveness in ecological models presents a significant challenge. The question of the minimum number of presence records required for reliable SDMs is crucial. Research has shown that while as few as 10-15 presence observations can produce nonrandom models for some species (Støa et al. 2019), others require higher thresholds—ranging from 14 to 25 records depending on the species’ prevalence and geographic range (Proosdij et al. 2016; Sampaio and Cavalcante 2023). These findings suggest that even sparse datasets can be useful, but the threshold varies significantly depending on species traits and habitat characteristics. Therefore, researchers must explore novel analytical frameworks and conservation strategies that better accommodate the ecological importance of rare species, thereby enhancing our ability to manage and preserve biodiversity effectively (Reddin, Bothwell, and Lennon 2015).</p>
-<p>In highly degraded habitats, such as Denmark, where over 60% of the land is dominated by agriculture and less than 10% remains as natural habitat, traditional SDMs may face further limitations. The scarcity of natural habitats means that presence records are often skewed towards human-modified landscapes, complicating the modeling of species’ ecological preferences. In such contexts, where the majority of occurrences may not reflect the species’ natural behaviors or habitat use, relying on complex SDMs could lead to misleading predictions. Instead, simpler algorithms that incorporate basic dispersal mechanisms and habitat filtering might be more effective. By reducing assumptions about habitat preferences, these methods can provide a more realistic framework for conservation planning, particularly when dealing with the restoration of agricultural lands into natural habitats.</p>
-<p>For rare species, and indeed for many others, this approach may offer a more practical solution in scenarios where detailed ecological data is sparse or unreliable. Studies have suggested that in such landscapes, simplistic models that prioritize dispersal and broad habitat suitability over intricate ecological niches can better capture species’ potential distributions and their responses to environmental changes (Guisan et al. 2006; Thuiller et al. 2005), an example to this approach would be range bagging (Drake 2015). This pragmatic approach is especially pertinent when planning conservation actions in areas where habitat degradation has left little intact nature, and it ensures that even under data constraints, effective biodiversity management can still be pursued.</p>
-</div>
-</div>
-<div class="section level1">
-<h1 id="id_3-required-data-files">3 Required Data Files<a class="anchor" aria-label="anchor" href="#id_3-required-data-files"></a>
-</h1>
-<p>To effectively execute the <code>SpeciesPoolR</code> workflow, a set of essential data files must be provided. These files contain the necessary spatial and taxonomic information that underpin the various analytical steps in the package. Below, we detail each required file and its role within the workflow.</p>
-<div class="section level2">
-<h2 id="id_31-species-list-file">3.1 Species List File<a class="anchor" aria-label="anchor" href="#id_31-species-list-file"></a>
-</h2>
-<ul>
-<li><p><strong>File Type</strong>: CSV or Excel file</p></li>
-<li><p><strong>Description</strong>: The species list file serves as the foundational dataset, comprising the species of interest for your analysis. At a minimum, this file must include a column for the scientific names of species (<code>Species</code>). Additional taxonomic columns, such as <code>Kingdom</code>, <code>Class</code>, and <code>Family</code>, may also be included to facilitate filtering and subgroup analyses.</p></li>
-</ul>
-<p>An example of this file is provided within the package and can be accessed using the following code:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">exampleSpecies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/Species_List.csv"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">exampleSpecies</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/home/au687614/R/x86_64-pc-linux-gnu-library/4.4/SpeciesPoolR/ex/Species_List.csv"</span></span></code></pre></div>
-<p>This dataset is further discussed in the section on <a href="#id_411-step-1-reading-and-filtering-data">Reading and Filtering Data</a>, with a filtered subset displayed in Table <a href="#tab:tablespecies">4.1</a>.</p>
-</div>
-<div class="section level2">
-<h2 id="id_32-shapefile">3.2 Shapefile<a class="anchor" aria-label="anchor" href="#id_32-shapefile"></a>
-</h2>
-<ul>
-<li><p><strong>File Type</strong>: Shapefile (.shp)</p></li>
-<li><p><strong>Description</strong>: The shapefile delineates the geographic area of interest, which can range from a broad region, such as a country, to a more specific locality, such as a nature reserve. This file is utilized to spatially constrain species occurrences, ensuring that only those within the defined boundaries are included in the analysis.</p></li>
-</ul>
-<p>If a shapefile is unavailable, a two-letter country code (e.g., “DK” for Denmark) may be provided as an alternative to specify the area of interest.</p>
-<p>An example shapefile is included in the package and can be accessed as follows:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">shp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/Aarhus.shp"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">shp</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/home/au687614/R/x86_64-pc-linux-gnu-library/4.4/SpeciesPoolR/ex/Aarhus.shp"</span></span></code></pre></div>
-<p>The shapefile’s application is illustrated in the section on <a href="#id_413-step-3-counting-species-presences">Counting Species Presences</a>, where it is used to delineate the boundaries of Aarhus commune, as shown in Figure <a href="#fig:plotshapefile">3.1</a>.</p>
-<div class="figure">
-<p><img src="reference/figures/README-plotshapefile-1.png" alt="Outline of the comune of Aarhus" width="100%"></p>
-<p class="caption">
-</p>
-<p><span id="fig:plotshapefile"></span>Figure 3.1: Outline of the comune of Aarhus</p>
-
-</div>
-</div>
-<div class="section level2">
-<h2 id="id_33-raster-template-file">3.3 Raster Template File<a class="anchor" aria-label="anchor" href="#id_33-raster-template-file"></a>
-</h2>
-<ul>
-<li><p><strong>File Type</strong>: Raster file (e.g., .tif)</p></li>
-<li><p><strong>Description</strong>: The raster template file is employed as a spatial reference for rasterizing species presence buffers. It must cover the entire area of interest and possess a resolution appropriate for the intended analysis. This template ensures consistent spatial alignment across all raster-based operations.</p></li>
-</ul>
-<p>You can explore an example of this file using the following code:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">template</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/LU_Aarhus.tif"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">template</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/home/au687614/R/x86_64-pc-linux-gnu-library/4.4/SpeciesPoolR/ex/LU_Aarhus.tif"</span></span></code></pre></div>
-<p>The raster template’s role in buffer creation is further explained in the section on <a href="#id_421-step-1-creating-buffers-around-species-presences">Creating Buffers Around Species Presences</a>, with an example shown in Figure <a href="#fig:plottemplate">3.2</a>.</p>
-<div class="figure">
-<p><img src="reference/figures/README-plottemplate-1.png" alt="Raster of the Aarhus comune, the package will use Non NA cells as part of the template" width="100%"></p>
-<p class="caption">
-</p>
-<p><span id="fig:plottemplate"></span>Figure 3.2: Raster of the Aarhus comune, the package will use Non NA cells as part of the template</p>
-
-</div>
-</div>
-<div class="section level2">
-<h2 id="id_34-land-use-raster-file">3.4 Land-Use Raster File<a class="anchor" aria-label="anchor" href="#id_34-land-use-raster-file"></a>
-</h2>
-<ul>
-<li><p><strong>File Type</strong>: Raster file (e.g., .tif)</p></li>
-<li><p><strong>Description</strong>: This file contains land-use classifications for the study area, where each raster cell is assigned to a specific land-use category (e.g., forest, wetland, urban). This data is crucial for modeling habitat suitability, enabling the filtering of species occurrences based on the prevalent land uses within their potential habitats.</p></li>
-</ul>
-<p>An example file is provided in the package:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">LU</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/LU_Aarhus.tif"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">LU</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/home/au687614/R/x86_64-pc-linux-gnu-library/4.4/SpeciesPoolR/ex/LU_Aarhus.tif"</span></span></code></pre></div>
-<p>The land-use raster is identical to the template shown in Figure <a href="#fig:plottemplate">3.2</a>.</p>
-</div>
-<div class="section level2">
-<h2 id="id_35-land-use-suitability-raster-file">3.5 Land-Use Suitability Raster File<a class="anchor" aria-label="anchor" href="#id_35-land-use-suitability-raster-file"></a>
-</h2>
-<ul>
-<li><p><strong>File Type</strong>: Raster file (e.g., .tif)</p></li>
-<li><p><strong>Description</strong>: This file comprises binary suitability values for various land-use types within the study area, indicating whether each land-use type is suitable (value = 1) or unsuitable (value = 0) for the habitat of interest. The data is subsequently transformed into a long-format table, which is integral to the habitat filtering and species distribution modeling processes.</p></li>
-</ul>
-<p>An example raster file is available in the package, and its application is discussed in the section on <a href="#id_4221-preparing-land-use-data">Preparing Land-Use Data</a>. A visualization of this file is presented in Figure <a href="#fig:plotexampleLU">3.3</a>.</p>
-<div class="figure">
-<p><img src="reference/figures/README-plotexampleLU-1.png" alt="Landuse suitability for 8 different landuses in the aarhus commune" width="100%"></p>
-<p class="caption">
-</p>
-<p><span id="fig:plotexampleLU"></span>Figure 3.3: Landuse suitability for 8 different landuses in the aarhus commune</p>
-
-</div>
-</div>
-</div>
-<div class="section level1">
-<h1 id="id_4-using-speciespoolr-manually">4 Using SpeciesPoolR Manually<a class="anchor" aria-label="anchor" href="#id_4-using-speciespoolr-manually"></a>
-</h1>
-<div class="section level2">
-<h2 id="id_41-importing-and-downloading-species-presences">4.1 Importing and Downloading Species Presences<a class="anchor" aria-label="anchor" href="#id_41-importing-and-downloading-species-presences"></a>
-</h2>
-<div class="section level3">
-<h3 id="id_411-step-1-reading-and-filtering-data">4.1.1 Step 1: Reading and Filtering Data<a class="anchor" aria-label="anchor" href="#id_411-step-1-reading-and-filtering-data"></a>
-</h3>
-<p>If you are going to use each of the functions of the SpeciesPoolR manually and sequentially, the first step would be to read in a species list from either a CSV or an XLSX file. You can use the get_data function for this. The function allows you to filter your data in a dplyr-like style:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/Species_List.csv"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="va">filtered_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_data.html">get_data</a></span><span class="op">(</span></span>
-<span>   file <span class="op">=</span> <span class="va">f</span>,</span>
-<span>   filter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substitute.html" class="external-link">quote</a></span><span class="op">(</span><span class="va">Kingdom</span> <span class="op">==</span> <span class="st">"Plantae"</span> <span class="op">&amp;</span> </span>
-<span>                    <span class="va">Class</span> <span class="op">==</span> <span class="st">"Magnoliopsida"</span> <span class="op">&amp;</span> </span>
-<span>                    <span class="va">Family</span> <span class="op">==</span> <span class="st">"Fabaceae"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span></span>
+<span>  <span class="st">"derek-corcoran-barrios/SpeciesPoolR"</span>,</span>
+<span>  ref <span class="op">=</span> <span class="st">"Geotargets"</span>,</span>
+<span>  dependencies <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>This will generate a dataset that can be used subsequently to count species presences and download species data as seen in table <a href="#tab:tablespecies">4.1</a></p>
-<table class="table">
-<colgroup>
-<col width="13%">
-<col width="8%">
-<col width="14%">
-<col width="14%">
-<col width="8%">
-<col width="9%">
-<col width="10%">
-<col width="21%">
-</colgroup>
-<thead><tr>
-<th align="left">redlist_2010</th>
-<th align="left">Kingdom</th>
-<th align="left">Phyllum</th>
-<th align="left">Class</th>
-<th align="left">Order</th>
-<th align="left">Family</th>
-<th align="left">Genus</th>
-<th align="left">Species</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Genista</td>
-<td align="left">Genista tinctoria</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Trifolium</td>
-<td align="left">Trifolium vesiculosum</td>
-</tr>
-<tr>
-<td align="left">LC</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sativa</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus latifolius</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Anthyllis</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus japonicus</td>
-</tr>
-<tr>
-<td align="left">NA</td>
-<td align="left">Plantae</td>
-<td align="left">Magnoliophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia villosa</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:tablespecies"></span>Table 4.1: Species that will be used to generate species pools</p>
-</div>
-<div class="section level3">
-<h3 id="id_412-step-2-taxonomic-harmonization">4.1.2 Step 2: Taxonomic Harmonization<a class="anchor" aria-label="anchor" href="#id_412-step-2-taxonomic-harmonization"></a>
-</h3>
-<p>Next, you should perform taxonomic harmonization to ensure that the species names you use are recognized by the GBIF taxonomic backbone. This can be done using the Clean_Taxa function:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Clean_Species</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/Clean_Taxa.html">Clean_Taxa</a></span><span class="op">(</span><span class="va">filtered_data</span><span class="op">$</span><span class="va">Species</span><span class="op">)</span></span></code></pre></div>
-<p>The resulting data frame, with harmonized species names, is shown in table <a href="#tab:cleantable">4.2</a></p>
-<table style="width:100%;" class="table">
-<colgroup>
-<col width="12%">
-<col width="12%">
-<col width="6%">
-<col width="12%">
-<col width="4%">
-<col width="7%">
-<col width="8%">
-<col width="4%">
-<col width="5%">
-<col width="6%">
-<col width="12%">
-<col width="4%">
-</colgroup>
-<thead><tr>
-<th align="left">Taxa</th>
-<th align="left">matched_name2</th>
-<th align="right">confidence</th>
-<th align="left">canonicalName</th>
-<th align="left">kingdom</th>
-<th align="left">phylum</th>
-<th align="left">class</th>
-<th align="left">order</th>
-<th align="left">family</th>
-<th align="left">genus</th>
-<th align="left">species</th>
-<th align="left">rank</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">Vicia sepium</td>
-<td align="right">99</td>
-<td align="left">Vicia sepium</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sepium</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Genista tinctoria</td>
-<td align="left">Genista tinctoria</td>
-<td align="right">99</td>
-<td align="left">Genista tinctoria</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Genista</td>
-<td align="left">Genista tinctoria</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Trifolium vesiculosum</td>
-<td align="left">Trifolium vesiculosum</td>
-<td align="right">99</td>
-<td align="left">Trifolium vesiculosum</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Trifolium</td>
-<td align="left">Trifolium vesiculosum</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">Vicia sativa</td>
-<td align="right">97</td>
-<td align="left">Vicia sativa</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sativa</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Lathyrus latifolius</td>
-<td align="left">Lathyrus latifolius</td>
-<td align="right">98</td>
-<td align="left">Lathyrus latifolius</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus latifolius</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">97</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Anthyllis</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Lathyrus japonicus</td>
-<td align="left">Lathyrus japonicus</td>
-<td align="right">99</td>
-<td align="left">Lathyrus japonicus</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus japonicus</td>
-<td align="left">SPECIES</td>
-</tr>
-<tr>
-<td align="left">Vicia villosa</td>
-<td align="left">Vicia villosa</td>
-<td align="right">97</td>
-<td align="left">Vicia villosa</td>
-<td align="left">Plantae</td>
-<td align="left">Tracheophyta</td>
-<td align="left">Magnoliopsida</td>
-<td align="left">Fabales</td>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia villosa</td>
-<td align="left">SPECIES</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:cleantable"></span>Table 4.2: Taxonomicallty harmonized dataset</p>
-</div>
-<div class="section level3">
-<h3 id="id_413-step-3-counting-species-presences">4.1.3 Step 3: Counting Species Presences<a class="anchor" aria-label="anchor" href="#id_413-step-3-counting-species-presences"></a>
-</h3>
-<p>After harmonizing the species names, it’s important to obtain the number of occurrences of each species in your study area, especially if you plan to calculate rarity. You can do this using the <code>count_presences</code> function. This function allows you to filter occurrences by country or by a shapefile. Below is an example for Denmark:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Assuming Clean_Species is your data frame</span></span>
-<span><span class="va">Count_DK</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/count_presences.html">count_presences</a></span><span class="op">(</span><span class="va">Clean_Species</span>, country <span class="op">=</span> <span class="st">"DK"</span><span class="op">)</span></span></code></pre></div>
-<p>The resulting data frame of species presences in Denmark is shown in table <a href="#tab:tableCountDenmark">4.3</a></p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">Count_DK</span>, caption <span class="op">=</span> <span class="st">"Counts of presences for the different species within Denmark"</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
-<thead><tr>
-<th align="left">family</th>
-<th align="left">genus</th>
-<th align="left">species</th>
-<th align="right">N</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sepium</td>
-<td align="right">2902</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Genista</td>
-<td align="left">Genista tinctoria</td>
-<td align="right">990</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Trifolium</td>
-<td align="left">Trifolium vesiculosum</td>
-<td align="right">0</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sativa</td>
-<td align="right">17380</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus latifolius</td>
-<td align="right">685</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Anthyllis</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">8882</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus japonicus</td>
-<td align="right">3906</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia villosa</td>
-<td align="right">243</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:tableCountDenmark"></span>Table 4.3: Counts of presences for the different species within Denmark</p>
-<p>Alternatively, you can filter by a specific region using a shapefile. For example, to count species presences within Aarhus commune:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">shp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/Aarhus.shp"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">Count_Aarhus</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/count_presences.html">count_presences</a></span><span class="op">(</span><span class="va">Clean_Species</span>, shapefile <span class="op">=</span> <span class="va">shp</span><span class="op">)</span></span></code></pre></div>
-<p>The resulting data.frame for Aarhus commune is shown int table <a href="#tab:tableCountAarhus">4.4</a></p>
-<table class="table">
-<thead><tr>
-<th align="left">family</th>
-<th align="left">genus</th>
-<th align="left">species</th>
-<th align="right">N</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sepium</td>
-<td align="right">283</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Genista</td>
-<td align="left">Genista tinctoria</td>
-<td align="right">27</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Trifolium</td>
-<td align="left">Trifolium vesiculosum</td>
-<td align="right">0</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia sativa</td>
-<td align="right">467</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus latifolius</td>
-<td align="right">41</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Anthyllis</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">153</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Lathyrus</td>
-<td align="left">Lathyrus japonicus</td>
-<td align="right">39</td>
-</tr>
-<tr>
-<td align="left">Fabaceae</td>
-<td align="left">Vicia</td>
-<td align="left">Vicia villosa</td>
-<td align="right">10</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:tableCountAarhus"></span>Table 4.4: Counts of presences for the different species within Aarhus commune</p>
-<p>Now it is recommended to eliminate species that have no occurrences in the area, this is done automatically in the workflow version:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
-<span><span class="va">Count_Aarhus</span> <span class="op">&lt;-</span> <span class="va">Count_Aarhus</span><span class="op">[</span><span class="va">N</span> <span class="op">&gt;</span> <span class="fl">0</span>,<span class="op">]</span></span></code></pre></div>
-<p>So that then we can retrieve the species presences using the function <code><a href="reference/get_presences.html">SpeciesPoolR::get_presences</a></code>.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Presences</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_presences.html">get_presences</a></span><span class="op">(</span>species <span class="op">=</span> <span class="va">Count_Aarhus</span><span class="op">$</span><span class="va">species</span>, shapefile <span class="op">=</span> <span class="va">shp</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Geometry created: POLYGON ((10.401438 56.302419, 10.048024 56.355225, 9.886316 56.019928, 10.239729 55.966657, 10.401438 56.302419))"</span></span></code></pre></div>
-<p>there we end up with 1077 presences for our 7 species.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="id_42-creating-spatial-buffers-and-habitat-filtering">4.2 Creating Spatial Buffers and Habitat Filtering<a class="anchor" aria-label="anchor" href="#id_42-creating-spatial-buffers-and-habitat-filtering"></a>
-</h2>
-<div class="section level3">
-<h3 id="id_421-step-1-creating-buffers-around-species-presences">4.2.1 Step 1 Creating Buffers Around Species Presences<a class="anchor" aria-label="anchor" href="#id_421-step-1-creating-buffers-around-species-presences"></a>
-</h3>
-<p>Once you have identified the species presences within your area of interest, the next step is to create spatial buffers around these occurrences. These buffers represent the potential dispersal range of each species, helping to assess areas where the species might establish itself given a specified dispersal distance.</p>
-<p>To create these buffers, you’ll use a raster file as a template to rasterize the buffers and specify the distance (in meters) representing the species’ dispersal range.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Raster</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/LU_Aarhus.tif"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">buffer500</span> <span class="op">&lt;-</span> <span class="fu">make_buffer_rasterized</span><span class="op">(</span><span class="va">Presences</span>, file <span class="op">=</span> <span class="va">Raster</span>, dist <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></code></pre></div>
-<p>In this example, the make_buffer_rasterized function generates a 500-meter buffer around each occurrence point in the Presences dataset. The function utilizes the provided raster file as a template for rasterizing these buffers.</p>
-<p>The resulting buffer500 data frame indicates which raster cells are covered by the buffer for each species. Table <a href="#tab:showbuffer500">4.5</a> displays the first 10 observations of this data frame, providing a detailed view of the buffer’s overlap with raster cells, listing each cell and the corresponding species within that buffer.</p>
-<table class="table">
-<thead><tr>
-<th align="right">cell</th>
-<th align="left">species</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="right">26</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">27</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">28</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">29</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">30</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">161</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">162</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">163</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">164</td>
-<td align="left">Vicia sepium</td>
-</tr>
-<tr>
-<td align="right">165</td>
-<td align="left">Vicia sepium</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:showbuffer500"></span>Table 4.5: Raster cells within the 500-meter buffer of each species</p>
-<p>This table provides a detailed view of how the buffer overlaps with the raster cells, listing each cell and the corresponding species present within that buffer.</p>
-</div>
-<div class="section level3">
-<h3 id="id_422-step-2-habitat-filtering">4.2.2 Step 2: Habitat Filtering<a class="anchor" aria-label="anchor" href="#id_422-step-2-habitat-filtering"></a>
-</h3>
-<p>After creating the buffers, the next logical step is to filter these areas based on habitat suitability. This allows you to focus on specific land-use types or habitats where the species is more likely to thrive. Habitat filtering typically involves using raster data to refine or subset the buffer areas according to the desired habitat criteria.</p>
-<div class="section level4">
-<h4 id="id_4221-preparing-land-use-data">4.2.2.1 Preparing Land-Use Data<a class="anchor" aria-label="anchor" href="#id_4221-preparing-land-use-data"></a>
-</h4>
-<p>Before you can apply habitat filtering, you need to prepare a long-format land-use table that matches each raster cell to its corresponding habitat types. This is done using the generate_long_landuse_table function, which takes the path to your raster file and transforms it into a long-format data frame. The function also filters the data to include only those cells where the suitability value is 1 for at least one land-use type.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Get path for habitat suitability</span></span>
-<span><span class="va">HabSut</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/HabSut.tif"</span>, package <span class="op">=</span> <span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Generate the long-format land-use table</span></span>
-<span><span class="va">long_LU_table</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/generate_long_landuse_table.html">generate_long_landuse_table</a></span><span class="op">(</span>path <span class="op">=</span> <span class="va">HabSut</span><span class="op">)</span></span></code></pre></div>
-<p>This is crucial for the next steps, the result is shown in table <a href="#tab:longtablehab">4.6</a>, as it links each raster cell to potential habitats, enabling you to match species occurrences to suitable environments within their buffer zones.</p>
-<table class="table">
-<thead><tr>
-<th align="right">cell</th>
-<th align="left">Habitat</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="right">79</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">80</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">81</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">82</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">83</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">214</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">215</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">216</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">217</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-<tr>
-<td align="right">218</td>
-<td align="left">OpenDryPoor</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:longtablehab"></span>Table 4.6: First 10 observations of landuse suitability per cell</p>
-</div>
-<div class="section level4">
-<h4 id="id_4222-applying-habitat-filtering">4.2.2.2 Applying Habitat Filtering<a class="anchor" aria-label="anchor" href="#id_4222-applying-habitat-filtering"></a>
-</h4>
-<p>Once you have the long-format land-use table, you can proceed with habitat filtering. To achieve this, you’ll use the <code>ModelAndPredictFunc</code>, which takes the presence data frame (e.g., Presences) obtained through the get_presences function and the land-use raster. This comprehensive function encompasses several critical steps:</p>
-<p>1- <em>Grouping Data by Species</em>: The presence data is grouped by species using <code>group_split</code>, ensuring that each species is modeled individually.</p>
-<p>2- <em>Sampling Land-Use Data</em>: For each species, land-use data is sampled at the presence points using the SampleLanduse function.</p>
-<p>3- <em>Sampling Background Data</em>: Background points are also sampled from the same land-use raster, providing a contrast to the presence data.</p>
-<p>4- <em>Modeling Habitat Suitability</em>: The presence and background data are combined and passed to the <code>ModelSpecies</code> function. This function fits a MaxEnt model to predict habitat suitability across the different land-use types.</p>
-<p>5- <em>Predicting Suitability</em>: The fitted model is then used to predict habitat suitability for each species across all available land-use types.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Habitats</span> <span class="op">&lt;-</span> <span class="fu">ModelAndPredictFunc</span><span class="op">(</span>DF <span class="op">=</span> <span class="va">Presences</span>, file <span class="op">=</span> <span class="va">Raster</span><span class="op">)</span></span></code></pre></div>
-<p>The resulting Habitats data frame contains continuous suitability predictions for each species across various land-use types. Table <a href="#tab:tablespeciespred">4.7</a> shows the first 9 observations, illustrating the predicted habitat suitability scores for the first species in each land-use type.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">Habitats</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span>,<span class="op">]</span>, caption <span class="op">=</span> <span class="st">"Predicted habitat suitability scores across various land-use types for the first species. The values represent continuous predictions, indicating the relative likelihood of species presence in each land-use category."</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
-<thead><tr>
-<th align="left">Landuse</th>
-<th align="right">Pred</th>
-<th align="left">species</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">OpenDryRich</td>
-<td align="right">1.0000000</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">OpenDryPoor</td>
-<td align="right">1.0000000</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">ForestWetRich</td>
-<td align="right">0.6892576</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">OpenWetPoor</td>
-<td align="right">0.6892576</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">OpenWetRich</td>
-<td align="right">0.6892576</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">Exclude</td>
-<td align="right">0.5141326</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">ForestDryRich</td>
-<td align="right">0.3362912</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">ForestDryPoor</td>
-<td align="right">0.2323766</td>
-<td align="left">Anthyllis vulneraria</td>
-</tr>
-<tr>
-<td align="left">Exclude</td>
-<td align="right">0.6335459</td>
-<td align="left">Genista tinctoria</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:tablespeciespred"></span>Table 4.7: Predicted habitat suitability scores across various land-use types for the first species. The values represent continuous predictions, indicating the relative likelihood of species presence in each land-use category.</p>
-</div>
-<div class="section level4">
-<h4 id="id_4223-maximum-entropy-model-for-land-use-selection">4.2.2.3 Maximum Entropy Model for Land Use Selection<a class="anchor" aria-label="anchor" href="#id_4223-maximum-entropy-model-for-land-use-selection"></a>
-</h4>
-<p>To assess the land use preferences of the target species, we employed a customized Maximum Entropy (MaxEnt) model. This model was developed not as a traditional Species Distribution Model (SDM), but as a lookup table to evaluate the relative selection of land use types. We began by identifying species presence locations and extracting the corresponding land use categories. A minimum convex polygon (MCP) was constructed around these presence points and expanded by 15% to define the background area. Random sampling within this background area provided a distribution of land use types for comparison. The MaxEnt model was then built to evaluate the ratio of the probability density of land use types at presence locations (P(z)) to that at background locations (Q(z)). This ratio, P(z)/Q(z), allowed us to identify land use types that were disproportionately selected by the species. The model utilized a cloglog transformation to convert these ratios into probabilities, providing insights into the species’ land use preferences. The final output was a predictive model indicating the probability of land use selection by the species, highlighting areas where the observed land use differed from that expected based on background availability.</p>
-</div>
-</div>
-<div class="section level3">
-<h3 id="id_423-step-3-generating-habitat-suitability-thresholds">4.2.3 Step 3: Generating Habitat Suitability Thresholds<a class="anchor" aria-label="anchor" href="#id_423-step-3-generating-habitat-suitability-thresholds"></a>
-</h3>
-<p>While continuous predictions provide a detailed picture of habitat suitability, it is often useful to classify these predictions into binary suitability thresholds. Thresholds can help determine areas where species presence is more likely or unlikely based on habitat preferences.</p>
-<p>The create_thresholds function facilitates this by generating thresholds based on the modeled land-use preferences, using the 90th, 95th, and 99th percentiles of the predicted suitability values. These thresholds represent the commission rates, helping to define the probability cutoff above which a land-use type is considered suitable for a species.</p>
-<p>Here’s how you can generate these thresholds for the species in your dataset:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Thresholds</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/create_thresholds.html">create_thresholds</a></span><span class="op">(</span>Model <span class="op">=</span> <span class="va">Habitats</span>, reference <span class="op">=</span> <span class="va">Presences</span>, file <span class="op">=</span> <span class="va">Raster</span><span class="op">)</span></span></code></pre></div>
-<p>This will generate de data set with the threshold for the comission rates of 90, 95 and 99th percentile for each species that can be seen in Table <a href="#tab:thresholdtables">4.8</a>.</p>
-<table class="table">
-<thead><tr>
-<th align="left">species</th>
-<th align="right">Thres_99</th>
-<th align="right">Thres_95</th>
-<th align="right">Thres_90</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">0.514</td>
-<td align="right">0.514</td>
-<td align="right">0.514</td>
-</tr>
-<tr>
-<td align="left">Genista tinctoria</td>
-<td align="right">0.634</td>
-<td align="right">0.634</td>
-<td align="right">0.634</td>
-</tr>
-<tr>
-<td align="left">Lathyrus japonicus</td>
-<td align="right">0.407</td>
-<td align="right">0.407</td>
-<td align="right">0.407</td>
-</tr>
-<tr>
-<td align="left">Lathyrus latifolius</td>
-<td align="right">0.634</td>
-<td align="right">0.634</td>
-<td align="right">0.634</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="right">0.405</td>
-<td align="right">0.405</td>
-<td align="right">0.405</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="right">0.293</td>
-<td align="right">0.293</td>
-<td align="right">0.293</td>
-</tr>
-<tr>
-<td align="left">Vicia villosa</td>
-<td align="right">0.634</td>
-<td align="right">0.634</td>
-<td align="right">0.634</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:thresholdtables"></span>Table 4.8: Threshold based on commission rate for the species that are used above</p>
-<p>This step produces a data frame containing the thresholds for each species, which can then be used to classify habitat suitability into binary categories, helping you to identify core habitats or areas of higher conservation value.</p>
-<p>After we have the continuous thresholds we can generate a lookup table to see which species can inhabit in each landuse type</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">LookupTable</span> <span class="op">&lt;-</span> <span class="fu">Generate_Lookup</span><span class="op">(</span>Model <span class="op">=</span> <span class="va">Habitats</span>, Thresholds <span class="op">=</span> <span class="va">Thresholds</span><span class="op">)</span></span></code></pre></div>
-<p>This creates Table <a href="#tab:lookuptab">4.9</a>, notice how it only shows for each species which habitats are available not the ones that are not.</p>
-<table class="table">
-<thead><tr>
-<th align="left">species</th>
-<th align="left">Landuse</th>
-<th align="right">Pres</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">ForestWetRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenWetPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenWetRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Lathyrus japonicus</td>
-<td align="left">OpenDryPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">OpenDryPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">OpenDryRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">OpenWetPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">ForestWetRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">OpenWetRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sativa</td>
-<td align="left">ForestDryRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">ForestWetRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">ForestDryRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">OpenDryPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">OpenWetRich</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">OpenWetPoor</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Vicia sepium</td>
-<td align="left">OpenDryRich</td>
-<td align="right">1</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:lookuptab"></span>Table 4.9: dummy variable that shows which species can inhabit each habitat type</p>
-</div>
-<div class="section level3">
-<h3 id="id_424-step-4-generating-final-species-presences">4.2.4 Step 4: Generating Final Species Presences<a class="anchor" aria-label="anchor" href="#id_424-step-4-generating-final-species-presences"></a>
-</h3>
-<p>In this final step, we apply the <code>make_final_presences</code> function to filter the buffered species presences. This filtering process is done in three stages:</p>
-<ol style="list-style-type: decimal">
-<li><p><strong>Lookup Table Filtering:</strong> The function first ensures that each species is only considered in habitats where it can persist based on the species-habitat suitability mappings in the lookup table.</p></li>
-<li><p><strong>Land-Use Table Filtering:</strong> Next, it filters these suitable habitats to include only those cells where the specific habitat type could exist, based on the long-format land-use table.</p></li>
-<li><p><strong>Buffer Zone Filtering:</strong> Finally, it restricts the potential species occurrences to areas where the species is likely to disperse, as indicated by the spatial buffers generated around species presence points.</p></li>
-</ol>
-<p>The result is a highly refined dataset that specifies, for each species, the exact cells and habitat types where it can potentially occur, combining habitat suitability, land-use distribution, and species dispersal capability.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">final_presences</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/make_final_presences.html">make_final_presences</a></span><span class="op">(</span>Long_LU_table <span class="op">=</span> <span class="va">long_LU_table</span>, </span>
-<span>                                        Long_Buffer_gbif <span class="op">=</span> <span class="va">buffer500</span>,</span>
-<span>                                        LookUpTable <span class="op">=</span> <span class="va">LookupTable</span><span class="op">)</span></span></code></pre></div>
-<p>The resulting <code>final_presences</code> table provides detailed information on the potential distribution of each species. It specifies which cells and habitats are suitable for each species, ensuring that only the most plausible locations are considered. In table <a href="#tab:finalpresences">4.10</a>, you can see the first 15 observations from this final dataset, which represent the potential habitats where each species could thrive, whereas in table <a href="#tab:summaryfinalpresences">4.11</a>, you can see a summary of the number of cells that each species could thrive on each habitat type.</p>
-<table class="table">
-<thead><tr>
-<th align="right">cell</th>
-<th align="left">species</th>
-<th align="left">Landuse</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="right">1018</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">1557</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">1825</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2093</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2215</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2216</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2218</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2351</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2352</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2353</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2354</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2486</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2488</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2489</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-<tr>
-<td align="right">2620</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="left">OpenDryRich</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:finalpresences"></span>Table 4.10: First 15 rows of the final presences dataset, showing the cells and land-use types where each species can potentially occur</p>
-<table class="table">
-<thead><tr>
-<th align="left">Landuse</th>
-<th align="left">species</th>
-<th align="right">N</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">OpenDryRich</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">802</td>
-</tr>
-<tr>
-<td align="left">ForestWetRich</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">512</td>
-</tr>
-<tr>
-<td align="left">OpenWetRich</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">512</td>
-</tr>
-<tr>
-<td align="left">ForestDryRich</td>
-<td align="left">Vicia sepium</td>
-<td align="right">254</td>
-</tr>
-<tr>
-<td align="left">OpenDryRich</td>
-<td align="left">Vicia sepium</td>
-<td align="right">254</td>
-</tr>
-<tr>
-<td align="left">ForestWetRich</td>
-<td align="left">Vicia sepium</td>
-<td align="right">141</td>
-</tr>
-<tr>
-<td align="left">OpenWetRich</td>
-<td align="left">Vicia sepium</td>
-<td align="right">141</td>
-</tr>
-<tr>
-<td align="left">OpenWetPoor</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">126</td>
-</tr>
-<tr>
-<td align="left">OpenDryPoor</td>
-<td align="left">Anthyllis vulneraria</td>
-<td align="right">70</td>
-</tr>
-<tr>
-<td align="left">OpenDryPoor</td>
-<td align="left">Lathyrus japonicus</td>
-<td align="right">47</td>
-</tr>
-<tr>
-<td align="left">OpenWetPoor</td>
-<td align="left">Vicia sepium</td>
-<td align="right">31</td>
-</tr>
-<tr>
-<td align="left">ForestDryRich</td>
-<td align="left">Vicia sativa</td>
-<td align="right">26</td>
-</tr>
-<tr>
-<td align="left">OpenDryRich</td>
-<td align="left">Vicia sativa</td>
-<td align="right">26</td>
-</tr>
-<tr>
-<td align="left">ForestWetRich</td>
-<td align="left">Vicia sativa</td>
-<td align="right">18</td>
-</tr>
-<tr>
-<td align="left">OpenWetRich</td>
-<td align="left">Vicia sativa</td>
-<td align="right">18</td>
-</tr>
-<tr>
-<td align="left">OpenDryPoor</td>
-<td align="left">Vicia sepium</td>
-<td align="right">16</td>
-</tr>
-<tr>
-<td align="left">OpenWetPoor</td>
-<td align="left">Vicia sativa</td>
-<td align="right">7</td>
-</tr>
-</tbody>
-</table>
-<p><span id="tab:summaryfinalpresences"></span>Table 4.11: Summary of number of cells that each species can thrive in for each habitat type</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="id_43-generating-summary-biodiversity-statistics">4.3 Generating summary biodiversity statistics<a class="anchor" aria-label="anchor" href="#id_43-generating-summary-biodiversity-statistics"></a>
-</h2>
-<div class="section level3">
-<h3 id="id_431-step-1-generating-phylogenetic-diversity-metrics">4.3.1 Step 1 Generating Phylogenetic diversity metrics<a class="anchor" aria-label="anchor" href="#id_431-step-1-generating-phylogenetic-diversity-metrics"></a>
-</h3>
-<p>In order to generate Phylogenetic Diversity measures, the first step is to generate a phylogenetic tree with the species we have, for that we will use the V.Phylomaker package function <code>phylo.maker</code>based on the megaphylogeny of vascular plants (Jin and Qian 2019; Zanne et al. 2014), this means that we can only use this functions in species pools of plants.</p>
-<p>In this case we use the <code>generate_tree</code> from SpeciesPoolR to do so:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/generate_tree.html">generate_tree</a></span><span class="op">(</span><span class="va">Count_Aarhus</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "All species in sp.list are present on tree."</span></span></code></pre></div>
-</div>
+<p>The group-specific phylogenetic workflow uses <code>ape</code>, <code>rtrees</code> and <code>megatrees</code>. The command above requests the suggested packages as well.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/derek-corcoran-barrios/SpeciesPoolR" class="external-link">SpeciesPoolR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/targets/" class="external-link">targets</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level1">
-<h1 id="id_5-running-the-speciespoolr-workflow">5 Running the SpeciesPoolR Workflow<a class="anchor" aria-label="anchor" href="#id_5-running-the-speciespoolr-workflow"></a>
+<h1 id="explore-a-small-species-pool">Explore a small species pool<a class="anchor" aria-label="anchor" href="#explore-a-small-species-pool"></a>
 </h1>
-<p>If you prefer to automate the process and run the <code>SpeciesPoolR</code> workflow as a pipeline, you can use the <code>run_workflow</code> function. This function sets up a <code>targets</code> workflow that sequentially executes the steps for cleaning species data, counting species presences, and performing spatial analysis. This approach is especially useful for larger datasets or when you want to ensure reproducibility.</p>
-<p>To run the workflow, you can use the following code. We’ll use the same species filter as before, focusing on the <code>Plantae</code> kingdom, <code>Magnoliopsida</code> class, and <code>Fabaceae</code> family. Additionally, we’ll focus on the Aarhus commune using a shapefile.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">shp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/Aarhus.shp"</span>, package <span class="op">=</span> <span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="va">Raster</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/LU_Aarhus.tif"</span>, package<span class="op">=</span><span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
-<span><span class="va">HabSut</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/HabSut.tif"</span>, package <span class="op">=</span> <span class="st">"SpeciesPoolR"</span><span class="op">)</span></span>
+<p>A species pool is the set of species that could occur in a place under a given habitat scenario. To compare habitat plans, keep the individual predictions. A richness map alone cannot tell you which species two cells share.</p>
+<p>This example runs offline. Each file represents one species on a two-by-two grid of 200 m squares. Cell numbers start at the upper left and run across each row.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/derek-corcoran-barrios/SpeciesPoolR" class="external-link">SpeciesPoolR</a></span><span class="op">)</span></span>
+<span><span class="va">write_grid</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">values</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span>nrows <span class="op">=</span> <span class="fl">2</span>, ncols <span class="op">=</span> <span class="fl">2</span>, xmin <span class="op">=</span> <span class="fl">500000</span>, xmax <span class="op">=</span> <span class="fl">500400</span>,</span>
+<span>                   ymin <span class="op">=</span> <span class="fl">6200000</span>, ymax <span class="op">=</span> <span class="fl">6200400</span>, crs <span class="op">=</span> <span class="st">"EPSG:25832"</span>,</span>
+<span>                   vals <span class="op">=</span> <span class="va">values</span><span class="op">)</span></span>
+<span>  <span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".tif"</span><span class="op">)</span></span>
+<span>  <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">writeRaster</a></span><span class="op">(</span><span class="va">r</span>, <span class="va">path</span><span class="op">)</span></span>
+<span>  <span class="va">path</span></span>
+<span><span class="op">}</span></span>
 <span></span>
-<span></span>
-<span><span class="fu"><a href="reference/run_workflow.html">run_workflow</a></span><span class="op">(</span></span>
-<span>  file_path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ex/Species_List.csv"</span>, package <span class="op">=</span> <span class="st">"SpeciesPoolR"</span><span class="op">)</span>,</span>
-<span>  filter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substitute.html" class="external-link">quote</a></span><span class="op">(</span><span class="va">Kingdom</span> <span class="op">==</span> <span class="st">"Plantae"</span> <span class="op">&amp;</span> <span class="va">Class</span> <span class="op">==</span> <span class="st">"Magnoliopsida"</span> <span class="op">&amp;</span> <span class="va">Family</span> <span class="op">==</span> <span class="st">"Fabaceae"</span><span class="op">)</span>,</span>
-<span>  shapefile <span class="op">=</span> <span class="va">shp</span>,</span>
-<span>  dist <span class="op">=</span> <span class="fl">500</span>,</span>
-<span>  rastertemp <span class="op">=</span> <span class="va">Raster</span>,</span>
-<span>  rasterLU <span class="op">=</span> <span class="va">Raster</span>,</span>
-<span>  LanduseSuitability <span class="op">=</span> <span class="va">HabSut</span></span>
+<span><span class="va">paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  meadow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>clover <span class="op">=</span> <span class="fu">write_grid</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             willow <span class="op">=</span> <span class="fu">write_grid</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  marsh <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>clover <span class="op">=</span> <span class="fu">write_grid</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            willow <span class="op">=</span> <span class="fu">write_grid</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; ▶ dispatched target shp</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Raster</span></span>
-<span><span class="co">#&gt; ● completed target shp [9.525 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Landuses</span></span>
-<span><span class="co">#&gt; ● completed target Landuses [0 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target file</span></span>
-<span><span class="co">#&gt; ● completed target file [0 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target data</span></span>
-<span><span class="co">#&gt; ● completed target data [1.116 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Clean</span></span>
-<span><span class="co">#&gt; ● completed target Clean [1.761 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_33538e94b3809372</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_33538e94b3809372 [0.292 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Landusesuitability</span></span>
-<span><span class="co">#&gt; ● completed target Landusesuitability [0 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Long_LU_table</span></span>
-<span><span class="co">#&gt; ● completed target Long_LU_table [0.115 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_52d72a5ad405e933</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_52d72a5ad405e933 [0.167 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_e70f77d9439a4770</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_e70f77d9439a4770 [0.06 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_dea4ef8633a449a1</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_dea4ef8633a449a1 [0.077 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_69210fc440d13855</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_69210fc440d13855 [0.079 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_a61be030e01ebaf5</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_a61be030e01ebaf5 [0.084 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_974105e269324d3e</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_974105e269324d3e [0.056 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Count_Presences_37d1f8d5f74d852c</span></span>
-<span><span class="co">#&gt; ● completed branch Count_Presences_37d1f8d5f74d852c [0.107 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern Count_Presences</span></span>
-<span><span class="co">#&gt; ▶ dispatched target More_than_zero</span></span>
-<span><span class="co">#&gt; ● completed target More_than_zero [0.003 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_c112b37cd15959d6</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_c112b37cd15959d6 [1.196 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_626a53b08dfe709d</span></span>
-<span><span class="co">#&gt; ● completed target Raster [10.746 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_626a53b08dfe709d</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_626a53b08dfe709d [0.28 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_af64bac105a08467</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_af64bac105a08467 [1.073 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_0e19b8cb545404d2</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_0e19b8cb545404d2 [0.413 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_daf8d6353bc80f0c</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_daf8d6353bc80f0c [1.197 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_edb09c8ec5c9a988</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_edb09c8ec5c9a988 [0.104 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_310adeccf6b44725</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_310adeccf6b44725 [0.52 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_b226446ac3154351</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_b226446ac3154351 [0.045 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_e65f4227e8299cc4</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_e65f4227e8299cc4 [0.706 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_0a8436ee3d4f2644</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_0a8436ee3d4f2644 [0.061 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_d4b9dc68293bd5b2</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_d4b9dc68293bd5b2 [0.529 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_cae8301e59fc4e01</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_cae8301e59fc4e01 [0.058 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Presences_88937156c1302a12</span></span>
-<span><span class="co">#&gt; ● completed branch Presences_88937156c1302a12 [0.554 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern Presences</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch buffer_a0190cbfdf5f6f1f</span></span>
-<span><span class="co">#&gt; ● completed branch buffer_a0190cbfdf5f6f1f [0.058 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern buffer</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Phylo_Tree</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_626a53b08dfe709d [26.3 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target rarity_weight</span></span>
-<span><span class="co">#&gt; ● completed target rarity_weight [0.003 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_0e19b8cb545404d2</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_0e19b8cb545404d2 [2.27 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_edb09c8ec5c9a988</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_edb09c8ec5c9a988 [29.963 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_b226446ac3154351</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_b226446ac3154351 [7.591 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_0a8436ee3d4f2644</span></span>
-<span><span class="co">#&gt; ● completed target Phylo_Tree [56.583 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_cae8301e59fc4e01</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_cae8301e59fc4e01 [1.398 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch ModelAndPredict_a0190cbfdf5f6f1f</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_a0190cbfdf5f6f1f [1.073 seconds]</span></span>
-<span><span class="co">#&gt; ● completed branch ModelAndPredict_0a8436ee3d4f2644 [11.283 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern ModelAndPredict</span></span>
-<span><span class="co">#&gt; ▶ dispatched target Thresholds</span></span>
-<span><span class="co">#&gt; ● completed target Thresholds [0.623 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched target LookUpTable</span></span>
-<span><span class="co">#&gt; ● completed target LookUpTable [0.007 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_ebf0f62f14548a82</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_344cc771c9264c2e</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_344cc771c9264c2e [0.015 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_6f1885e07badc469</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_ebf0f62f14548a82 [0.114 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_35ecd9eff835718c</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_6f1885e07badc469 [0.096 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_af0c167a6a4b9998</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_35ecd9eff835718c [0.04 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_5224d468624d4ebb</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_5224d468624d4ebb [0.038 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch Final_Presences_d203d619aa280fd1</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_af0c167a6a4b9998 [0.186 seconds]</span></span>
-<span><span class="co">#&gt; ● completed branch Final_Presences_d203d619aa280fd1 [0.107 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern Final_Presences</span></span>
-<span><span class="co">#&gt; ▶ dispatched target unique_habitats</span></span>
-<span><span class="co">#&gt; ▶ dispatched target unique_species</span></span>
-<span><span class="co">#&gt; ● completed target unique_habitats [0 seconds]</span></span>
-<span><span class="co">#&gt; ● completed target unique_species [0.001 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch rarity_405e1cf7d36edc08</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch rarity_77d9a26761e4a007</span></span>
-<span><span class="co">#&gt; ● completed branch rarity_77d9a26761e4a007 [0.17 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Rarity_261466b6f238f521</span></span>
-<span><span class="co">#&gt; ● completed branch rarity_405e1cf7d36edc08 [0.271 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Rarity_2cf706eb0499c812</span></span>
-<span><span class="co">#&gt; ● completed branch output_Rarity_261466b6f238f521 [0.111 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch rarity_47ea97700de70215</span></span>
-<span><span class="co">#&gt; ● completed branch rarity_47ea97700de70215 [0.037 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Rarity_c2db253b33fcf9d9</span></span>
-<span><span class="co">#&gt; ● completed branch output_Rarity_2cf706eb0499c812 [0.147 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch rarity_f4a6e9a8f4837219</span></span>
-<span><span class="co">#&gt; ● completed branch rarity_f4a6e9a8f4837219 [0.101 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Rarity_c1388be691e0be60</span></span>
-<span><span class="co">#&gt; ● completed branch output_Rarity_c2db253b33fcf9d9 [0.45 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch rarity_bee04486eb86e311</span></span>
-<span><span class="co">#&gt; ● completed branch output_Rarity_c1388be691e0be60 [0.457 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch rarity_fcb1676d3b2f6824</span></span>
-<span><span class="co">#&gt; ● completed branch rarity_bee04486eb86e311 [0.17 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Rarity_7d8e043127d47e71</span></span>
-<span><span class="co">#&gt; ● completed branch output_Rarity_7d8e043127d47e71 [0.137 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch PhyloDiversity_405e1cf7d36edc08</span></span>
-<span><span class="co">#&gt; ● completed branch rarity_fcb1676d3b2f6824 [0.306 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern rarity</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Rarity_c8f99e24ce7afc52</span></span>
-<span><span class="co">#&gt; ● completed branch output_Rarity_c8f99e24ce7afc52 [0.072 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern output_Rarity</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch PhyloDiversity_77d9a26761e4a007</span></span>
-<span><span class="co">#&gt; ● completed branch PhyloDiversity_405e1cf7d36edc08 [0.54 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_PD_0fed6773594c8b8e</span></span>
-<span><span class="co">#&gt; ● completed branch output_PD_0fed6773594c8b8e [0.088 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch PhyloDiversity_47ea97700de70215</span></span>
-<span><span class="co">#&gt; ● completed branch PhyloDiversity_77d9a26761e4a007 [0.622 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_PD_9080f2064a157266</span></span>
-<span><span class="co">#&gt; ● completed branch PhyloDiversity_47ea97700de70215 [0.145 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_PD_5144605bf3a4ac38</span></span>
-<span><span class="co">#&gt; ● completed branch output_PD_9080f2064a157266 [0.079 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch PhyloDiversity_f4a6e9a8f4837219</span></span>
-<span><span class="co">#&gt; ● completed branch output_PD_5144605bf3a4ac38 [0.125 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch PhyloDiversity_bee04486eb86e311</span></span>
-<span><span class="co">#&gt; ● completed branch PhyloDiversity_bee04486eb86e311 [0.201 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_PD_c0ee68bb087b85bd</span></span>
-<span><span class="co">#&gt; ● completed branch output_PD_c0ee68bb087b85bd [0.102 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch PhyloDiversity_fcb1676d3b2f6824</span></span>
-<span><span class="co">#&gt; ● completed branch PhyloDiversity_f4a6e9a8f4837219 [0.739 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_PD_d34599733447ab6e</span></span>
-<span><span class="co">#&gt; ● completed branch output_PD_d34599733447ab6e [0.09 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch export_presences_b7bf78e1c1a430c9</span></span>
-<span><span class="co">#&gt; ● completed branch PhyloDiversity_fcb1676d3b2f6824 [0.803 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern PhyloDiversity</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_PD_32f01d33f95b1de0</span></span>
-<span><span class="co">#&gt; ● completed branch output_PD_32f01d33f95b1de0 [0.117 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern output_PD</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch export_presences_9cb7df6f909cc656</span></span>
-<span><span class="co">#&gt; ● completed branch export_presences_b7bf78e1c1a430c9 [1.983 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch export_presences_e0501a6e2e4e8857</span></span>
-<span><span class="co">#&gt; ● completed branch export_presences_e0501a6e2e4e8857 [0.626 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Richness_0fed6773594c8b8e</span></span>
-<span><span class="co">#&gt; ● completed branch output_Richness_0fed6773594c8b8e [0.106 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Richness_9080f2064a157266</span></span>
-<span><span class="co">#&gt; ● completed branch output_Richness_9080f2064a157266 [0.109 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Richness_5144605bf3a4ac38</span></span>
-<span><span class="co">#&gt; ● completed branch output_Richness_5144605bf3a4ac38 [0.105 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Richness_c0ee68bb087b85bd</span></span>
-<span><span class="co">#&gt; ● completed branch output_Richness_c0ee68bb087b85bd [0.148 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Richness_d34599733447ab6e</span></span>
-<span><span class="co">#&gt; ● completed branch output_Richness_d34599733447ab6e [0.139 seconds]</span></span>
-<span><span class="co">#&gt; ▶ dispatched branch output_Richness_32f01d33f95b1de0</span></span>
-<span><span class="co">#&gt; ● completed branch export_presences_9cb7df6f909cc656 [2.928 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern export_presences</span></span>
-<span><span class="co">#&gt; ● completed branch output_Richness_32f01d33f95b1de0 [0.154 seconds]</span></span>
-<span><span class="co">#&gt; ● completed pattern output_Richness</span></span>
-<span><span class="co">#&gt; ▶ ended pipeline [1.759 minutes]</span></span>
-<span><span class="co">#&gt; Warning message:</span></span>
-<span><span class="co">#&gt; 10 targets produced warnings. Run targets::tar_meta(fields = warnings, complete_only = TRUE) for the messages.</span></span></code></pre></div>
-<p><img src="reference/figures/README-run_workflow-1.png" width="100%"></p>
+<span><span class="va">db</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".sqlite"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/build_pool_index.html">build_pool_index</a></span><span class="op">(</span><span class="va">paths</span>, <span class="va">db</span><span class="op">)</span></span>
+<span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>cell <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, scenario <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"meadow"</span>, <span class="st">"meadow"</span>, <span class="st">"marsh"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/build_pool_index.html">query_pool</a></span><span class="op">(</span><span class="va">db</span>, <span class="va">plan</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   cell scenario species</span></span>
+<span><span class="co">#&gt; 1    1   meadow  clover</span></span>
+<span><span class="co">#&gt; 2    2   meadow  clover</span></span>
+<span><span class="co">#&gt; 3    2   meadow  willow</span></span>
+<span><span class="co">#&gt; 4    3    marsh  willow</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/build_pool_index.html">summarise_pool</a></span><span class="op">(</span><span class="va">db</span>, <span class="va">plan</span>, cell_area_km2 <span class="op">=</span> <span class="fl">0.04</span>, thresholds_km2 <span class="op">=</span> <span class="fl">0.04</span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">$</span><span class="va">species</span></span>
+<span><span class="co">#&gt;   species cells area_km2</span></span>
+<span><span class="co">#&gt; 1  clover     2     0.08</span></span>
+<span><span class="co">#&gt; 2  willow     2     0.08</span></span>
+<span><span class="va">result</span><span class="op">$</span><span class="va">turnover</span></span>
+<span><span class="co">#&gt;   pairs empty_pairs  sorensen jaccard</span></span>
+<span><span class="co">#&gt; 1     2           0 0.6666667    0.75</span></span></code></pre></div>
+<p>Each species occupies two selected cells, or 0.08 km². Cells 1 and 2 share clover. Cells 1 and 3 share no species. The diagonal pair 2 and 3 does not count. Change the plan and reuse the same database to test another allocation.</p>
+</div>
+<div class="section level1">
+<h1 id="why-speciespoolr">Why SpeciesPoolR?<a class="anchor" aria-label="anchor" href="#why-speciespoolr"></a>
+</h1>
+<p>Rare species are common in regional species lists and can contribute disproportionately to ecological and conservation priorities [Magurran and Henderson 2003; Bregović et al. 2019; Schalkwyk et al. 2019]. They are also difficult to model with conventional species distribution models because model reliability depends on the number, coverage, and environmental representativeness of occurrences [Proosdij et al. 2016; Sampaio and Cavalcante 2023].</p>
+<p>SpeciesPoolR provides a reproducible framework for combining relatively simple species models with explicit dispersal limits and scenario-compatible environmental layers. The package does not turn failed models or unusable projections into biological absences. Instead, every projection branch can write a reason-coded status record, and the complete set is audited before any biodiversity metric is calculated.</p>
+</div>
+<div class="section level1">
+<h1 id="how-the-packages-fit-together">How the packages fit together<a class="anchor" aria-label="anchor" href="#how-the-packages-fit-together"></a>
+</h1>
+<p>Use <code>rgbif</code> to query GBIF directly, <code>maxnet</code> to fit an individual model, and <code>terra</code> to process rasters. <code>targets</code> tracks dependencies between pipeline steps. SpeciesPoolR connects these tools through a species and scenario audit. This lets you trace a diversity estimate back to the predictions included in it and compare plans using the same species set.</p>
+<p>Before running a large workflow, add <code>run = FALSE</code> to the <code><a href="reference/run_workflow.html">run_workflow()</a></code> call below. This writes the script without contacting GBIF or launching workers. Choose a new script path to protect any existing pipeline.</p>
+</div>
+<div class="section level1">
+<h1 id="inputs">Inputs<a class="anchor" aria-label="anchor" href="#inputs"></a>
+</h1>
 <div class="section level2">
-<h2 id="id_51-how-it-works">5.1 How It Works<a class="anchor" aria-label="anchor" href="#id_51-how-it-works"></a>
+<h2 id="taxon-file">Taxon file<a class="anchor" aria-label="anchor" href="#taxon-file"></a>
 </h2>
-<p>The <code>run_workflow</code> function creates a pipeline that:</p>
-<ol style="list-style-type: decimal">
-<li><p><strong>Reads the data</strong> from the specified file path.</p></li>
-<li><p><strong>Filters the data</strong> using the provided filter expression.</p></li>
-<li><p><strong>Cleans the species names</strong> to match the GBIF taxonomic backbone.</p></li>
-<li><p><strong>Counts the species presences</strong> within the specified geographic area (in this case, Aarhus).</p></li>
-<li><p><strong>Generates a buffer</strong> around the species presences within the specified distance, using a template raster.</p></li>
-<li><p><strong>Prepares the land-use data</strong> by generating a long-format table that matches each raster cell to its corresponding habitat types.</p></li>
-<li><p><strong>Predicts habitat suitability</strong> for each species across different land-use types using the <code>ModelAndPredictFunc</code>, which models habitat preferences and provides continuous predictions.</p></li>
-<li><p><strong>Generates habitat suitability thresholds</strong> for each species based on the predicted suitability scores, using the <code>create_thresholds</code> function to define the 90th, 95th, and 99th percentile thresholds.</p></li>
-<li><p><strong>Builds a lookup table</strong> to determine the land-use types each species can inhabit based on the thresholds.</p></li>
-<li><p><strong>Generates the final species presences</strong> by filtering the buffered presences according to both the lookup table and the long land-use table, ensuring each species’ potential distribution is consistent with its habitat preferences.</p></li>
-<li><p><strong>Export final presences as csv</strong> the final presences of each species and landuse are exported to the folder <code>Field_Final_Presences</code> as csv files.</p></li>
-<li><p><strong>Calculates rarity weights</strong> Calculates a Rarity weight for the counts of species that have more than zero presences.</p></li>
-<li><p><strong>Calculates Rarity</strong> Calculates and index of relative rarity for each cell on each potential landuse for the cell.</p></li>
-<li><p><strong>Generates a phylogenetic tree</strong> for the species in the species list, using the <code>generate_tree</code> function.</p></li>
-<li><p><strong>Calculates phylogenetic phylogenetic diversity</strong> for each cell in each potential landuse.</p></li>
-<li><p><strong>Exports phylogenetic phylogenetic diversity, species richness and rarity</strong> write out a cloud optimized geotiff of all diversity metrics.</p></li>
-<li><p><strong>Generates a visual representation</strong> of the workflow if <code>plot = TRUE</code>.</p></li>
-</ol>
-<p>You can monitor the progress of the workflow and visualize the dependencies between steps using targets::tar_visnetwork(). The result will be similar to running the steps manually but with the added benefits of parallel execution and reproducibility.</p>
-<p>This automated approach allows you to streamline your analysis and ensures that all steps are consistently applied to your data. It also makes it easier to rerun the workflow with different parameters or datasets.</p>
-<p>The files generated are</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="co">#&gt; Results</span></span>
-<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="co">#&gt; ├── PD</span></span>
-<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_ForestDryRich.tfw</span></span>
-<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_ForestDryRich.tif</span></span>
-<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_ForestWetRich.tfw</span></span>
-<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_ForestWetRich.tif</span></span>
-<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenDryPoor.tfw</span></span>
-<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenDryPoor.tif</span></span>
-<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenDryRich.tfw</span></span>
-<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenDryRich.tif</span></span>
-<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenWetPoor.tfw</span></span>
-<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenWetPoor.tif</span></span>
-<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a><span class="co">#&gt; │   ├── PD_OpenWetRich.tfw</span></span>
-<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a><span class="co">#&gt; │   └── PD_OpenWetRich.tif</span></span>
-<span id="cb23-15"><a href="#cb23-15" tabindex="-1"></a><span class="co">#&gt; ├── Rarity</span></span>
-<span id="cb23-16"><a href="#cb23-16" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_ForestDryRich.tfw</span></span>
-<span id="cb23-17"><a href="#cb23-17" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_ForestDryRich.tif</span></span>
-<span id="cb23-18"><a href="#cb23-18" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_ForestWetRich.tfw</span></span>
-<span id="cb23-19"><a href="#cb23-19" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_ForestWetRich.tif</span></span>
-<span id="cb23-20"><a href="#cb23-20" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenDryPoor.tfw</span></span>
-<span id="cb23-21"><a href="#cb23-21" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenDryPoor.tif</span></span>
-<span id="cb23-22"><a href="#cb23-22" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenDryRich.tfw</span></span>
-<span id="cb23-23"><a href="#cb23-23" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenDryRich.tif</span></span>
-<span id="cb23-24"><a href="#cb23-24" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenWetPoor.tfw</span></span>
-<span id="cb23-25"><a href="#cb23-25" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenWetPoor.tif</span></span>
-<span id="cb23-26"><a href="#cb23-26" tabindex="-1"></a><span class="co">#&gt; │   ├── Rarity_OpenWetRich.tfw</span></span>
-<span id="cb23-27"><a href="#cb23-27" tabindex="-1"></a><span class="co">#&gt; │   └── Rarity_OpenWetRich.tif</span></span>
-<span id="cb23-28"><a href="#cb23-28" tabindex="-1"></a><span class="co">#&gt; └── Richness</span></span>
-<span id="cb23-29"><a href="#cb23-29" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_ForestDryRich.tfw</span></span>
-<span id="cb23-30"><a href="#cb23-30" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_ForestDryRich.tif</span></span>
-<span id="cb23-31"><a href="#cb23-31" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_ForestWetRich.tfw</span></span>
-<span id="cb23-32"><a href="#cb23-32" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_ForestWetRich.tif</span></span>
-<span id="cb23-33"><a href="#cb23-33" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenDryPoor.tfw</span></span>
-<span id="cb23-34"><a href="#cb23-34" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenDryPoor.tif</span></span>
-<span id="cb23-35"><a href="#cb23-35" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenDryRich.tfw</span></span>
-<span id="cb23-36"><a href="#cb23-36" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenDryRich.tif</span></span>
-<span id="cb23-37"><a href="#cb23-37" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenWetPoor.tfw</span></span>
-<span id="cb23-38"><a href="#cb23-38" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenWetPoor.tif</span></span>
-<span id="cb23-39"><a href="#cb23-39" tabindex="-1"></a><span class="co">#&gt;     ├── Richness_OpenWetRich.tfw</span></span>
-<span id="cb23-40"><a href="#cb23-40" tabindex="-1"></a><span class="co">#&gt;     └── Richness_OpenWetRich.tif</span></span></code></pre></div>
+<p>Use a CSV or XLSX file containing scientific species names. A table produced by <code><a href="reference/Clean_Taxa.html">Clean_Taxa()</a></code> is preferred because the workflow needs the lower-case columns <code>species</code>, <code>genus</code>, <code>family</code>, <code>kingdom</code>, <code>class</code>, <code>order</code>, and <code>gbif_speciesKey</code>. A simpler file containing <code>Species</code> is accepted by <code><a href="reference/run_workflow.html">run_workflow()</a></code> and cleaned automatically.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">taxa</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/get_data.html">get_data</a></span><span class="op">(</span><span class="st">"Clean_Taxa.csv"</span><span class="op">)</span></span>
+<span><span class="va">taxa</span><span class="op">$</span><span class="va">rtrees_group</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/classify_rtrees_group.html">classify_rtrees_group</a></span><span class="op">(</span><span class="va">taxa</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">taxa</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">rtrees_group</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="study-area">Study area<a class="anchor" aria-label="anchor" href="#study-area"></a>
+</h2>
+<p>Supply either:</p>
+<ul>
+<li>a two-letter country code such as <code>"DK"</code>; or</li>
+<li>a vector file readable by <code><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">terra::vect()</a></code>.</li>
+</ul>
+<p>Country codes are preferable when they represent the intended area because a rectangular vector-file query can include neighboring land or sea.</p>
+</div>
+<div class="section level2">
+<h2 id="predictor-rasters">Predictor rasters<a class="anchor" aria-label="anchor" href="#predictor-rasters"></a>
+</h2>
+<p>Supply one or more current-condition raster files with the same CRS, extent, resolution, origin, and layer names expected by the fitted models. Categorical predictors must be named explicitly, for example <code>categorical = "Landuse"</code>.</p>
+<p>For a mixed land-use and CHELSA workflow, a small RDS manifest can hold the paths:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">current_predictors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">readRDS</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Predictors/current_predictor_paths.rds"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">current_predictors</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">1L</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">current_predictors</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level1">
-<h1 id="id_6-references">6 References<a class="anchor" aria-label="anchor" href="#id_6-references"></a>
+<h1 id="taxonomic-and-environmental-scope">Taxonomic and environmental scope<a class="anchor" aria-label="anchor" href="#taxonomic-and-environmental-scope"></a>
 </h1>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
-<div id="ref-Boyd2022Eco-evolutionary" class="csl-entry">
-Boyd, Jennifer Nagel, Jill T. Anderson, Jessica R. Brzyski, Carol J. Baskauf, and J. Cruse-Sanders. 2022. “Eco-Evolutionary Causes and Consequences of Rarity in Plants: A Meta-Analysis.” <em>The New Phytologist</em>. <a href="https://doi.org/10.1111/nph.18172" class="external-link uri">https://doi.org/10.1111/nph.18172</a>.
+<p><code><a href="reference/rtrees_supported_filter.html">rtrees_supported_filter()</a></code> retains taxa for which <code>rtrees</code> supplies a megatree: plants, birds, mammals, amphibians, Squamata, bony fish, sharks and rays, bees, and butterflies. The reptile tree is Squamata-only; turtles and crocodilians are deliberately not classified as <code>"reptile"</code>.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">supported</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/get_data.html">get_data</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Clean_Taxa.csv"</span>,</span>
+<span>  filter <span class="op">=</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/rtrees_supported_filter.html">rtrees_supported_filter</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">supported</span><span class="op">$</span><span class="va">rtrees_group</span> <span class="op">&lt;-</span></span>
+<span>  <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/classify_rtrees_group.html">classify_rtrees_group</a></span><span class="op">(</span><span class="va">supported</span><span class="op">)</span></span></code></pre></div>
+<p>Phylogenetic support is not the same as environmental-model support. A terrestrial CHELSA plus land-use stack should not be used to model fish, sharks and rays, cetaceans, sirenians, or pinnipeds. <code><a href="reference/run_workflow.html">run_workflow()</a></code> therefore defaults to seven terrestrial groups and <code>terrestrial_only = TRUE</code>, which also removes marine mammals such as fin whale. Set <code>terrestrial_only = FALSE</code> only when the predictor stack and spatial domain are suitable for the additional taxa.</p>
 </div>
-<div id="ref-Bregovic2019Contribution" class="csl-entry">
-Bregović, Petra, C. Fišer, and M. Zagmajster. 2019. “Contribution of Rare and Common Species to Subterranean Species Richness Patterns.” <em>Ecology and Evolution</em> 9: 11606–18. <a href="https://doi.org/10.1002/ece3.5604" class="external-link uri">https://doi.org/10.1002/ece3.5604</a>.
+<div class="section level1">
+<h1 id="quick-start-a-balanced-multi-group-pilot">Quick start: a balanced multi-group pilot<a class="anchor" aria-label="anchor" href="#quick-start-a-balanced-multi-group-pilot"></a>
+</h1>
+<p>The following call mirrors the tested diversity pilot: six candidates are selected systematically across the regional GBIF-count distribution in each of seven groups, leaving room for invalid occurrence downloads or failed models while aiming for at least 30 successful projections.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/run_workflow.html">run_workflow</a></span><span class="op">(</span></span>
+<span>  file_path <span class="op">=</span> <span class="st">"Clean_Taxa.csv"</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">readRDS</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Predictors/current_predictor_paths.rds"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  country <span class="op">=</span> <span class="st">"DK"</span>,</span>
+<span>  groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"plant"</span>,</span>
+<span>    <span class="st">"bird"</span>,</span>
+<span>    <span class="st">"mammal"</span>,</span>
+<span>    <span class="st">"amphibian"</span>,</span>
+<span>    <span class="st">"reptile"</span>,</span>
+<span>    <span class="st">"bee"</span>,</span>
+<span>    <span class="st">"butterfly"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  terrestrial_only <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  species_per_group <span class="op">=</span> <span class="fl">6L</span>,</span>
+<span>  minimum_count <span class="op">=</span> <span class="fl">20L</span>,</span>
+<span>  minimum_records <span class="op">=</span> <span class="fl">7L</span>,</span>
+<span>  minimum_projected_species <span class="op">=</span> <span class="fl">30L</span>,</span>
+<span>  minimum_pd_groups <span class="op">=</span> <span class="fl">5L</span>,</span>
+<span>  categorical <span class="op">=</span> <span class="st">"Landuse"</span>,</span>
+<span>  workers <span class="op">=</span> <span class="fl">6L</span>,</span>
+<span>  gbif_workers <span class="op">=</span> <span class="fl">2L</span>,</span>
+<span>  reduce_workers <span class="op">=</span> <span class="fl">2L</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">20260830L</span>,</span>
+<span>  script <span class="op">=</span> <span class="st">"_TargetsDiversityPilot.R"</span>,</span>
+<span>  store <span class="op">=</span> <span class="st">"_targets_diversity_pilot"</span>,</span>
+<span>  output_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="st">"Results"</span>, <span class="st">"diversity_pilot"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Always use the same <code>script</code> and <code>store</code> when inspecting or extending a run:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">targets</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/targets/reference/tar_visnetwork.html" class="external-link">tar_visnetwork</a></span><span class="op">(</span></span>
+<span>  script <span class="op">=</span> <span class="st">"_TargetsDiversityPilot.R"</span>,</span>
+<span>  store <span class="op">=</span> <span class="st">"_targets_diversity_pilot"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">targets</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/targets/reference/tar_outdated.html" class="external-link">tar_outdated</a></span><span class="op">(</span></span>
+<span>  script <span class="op">=</span> <span class="st">"_TargetsDiversityPilot.R"</span>,</span>
+<span>  store <span class="op">=</span> <span class="st">"_targets_diversity_pilot"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="ref-Chapman2018Both" class="csl-entry">
-Chapman, Abbie S. A., V. Tunnicliffe, and A. Bates. 2018. “Both Rare and Common Species Make Unique Contributions to Functional Diversity in an Ecosystem Unaffected by Human Activities.” <em>Diversity and Distributions</em> 24: 568–78. <a href="https://doi.org/10.1111/ddi.12712" class="external-link uri">https://doi.org/10.1111/ddi.12712</a>.
+<div class="section level1">
+<h1 id="what-the-workflow-validates">What the workflow validates<a class="anchor" aria-label="anchor" href="#what-the-workflow-validates"></a>
+</h1>
+<p>The generated pipeline separates recoverable computing failures from terminal scientific exclusions.</p>
+<ol style="list-style-type: decimal">
+<li>GBIF downloads are retried and validated by species name, coordinates, and unique locations.</li>
+<li>Model-fitting results are audited with <code><a href="reference/summarise_model_branches.html">summarise_model_branches()</a></code>.</li>
+<li>Every projection branch writes a standardized status marker.</li>
+<li>
+<code><a href="reference/make_projection_audit.html">make_projection_audit()</a></code> combines expected species, models, summaries, and status markers.</li>
+<li>
+<code><a href="reference/projection_exclusions.html">projection_exclusions()</a></code> derives only reason-coded terminal exclusions.</li>
+<li>
+<code><a href="reference/select_projection_paths.html">select_projection_paths()</a></code> refuses to calculate metrics when a non-excluded projection or file is missing.</li>
+</ol>
+<p><code>"prediction_error"</code>, <code>"model_branch_missing"</code>, and <code>"projection_missing"</code> remain unresolved failures and must be investigated. An all-missing suitability surface is never replaced by a zero raster, because that would turn a technical failure into apparent biological absence.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu">targets</span><span class="fu">::</span><span class="fu"><a href="https://docs.ropensci.org/targets/reference/tar_read.html" class="external-link">tar_read</a></span><span class="op">(</span></span>
+<span>  <span class="va">Projection_audit</span>,</span>
+<span>  store <span class="op">=</span> <span class="st">"_targets_diversity_pilot"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">audit</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">status</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="ref-drake2015range" class="csl-entry">
-Drake, John M. 2015. “Range Bagging: A New Method for Ecological Niche Modelling from Presence-Only Data.” <em>Journal of the Royal Society Interface</em> 12 (107): 20150086.
+<div class="section level1">
+<h1 id="file-backed-diversity-metrics">File-backed diversity metrics<a class="anchor" aria-label="anchor" href="#file-backed-diversity-metrics"></a>
+</h1>
+<p>The following examples assume <code>current_paths</code> is a named character vector of validated binary GeoTIFFs, with species names as vector names. <code><a href="reference/select_projection_paths.html">select_projection_paths()</a></code> returns exactly this structure.</p>
+<div class="section level2">
+<h2 id="richness">Richness<a class="anchor" aria-label="anchor" href="#richness"></a>
+</h2>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">richness</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/sum_binary_files_tree.html">sum_binary_files_tree</a></span><span class="op">(</span></span>
+<span>  paths <span class="op">=</span> <span class="va">current_paths</span>,</span>
+<span>  predictors <span class="op">=</span> <span class="va">current_predictors</span>,</span>
+<span>  filename <span class="op">=</span> <span class="st">"Results/metrics/Richness_current.tif"</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"Richness_current"</span>,</span>
+<span>  chunk_size <span class="op">=</span> <span class="fl">50L</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>At most <code>chunk_size</code> species rasters are opened for any first-level partial sum. The output is masked to the domain where all predictor layers are non-missing.</p>
 </div>
-<div id="ref-guisan2006using" class="csl-entry">
-Guisan, Antoine, Olivier Broennimann, Robin Engler, Mathias Vust, Nigel G Yoccoz, Anthony Lehmann, and Niklaus E Zimmermann. 2006. “Using Niche-Based Models to Improve the Sampling of Rare Species.” <em>Conservation Biology</em> 20 (2): 501–11.
+<div class="section level2">
+<h2 id="range-size-rarity">Range-size rarity<a class="anchor" aria-label="anchor" href="#range-size-rarity"></a>
+</h2>
+<p>Range weights are calculated once from current-condition binary projections. For longitude/latitude rasters, use square kilometres rather than raw cell counts because cell area changes with latitude.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">range_weights</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/calc_range_weights_files.html">calc_range_weights_files</a></span><span class="op">(</span></span>
+<span>  paths <span class="op">=</span> <span class="va">current_paths</span>,</span>
+<span>  template <span class="op">=</span> <span class="va">current_predictors</span>,</span>
+<span>  unit <span class="op">=</span> <span class="st">"km2"</span>,</span>
+<span>  align <span class="op">=</span> <span class="st">"error"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">range_rarity</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/calc_range_rarity_files.html">calc_range_rarity_files</a></span><span class="op">(</span></span>
+<span>  paths <span class="op">=</span> <span class="va">current_paths</span>,</span>
+<span>  Weights <span class="op">=</span> <span class="va">range_weights</span>,</span>
+<span>  template <span class="op">=</span> <span class="va">current_predictors</span>,</span>
+<span>  filename <span class="op">=</span> <span class="st">"Results/metrics/RangeRarity_current.tif"</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"RangeRarity_current"</span>,</span>
+<span>  output <span class="op">=</span> <span class="st">"cell_contribution"</span>,</span>
+<span>  chunk_size <span class="op">=</span> <span class="fl">50L</span>,</span>
+<span>  align <span class="op">=</span> <span class="st">"error"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>With <code>output = "cell_contribution"</code>, each positive-range species contributes a total of one across its current range. This gives a useful numerical audit:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">positive_ranges</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/is.finite.html" class="external-link">is.finite</a></span><span class="op">(</span><span class="va">range_weights</span><span class="op">$</span><span class="va">range_size</span><span class="op">)</span> <span class="op">&amp;</span></span>
+<span>    <span class="va">range_weights</span><span class="op">$</span><span class="va">range_size</span> <span class="op">&gt;</span> <span class="fl">0</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">rarity_sum</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/global.html" class="external-link">global</a></span><span class="op">(</span></span>
+<span>  <span class="va">range_rarity</span>,</span>
+<span>  fun <span class="op">=</span> <span class="st">"sum"</span>,</span>
+<span>  na.rm <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">rarity_sum</span> <span class="op">-</span> <span class="va">positive_ranges</span><span class="op">)</span> <span class="op">&lt;=</span></span>
+<span>    <span class="fl">1e-6</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">positive_ranges</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>When comparing scenarios, reuse these baseline weights unchanged. Recalculating weights in each scenario changes both occupancy and the definition of rarity, which prevents a clean comparison.</p>
 </div>
-<div id="ref-Jin2019" class="csl-entry">
-Jin, Yi, and Hong Qian. 2019. “V.PhyloMaker: An r Package That Can Generate Very Large Phylogenies for Vascular Plants.” <em>Ecography</em> 42: 1353–59.
+<div class="section level2">
+<h2 id="phylogenetic-diversity">Phylogenetic diversity<a class="anchor" aria-label="anchor" href="#phylogenetic-diversity"></a>
+</h2>
+<p>Build and audit one phylogeny per rtrees group. The paths passed to <code><a href="reference/calc_pd_files.html">calc_pd_files()</a></code> must contain only the species belonging to that tree.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">group</span> <span class="op">&lt;-</span> <span class="st">"plant"</span></span>
+<span><span class="va">group_taxa</span> <span class="op">&lt;-</span> <span class="va">projected_taxa</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">rtrees_group</span> <span class="op">==</span> <span class="va">group</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">group_paths</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span></span>
+<span>  <span class="va">group_taxa</span><span class="op">$</span><span class="va">binary_path</span>,</span>
+<span>  <span class="va">group_taxa</span><span class="op">$</span><span class="va">species</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/build_rtrees_tree.html">build_rtrees_tree</a></span><span class="op">(</span></span>
+<span>  species <span class="op">=</span> <span class="va">group_taxa</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"species"</span>, <span class="st">"genus"</span>, <span class="st">"family"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  group <span class="op">=</span> <span class="va">group</span>,</span>
+<span>  tree_index <span class="op">=</span> <span class="fl">1L</span>,</span>
+<span>  scenario <span class="op">=</span> <span class="st">"at_basal_node"</span>,</span>
+<span>  show_grafted <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/audit_tree_coverage.html">audit_tree_coverage</a></span><span class="op">(</span></span>
+<span>  species <span class="op">=</span> <span class="va">group_taxa</span><span class="op">$</span><span class="va">species</span>,</span>
+<span>  Tree <span class="op">=</span> <span class="va">tree</span>,</span>
+<span>  group <span class="op">=</span> <span class="va">group</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">$</span><span class="va">matched</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu">SpeciesPoolR</span><span class="fu">::</span><span class="fu"><a href="reference/calc_pd_files.html">calc_pd_files</a></span><span class="op">(</span></span>
+<span>  paths <span class="op">=</span> <span class="va">group_paths</span>,</span>
+<span>  Tree <span class="op">=</span> <span class="va">tree</span>,</span>
+<span>  template <span class="op">=</span> <span class="va">current_predictors</span>,</span>
+<span>  filename <span class="op">=</span> <span class="st">"Results/metrics/PD_plant.tif"</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"PD_plant"</span>,</span>
+<span>  include_root <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  unmatched <span class="op">=</span> <span class="st">"error"</span>,</span>
+<span>  align <span class="op">=</span> <span class="st">"error"</span>,</span>
+<span>  max_cells_per_block <span class="op">=</span> <span class="fl">20000L</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>PD values are in the branch-length units of the selected tree. The plant, bird, mammal, amphibian, Squamata, bee, and butterfly megatrees do not necessarily share a directly comparable branch-length scale. Interpret PD within group, or define and justify a normalization before building any cross-group composite.</p>
 </div>
-<div id="ref-Magurran2003Explaining" class="csl-entry">
-Magurran, A., and P. Henderson. 2003. “Explaining the Excess of Rare Species in Natural Species Abundance Distributions.” <em>Nature</em> 422: 714–16. <a href="https://doi.org/10.1038/nature01547" class="external-link uri">https://doi.org/10.1038/nature01547</a>.
 </div>
-<div id="ref-Proosdij2016Minimum" class="csl-entry">
-Proosdij, A. V., M. Sosef, J. Wieringa, and N. Raes. 2016. “Minimum Required Number of Specimen Records to Develop Accurate Species Distribution Models.” <em>Ecography</em> 39: 542–52. <a href="https://doi.org/10.1111/ECOG.01509" class="external-link uri">https://doi.org/10.1111/ECOG.01509</a>.
+<div class="section level1">
+<h1 id="outputs">Outputs<a class="anchor" aria-label="anchor" href="#outputs"></a>
+</h1>
+<p><code><a href="reference/run_workflow.html">run_workflow()</a></code> writes three kinds of products below <code>output_dir</code>:</p>
+<pre class="text"><code>speciespoolr_workflow/
+├── audits/
+│   ├── selected_taxa.csv
+│   ├── selection_audit.csv
+│   ├── presence_audit.csv
+│   ├── projection_audit.csv
+│   ├── range_weights.csv
+│   ├── tree_coverage.csv
+│   ├── pd_group_stats.csv
+│   └── workflow_audit.csv
+├── metrics/
+│   ├── Richness_all.tif
+│   ├── Richness_&lt;group&gt;.tif
+│   ├── RangeRarity_all.tif
+│   ├── RangeRarity_&lt;group&gt;.tif
+│   └── PD_&lt;group&gt;.tif
+└── species_projections/
+    └── current/
+        ├── &lt;species&gt;_binary.tif
+        ├── &lt;species&gt;_threshold.rds
+        ├── &lt;species&gt;_summary.csv
+        └── &lt;species&gt;_status.csv</code></pre>
+<p>Read and plot a metric with <code>terra</code> explicitly:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rarity</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Results/diversity_pilot/metrics/RangeRarity_all.tif"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>  <span class="va">rarity</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"Current range-rarity contribution"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="ref-Reddin2015Between-taxon" class="csl-entry">
-Reddin, Carl J., J. Bothwell, and J. Lennon. 2015. “Between-Taxon Matching of Common and Rare Species Richness Patterns.” <em>Global Ecology and Biogeography</em> 24: 1476–86. <a href="https://doi.org/10.1111/GEB.12372" class="external-link uri">https://doi.org/10.1111/GEB.12372</a>.
+<div class="section level1">
+<h1 id="scenario-analyses">Scenario analyses<a class="anchor" aria-label="anchor" href="#scenario-analyses"></a>
+</h1>
+<p>The convenience <code><a href="reference/run_workflow.html">run_workflow()</a></code> currently builds the audited current-condition baseline. For scenario pipelines:</p>
+<ul>
+<li>fit models only once from the current predictors;</li>
+<li>calibrate thresholds only once from current predictions and observed occurrences;</li>
+<li>reuse the same buffers unless dispersal assumptions change;</li>
+<li>reuse current range-size weights for all range-rarity scenarios; and</li>
+<li>validate every scenario with the same expected species set before comparing richness, rarity, or PD.</li>
+</ul>
+<p>The scenario helpers <code><a href="reference/load_one_scenario.html">load_one_scenario()</a></code>, <code><a href="reference/PredictSuitability.html">PredictSuitability()</a></code>, <code><a href="reference/mask_suitability.html">mask_suitability()</a></code>, and <code><a href="reference/threshold_suitability.html">threshold_suitability()</a></code> support this pattern. Use <code><a href="https://docs.ropensci.org/geotargets/reference/tar_terra_rast.html" class="external-link">geotargets::tar_terra_rast()</a></code> for categorical scenario rasters so category metadata survives the target-store round trip.</p>
 </div>
-<div id="ref-Sampaio2023Accurate" class="csl-entry">
-Sampaio, A. C. G., and A. Cavalcante. 2023. “Accurate Species Distribution Models: Minimum Required Number of Specimen Records in the Caatinga Biome.” <em>Anais Da Academia Brasileira de Ciencias</em> 95 2: e20201421. <a href="https://doi.org/10.1590/0001-3765202320201421" class="external-link uri">https://doi.org/10.1590/0001-3765202320201421</a>.
+<div class="section level1">
+<h1 id="support-and-contributions">Support and contributions<a class="anchor" aria-label="anchor" href="#support-and-contributions"></a>
+</h1>
+<p>See <code><a href="articles/how_to_use.html">vignette("how_to_use", package = "SpeciesPoolR")</a></code> for the full workflow. Report problems in <a href="https://github.com/derek-corcoran-barrios/SpeciesPoolR/issues" class="external-link">GitHub Issues</a>. See the <a href="CONTRIBUTING.html">contribution guide</a> for testing instructions. Use <code>citation("SpeciesPoolR")</code> for the package citation and cite the underlying occurrence downloads separately.</p>
 </div>
-<div id="ref-Saterberg2019A" class="csl-entry">
-Säterberg, Torbjörn, T. Jonsson, J. Yearsley, Sofia Berg, and B. Ebenman. 2019. “A Potential Role for Rare Species in Ecosystem Dynamics.” <em>Scientific Reports</em> 9. <a href="https://doi.org/10.1038/s41598-019-47541-6" class="external-link uri">https://doi.org/10.1038/s41598-019-47541-6</a>.
-</div>
-<div id="ref-Schalkwyk2019Contribution" class="csl-entry">
-Schalkwyk, J., J. Pryke, and M. Samways. 2019. “Contribution of Common Vs. Rare Species to Species Diversity Patterns in Conservation Corridors.” <em>Ecological Indicators</em>. <a href="https://doi.org/10.1016/J.ECOLIND.2019.05.014" class="external-link uri">https://doi.org/10.1016/J.ECOLIND.2019.05.014</a>.
-</div>
-<div id="ref-Stoa2019How" class="csl-entry">
-Støa, Bente, R. Halvorsen, J. Stokland, and V. I. Gusarov. 2019. “How Much Is Enough? Influence of Number of Presence Observations on the Performance of Species Distribution Models.” <em>Sommerfeltia</em> 39: 1–28. <a href="https://doi.org/10.2478/som-2019-0001" class="external-link uri">https://doi.org/10.2478/som-2019-0001</a>.
-</div>
-<div id="ref-Thuiller_2005" class="csl-entry">
-Thuiller, Wilfried, Sandra Lavorel, Miguel B. Araújo, Martin T. Sykes, and I. Colin Prentice. 2005. “Climate Change Threats to Plant Diversity in Europe.” <em>Proceedings of the National Academy of Sciences</em> 102 (23): 8245–50. <a href="https://doi.org/10.1073/pnas.0409902102" class="external-link uri">https://doi.org/10.1073/pnas.0409902102</a>.
-</div>
-<div id="ref-Zanne2014" class="csl-entry">
-Zanne, Amy E., David C. Tank, William K. Cornwell, Jonathan M. Eastman, Stephen A. Smith, Richard G. FitzJohn, Daniel J. McGlinn, et al. 2014. “Three Keys to the Radiation of Angiosperms into Freezing Environments.” <em>American Journal of Botany</em> 506: 89–92.
-</div>
-</div>
+<div class="section level1">
+<h1 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h1>
+<p>Bregović, Petra, C. Fišer, and M. Zagmajster. 2019. “Contribution of Rare and Common Species to Subterranean Species Richness Patterns.” <em>Ecology and Evolution</em> 9: 11606–18. <a href="https://doi.org/10.1002/ece3.5604" class="external-link uri">https://doi.org/10.1002/ece3.5604</a>.</p>
+<p>Magurran, A., and P. Henderson. 2003. “Explaining the Excess of Rare Species in Natural Species Abundance Distributions.” <em>Nature</em> 422: 714–16. <a href="https://doi.org/10.1038/nature01547" class="external-link uri">https://doi.org/10.1038/nature01547</a>.</p>
+<p>Proosdij, A. V., M. Sosef, J. Wieringa, and N. Raes. 2016. “Minimum Required Number of Specimen Records to Develop Accurate Species Distribution Models.” <em>Ecography</em> 39: 542–52. <a href="https://doi.org/10.1111/ECOG.01509" class="external-link uri">https://doi.org/10.1111/ECOG.01509</a>.</p>
+<p>Sampaio, A. C. G., and A. Cavalcante. 2023. “Accurate Species Distribution Models: Minimum Required Number of Specimen Records in the Caatinga Biome.” <em>Anais Da Academia Brasileira de Ciencias</em> 95 2: e20201421. <a href="https://doi.org/10.1590/0001-3765202320201421" class="external-link uri">https://doi.org/10.1590/0001-3765202320201421</a>.</p>
+<p>Schalkwyk, J., J. Pryke, and M. Samways. 2019. “Contribution of Common Vs. Rare Species to Species Diversity Patterns in Conservation Corridors.” <em>Ecological Indicators</em>, ahead of print. <a href="https://doi.org/10.1016/J.ECOLIND.2019.05.014" class="external-link uri">https://doi.org/10.1016/J.ECOLIND.2019.05.014</a>.</p>
 </div>
 
   </main><aside class="col-md-3"><div class="links">
@@ -1565,6 +447,13 @@ Zanne, Amy E., David C. Tank, William K. Cornwell, Jonathan M. Eastman, Stephen 
 </ul>
 </div>
 
+<div class="community">
+<h2 data-toc-skip>Community</h2>
+<ul class="list-unstyled">
+<li><a href="CONTRIBUTING.html">Contributing guide</a></li>
+<li><a href="CODE_OF_CONDUCT.html">Code of conduct</a></li>
+</ul>
+</div>
 
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>

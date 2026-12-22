@@ -1,8 +1,6 @@
 # Write Cloud-Optimized GeoTIFF (COG)
 
-Writes a `SpatRaster` as a Cloud-Optimized GeoTIFF. Unchanged from the
-pre-`geotargets` version – purely I/O, nothing here depended on the old
-data.table workflow.
+Writes a `SpatRaster` using GDAL's Cloud Optimized GeoTIFF driver.
 
 ## Usage
 
@@ -22,5 +20,14 @@ write_cog(SpatRaster, Name)
 
 ## Value
 
-Invisibly, the file path (from
-[`terra::writeRaster()`](https://rspatial.github.io/terra/reference/writeRaster.html)).
+Invisibly, a file-backed `SpatRaster`.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+write_cog(r, f)
+unlink(f)
+```

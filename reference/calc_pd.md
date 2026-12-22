@@ -31,19 +31,12 @@ each cell, along with the associated `cell` and `Landuse`.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-  # Example usage:
-  Fin <- data.table(
-    cell = c(1, 1, 2, 2),
-    species = c("species_a", "species_b", "species_a", "species_c"),
-    Landuse = c("forest", "forest", "grassland", "grassland")
-  )
-
-  # Assume this generates a valid tree object
-  Tree <- V.PhyloMaker::phylo.maker(...)
-
-  # Calculate phylogenetic diversity
-  pd_results <- calc_pd(Fin, Tree)
-  print(pd_results)
-} # }
+records <- data.frame(cell = c(1, 1, 2, 2), species = c("A", "B", "A", "C"),
+                      Landuse = "meadow")
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+calc_pd(records, list(scenario.3 = tree))
+#>       PD    SR  cell Landuse
+#>    <num> <num> <num>  <char>
+#> 1:     2     2     1  meadow
+#> 2:     4     2     2  meadow
 ```

@@ -34,3 +34,20 @@ mask_suitability(Model, Mask)
 A `SpatRaster`, same extent and resolution as `Model`: original
 suitability values inside the buffer, 0 outside the buffer (wherever
 `Model` had real data), `NA` wherever `Model` itself was `NA`.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+mask_suitability(r, terra::ifel(r == 1, 1, NA))
+#> class       : SpatRaster
+#> size        : 2, 2, 1  (nrow, ncol, nlyr)
+#> resolution  : 180, 90  (x, y)
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
+#> source(s)   : memory
+#> name        : A
+#> min value   : 0
+#> max value   : 1
+```

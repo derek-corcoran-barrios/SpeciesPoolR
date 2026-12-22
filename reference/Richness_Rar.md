@@ -11,7 +11,7 @@ Richness_Rar
 
 ## Format
 
-A data.table and data.frame with 26,433 rows and 4 variables:
+A data frame with 26,433 rows and 4 variables:
 
 - cell:
 
@@ -31,11 +31,23 @@ A data.table and data.frame with 26,433 rows and 4 variables:
   Character. The type of land use associated with the cell (e.g.,
   "ForestDryPoor").
 
+## Source
+
+Derek Corcoran, SpeciesPoolR repository, `data-raw/Richness_Rar.csv` and
+its preparation script (MIT licence). Cell identifiers are stored as
+doubles to preserve values above the 32-bit integer limit. Use `cell` to
+join the two example tables.
+
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
   data(Richness_Rar)
   head(Richness_Rar)
-} # }
+#>   cell   Irr Richness       Landuse
+#> 1   10 0.108        1 ForestDryPoor
+#> 2   13 0.108        1 ForestDryPoor
+#> 3   24 0.009        1 ForestDryPoor
+#> 4   28 0.009        1 ForestDryPoor
+#> 5   57 0.000        1 ForestDryPoor
+#> 6   88 0.000        1 ForestDryPoor
 ```

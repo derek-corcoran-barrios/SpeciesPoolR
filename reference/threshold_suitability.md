@@ -36,3 +36,21 @@ threshold_suitability(Model, Thresholds, threshold = "Thres_95")
 A `SpatRaster`, same shape as `Model`, with each layer recoded to 1
 (suitability at or above that species' threshold) or 0 (below it). `NA`
 is preserved wherever `Model` was `NA`.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+th <- data.frame(species = "A", Thres_95 = 0.5)
+threshold_suitability(r, th)
+#> class       : SpatRaster
+#> size        : 2, 2, 1  (nrow, ncol, nlyr)
+#> resolution  : 180, 90  (x, y)
+#> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
+#> source(s)   : memory
+#> name        : A
+#> min value   : 0
+#> max value   : 1
+```

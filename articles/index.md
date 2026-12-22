@@ -2,5 +2,5 @@
 
 ### All vignettes
 
-- [How to use the SpeciesPoolR
-  package](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/how_to_use.md):
+- [How to use
+  SpeciesPoolR](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/how_to_use.md):

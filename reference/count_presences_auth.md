@@ -84,7 +84,7 @@ Other GBIF helpers:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive() && identical(Sys.getenv("RUN_GBIF_DOWNLOAD"), "yes")
 # Set GBIF creds in ~/.Renviron:
 # GBIF_USER=youruser
 # GBIF_PWD=yourpassword
@@ -103,5 +103,5 @@ out <- count_presences_auth(
   verbose   = TRUE
 )
 head(out)
-} # }
+}
 ```

@@ -15,16 +15,23 @@ export_rarity(Results, path)
 
 - Results:
 
-  A data.table containing rarity results. This data.table must contain
-  at least the columns `cell` and `Irr`, where `cell` refers to the cell
-  index in the raster and `Irr` refers to the rarity value.
+  Data frame with one `Landuse`, unique `cell` numbers and a numeric
+  `Irr` column. Supply only cells within the grid.
 
 - path:
 
-  A character string specifying the file path to a raster template. This
-  raster is used as a template for the output raster.
+  Path to a single-layer raster template.
 
 ## Value
 
-A character string indicating the file path of the output
-Cloud-Optimized GeoTIFF.
+The output path under `Results/Rarity`. Existing files are overwritten.
+
+## Examples
+
+``` r
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_rarity(data.frame(cell = 1, Landuse = "meadow", Irr = 1), f)
+}
+```

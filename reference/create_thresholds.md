@@ -29,3 +29,16 @@ create_thresholds(Model, reference)
 A data frame with columns `species`, `Thres_99`, `Thres_95`, and
 `Thres_90` – the suitability value below which 1%, 5%, and 10% of known
 occurrences fall, respectively.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+obs <- data.frame(species = "A", genus = "A", family = "F",
+                  decimalLongitude = c(10, 11, 10, 11),
+                  decimalLatitude = c(55, 55, 56, 56))
+create_thresholds(r, obs)
+#>   species Thres_99 Thres_95 Thres_90
+#> 1       A        0        0        0
+```

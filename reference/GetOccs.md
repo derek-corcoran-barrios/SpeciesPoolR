@@ -66,12 +66,8 @@ species is returned.
 ## Examples
 
 ``` r
+if (FALSE) { # interactive()
 # Get occurrence data for species in FinalSpeciesList
-# \donttest{
 Presences <- GetOccs(Species = c("Abies concolor", "Canis lupus"), WriteFile = FALSE)
-#> Starting species 1
-#> 1 of 2 ready! 2026-12-22 08:40:25.644882
-#> Starting species 2
-#> 2 of 2 ready! 2026-12-22 08:41:01.644495
-# }
+}
 ```

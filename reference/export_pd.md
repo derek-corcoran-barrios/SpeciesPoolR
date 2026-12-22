@@ -15,12 +15,23 @@ export_pd(Results, path)
 
 - Results:
 
-  A data.table containing Phylogenetic Diversity results. This
-  data.table must contain at least the columns `cell` and `PD`, where
-  `cell` refers to the cell index in the raster and `PD` refers to the
-  Phylogenetic Diversity value.
+  Data frame with one `Landuse`, unique `cell` numbers and a numeric
+  `PD` column. Supply only cells within the grid.
 
 - path:
 
-  A character string specifying the file path to a raster template. This
-  raster is used as a template for the output raster.
+  Path to a single-layer raster template.
+
+## Value
+
+The output path under `Results/PD`. Existing files are overwritten.
+
+## Examples
+
+``` r
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_pd(data.frame(cell = 1, Landuse = "meadow", PD = 1), f)
+}
+```
