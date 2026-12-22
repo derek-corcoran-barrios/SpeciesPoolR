@@ -60,3 +60,15 @@ test_that("land-use tables join integer cells and species", {
   expect_equal(make_final_presences(lu, buffer, lookup)$cell, 1)
   expect_equal(nrow(make_final_presences(lu, buffer[0, ], lookup)), 0)
 })
+
+test_that("failed GBIF requests and malformed responses do not yield false zeros", {
+  x <- data.frame(species = "A a", genus = "A", family = "F", gbif_speciesKey = 1)
+  local_mocked_bindings(.gbif_count = function(...) stop("offline"))
+  expect_error(count_presences_simple(x, country = "DK", retries = 1), "offline")
+  local_mocked_bindings(.gbif_count = function(...) data.frame(bad = 1))
+  expect_error(count_presences_simple(x, country = "DK"), "Unexpected GBIF")
+  local_mocked_bindings(.gbif_count = function(...) data.frame())
+  expect_equal(count_presences_simple(x, country = "DK")$N, 0)
+  local_mocked_bindings(.gbif_data = function(...) stop("offline"))
+  expect_error(workflow_steps()$get_presences_with_retry("A a", retries = 1), "failed")
+})

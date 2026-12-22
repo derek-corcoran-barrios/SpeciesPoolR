@@ -106,3 +106,24 @@ test_that("scenario thresholds, richness and raster reduction agree", {
   out <- sum_binary_files_tree(f[1:3], stack, f[4], "richness", chunk_size = 2)
   expect_equal(as.numeric(terra::values(out)), as.numeric(terra::values(expected)))
 })
+
+test_that("terminal exclusions apply across scenarios, unresolved errors do not", {
+  audit <- data.frame(species = c("A", "A", "B", "C"),
+                      scenario = c("current", "marsh", "marsh", "current"),
+                      status = c("model_failed", "skipped_current_projection_failed",
+                                 "prediction_error", "non_finite_threshold"))
+  excluded <- projection_exclusions(audit)
+  expect_equal(excluded$species, c("A", "C"))
+  expect_equal(excluded$scenario, c("current;marsh", "current"))
+  expect_error(projection_exclusions(audit, "unknown"), "Unknown")
+  models <- data.frame(species = c("A", "B", "C"), model_ok = TRUE)
+  summary <- data.frame(species = c("A", "B", "C"), scenario = "marsh",
+                        binary_path = c("a.tif", "b.tif", "c.tif"))
+  expect_equal(select_projection_paths(summary, models, "marsh", excluded, FALSE),
+               c(B = "b.tif"))
+  markers <- make_projection_audit(list(data.frame(species = "A"),
+                                        data.frame(species = "B")), models,
+                                   scenario_summary = summary, scenarios = "marsh")
+  expect_setequal(markers$species, c("A", "B"))
+  expect_equal(sum(markers$projected), 2)
+})

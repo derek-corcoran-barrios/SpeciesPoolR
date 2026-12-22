@@ -20,7 +20,7 @@
 GetLandusePresences <- function(folder, Landuse){
   V1 <- NULL
 
-  DT <- list.files(path = paste0(folder, Landuse, "/"), full.names = TRUE) |>
+  DT <- list.files(path = file.path(folder, Landuse), pattern = "[.]csv$", full.names = TRUE) |>
     purrr::map(function(file) {
       tryCatch({
         fread_result <- data.table::fread(file, header = FALSE, colClasses = c("integer", "character", "character"))
@@ -39,6 +39,9 @@ GetLandusePresences <- function(folder, Landuse){
     purrr::keep(~ !is.null(.)) |>
     data.table::rbindlist()
 
+  if (!ncol(DT)) {
+    return(data.frame(cell = integer(), species = character(), Landuse = character()))
+  }
   colnames(DT) <- c("cell", "species", "Landuse")
   DT <- as.data.frame(DT)
   return(DT)

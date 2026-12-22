@@ -1,4 +1,4 @@
-# SpeciesPoolR development version
+# SpeciesPoolR 1.0.0
 
 * Build an indexed SQLite database of species predictions with
   `build_pool_index()`. Retrieve selected assemblages with `query_pool()`
@@ -9,3 +9,6 @@
 * Restore authenticated count dispatch and handle alternative GBIF facet
   responses. Exclude missing species names during occurrence validation.
 * Run an offline example in the README and introductory vignette.
+* Write Cloud Optimized GeoTIFFs using GDAL's COG driver. Metric exporters
+  reject invalid or duplicate cell IDs and mixed land uses. CSV export
+  writes one file per species and land use.
