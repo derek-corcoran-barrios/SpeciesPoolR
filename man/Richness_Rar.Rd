@@ -5,7 +5,7 @@
 \alias{Richness_Rar}
 \title{Species Richness and Rarity Data}
 \format{
-A data.table and data.frame with 26,433 rows and 4 variables:
+A data frame with 26,433 rows and 4 variables:
 \describe{
 \item{cell}{Numeric. The cell index in the raster.}
 \item{Irr}{Numeric. The Index of Relative Rarity calculated with the \code{rarity} R package.}

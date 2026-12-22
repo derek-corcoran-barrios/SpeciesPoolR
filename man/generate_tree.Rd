@@ -14,9 +14,9 @@ A phylogenetic tree object from \code{V.PhyloMaker::phylo.maker()}.
 }
 \description{
 Builds a phylogenetic tree via \code{V.PhyloMaker::phylo.maker()}, using the
-vascular-plant megaphylogeny -- so, as in the pre-\code{geotargets} version,
-this only applies to species pools of plants. Unchanged: purely
-tabular input, no geometry involved.
+vascular-plant megaphylogeny. This legacy helper requires the optional
+package available at \url{https://github.com/jinyizju/V.PhyloMaker}.
+For the group-specific workflow, see \code{\link[=build_rtrees_tree]{build_rtrees_tree()}}.
 }
 \examples{
 if (interactive()) {

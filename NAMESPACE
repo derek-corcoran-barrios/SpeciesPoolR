@@ -76,7 +76,6 @@ importFrom(Rarity,
   Irr,
   rWeights
 )
-importFrom(V.PhyloMaker,phylo.maker)
 importFrom(crew,
   crew_controller_group,
   crew_controller_local

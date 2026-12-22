@@ -8,6 +8,8 @@ Description: Build spatial species pools from occurrence records, environmental
     predictors and dispersal limits. Audit model projections, calculate
     richness, range-size rarity and phylogenetic diversity from raster files,
     and query indexed assemblages to compare habitat allocations.
+    The optional legacy plant tree builder uses 'V.PhyloMaker', available
+    from <https://github.com/jinyizju/V.PhyloMaker>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -17,7 +19,7 @@ Imports:
     DBI,
     data.table,
     dplyr,
-    geotargets (>= 0.2.0.9000),
+    geotargets (>= 0.3.1),
     janitor,
     Matrix,
     maxnet,
@@ -34,14 +36,11 @@ Imports:
     terra,
     tibble,
     tidyr,
-    utils,
-    V.PhyloMaker
+    utils
+Enhances: V.PhyloMaker
 Depends:
     R (>= 4.1.0)
 LazyData: true
-Remotes:
-    jinyizju/V.PhyloMaker,
-    njtierney/geotargets
 URL: https://github.com/derek-corcoran-barrios/SpeciesPoolR, https://derek-corcoran-barrios.github.io/SpeciesPoolR/
 BugReports: https://github.com/derek-corcoran-barrios/SpeciesPoolR/issues
 Suggests:

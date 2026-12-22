@@ -189,16 +189,15 @@ calc_rarity_scenarios <- function(Binary_scenarios, RW, names) {
 #' Generate a Phylogenetic Tree for a Species List
 #'
 #' Builds a phylogenetic tree via `V.PhyloMaker::phylo.maker()`, using the
-#' vascular-plant megaphylogeny -- so, as in the pre-`geotargets` version,
-#' this only applies to species pools of plants. Unchanged: purely
-#' tabular input, no geometry involved.
+#' vascular-plant megaphylogeny. This legacy helper requires the optional
+#' package available at <https://github.com/jinyizju/V.PhyloMaker>.
+#' For the group-specific workflow, see [build_rtrees_tree()].
 #'
 #' @param DF A data frame with columns `species`, `genus`, and `family`.
 #'
 #' @return A phylogenetic tree object from `V.PhyloMaker::phylo.maker()`.
 #'
 #' @importFrom dplyr select distinct
-#' @importFrom V.PhyloMaker phylo.maker
 #'
 #' @export
 #' @examples
@@ -207,6 +206,11 @@ calc_rarity_scenarios <- function(Binary_scenarios, RW, names) {
 #'                            genus = c("Quercus", "Fagus"), family = "Fagaceae"))
 #' }
 generate_tree <- function(DF) {
+  if (!requireNamespace("V.PhyloMaker", quietly = TRUE)) {
+    stop("generate_tree() requires V.PhyloMaker from ",
+         "https://github.com/jinyizju/V.PhyloMaker. ",
+         "For group-specific trees see build_rtrees_tree().", call. = FALSE)
+  }
   species <- genus <- family <- NULL
 
   DF |>

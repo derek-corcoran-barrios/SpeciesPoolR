@@ -1,5 +1,8 @@
 # SpeciesPoolR 1.0.0
 
+* Use the CRAN release of geotargets. Only the legacy plant helper
+  `generate_tree()` needs a separate installation of V.PhyloMaker.
+
 * Build an indexed SQLite database of species predictions with
   `build_pool_index()`. Retrieve selected assemblages with `query_pool()`
   and calculate richness, occupied area and neighbour turnover with
