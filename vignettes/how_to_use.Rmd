@@ -24,6 +24,8 @@ knitr::opts_chunk$set(
 
 # Overview
 
+For a single species, start with `vignette("simple-sdm", package = "SpeciesPoolR")`. It runs offline and needs no input files.
+
 SpeciesPoolR creates spatial species pools from taxonomic data, GBIF occurrences, environmental predictors, and explicit dispersal assumptions.
 The current large-analysis workflow keeps one binary raster per projected species and calculates biodiversity metrics without loading the full cells-by-species stack into memory.
 

@@ -24,6 +24,11 @@ rarity are reduced in bounded-size trees, and PD reads raster blocks
 into sparse matrices. This avoids constructing a complete
 cells-by-species raster stack in memory.
 
+For a first model, try
+`vignette("simple-sdm", package = "SpeciesPoolR")` after installation.
+It fits one species offline, maps suitability and compares three
+cutoffs.
+
 ## Installation
 
 Install the development branch used by the examples in this README:
@@ -34,6 +39,7 @@ install.packages("remotes")
 remotes::install_github(
   "derek-corcoran-barrios/SpeciesPoolR",
   ref = "Geotargets",
+  build_vignettes = TRUE,
   dependencies = TRUE
 )
 ```
