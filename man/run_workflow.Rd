@@ -33,7 +33,8 @@ run_workflow(
   metric_chunk_size = 50L,
   pd_max_cells_per_block = 20000L,
   error = "null",
-  plot = TRUE
+  plot = TRUE,
+  run = TRUE
 )
 }
 \arguments{
@@ -117,6 +118,9 @@ richness or range-rarity reduction group.}
 explicit status and audit targets to record branch exclusions.}
 
 \item{plot}{If \code{TRUE}, open \code{\link[targets:tar_visnetwork]{targets::tar_visnetwork()}} after the run.}
+
+\item{run}{Set to \code{FALSE} to write the script for inspection without
+launching workers, downloading records or plotting the pipeline.}
 }
 \value{
 Invisibly, a list containing \code{script}, \code{store}, and \code{output_dir}.
@@ -140,22 +144,9 @@ should not be summed or directly compared among groups without an explicit
 normalization step.
 }
 \examples{
-\dontrun{
-run_workflow(
-  file_path = "Clean_Taxa.csv",
-  predictors = readRDS("Predictors/current_predictor_paths.rds"),
-  country = "DK",
-  groups = c(
-    "plant", "bird", "mammal", "amphibian",
-    "reptile", "bee", "butterfly"
-  ),
-  species_per_group = 6L,
-  minimum_count = 20L,
-  minimum_projected_species = 30L,
-  categorical = "Landuse",
-  script = "_TargetsDiversityPilot.R",
-  store = "_targets_diversity_pilot"
-)
-}
+script <- tempfile(fileext = ".R")
+run_workflow("taxa.csv", "climate.tif", country = "DK", script = script, run = FALSE)
+utils::head(readLines(script))
+unlink(script)
 
 }

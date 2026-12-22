@@ -5,13 +5,19 @@
 \alias{Richness_Rar}
 \title{Species Richness and Rarity Data}
 \format{
-A data.table and data.frame with 26,433 rows and 4 variables:
+A data frame with 26,433 rows and 4 variables:
 \describe{
 \item{cell}{Numeric. The cell index in the raster.}
 \item{Irr}{Numeric. The Index of Relative Rarity calculated with the \code{rarity} R package.}
 \item{Richness}{Integer. The species richness value for the cell.}
 \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 }
+}
+\source{
+Derek Corcoran, SpeciesPoolR repository,
+\code{data-raw/Richness_Rar.csv} and its preparation script (MIT licence).
+Cell identifiers are stored as doubles to preserve values above
+the 32-bit integer limit. Use \code{cell} to join the two example tables.
 }
 \usage{
 Richness_Rar
@@ -20,9 +26,7 @@ Richness_Rar
 A dataset containing species richness results along with associated Index of Relative Rarity (Irr) and land use information.
 }
 \examples{
-\dontrun{
   data(Richness_Rar)
   head(Richness_Rar)
-}
 }
 \keyword{datasets}

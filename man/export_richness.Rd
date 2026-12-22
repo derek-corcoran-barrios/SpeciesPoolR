@@ -7,13 +7,23 @@
 export_richness(Results, path)
 }
 \arguments{
-\item{Results}{A data.table containing species richness results. This data.table must contain at least the columns
-\code{cell} and \code{SR}, where \code{cell} refers to the cell index in the raster and \code{SR} refers to the species richness value.}
+\item{Results}{Data frame with one \code{Landuse}, unique \code{cell} numbers and
+a numeric \code{SR} column. Supply only cells within the grid.}
 
-\item{path}{A character string specifying the file path to a raster template. This raster is used as a template for the output raster.}
+\item{path}{Path to a single-layer raster template.}
+}
+\value{
+The output path under \code{Results/Richness}. Existing files are overwritten.
 }
 \description{
 This function takes a data.table of species richness results and a path to a raster template.
 It generates a \code{SpatRaster} object using the \code{terra} package, populates it with the species richness values,
 and writes the result out as a Cloud-Optimized GeoTIFF.
+}
+\examples{
+if (interactive()) {
+  # Writes under Results in the current directory.
+  f <- system.file("ex/LU.tif", package = "SpeciesPoolR")
+  export_richness(data.frame(cell = 1, Landuse = "meadow", SR = 1), f)
+}
 }

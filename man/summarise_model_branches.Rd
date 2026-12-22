@@ -18,3 +18,6 @@ Each branch is expected to be a one-element named list, as returned by
 \code{\link[=FitSpeciesModels]{FitSpeciesModels()}}. A \code{NULL} model is retained in the audit with
 \code{model_ok = FALSE}.
 }
+\examples{
+summarise_model_branches(list(list(A = 1), list(B = NULL)))
+}

@@ -45,3 +45,7 @@ branch. Successful and unsuccessful branches use exactly the same schema,
 which lets downstream audits distinguish a terminal scientific exclusion
 from an unresolved computing failure.
 }
+\examples{
+record <- projection_status_record("A", "current", "model_failed")
+record
+}

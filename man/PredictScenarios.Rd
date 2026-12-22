@@ -27,3 +27,16 @@ Applies \code{\link[=PredictSuitability]{PredictSuitability()}} to every member 
 \code{SpatRasterCollection}, using the same already-fitted models each time
 (see \code{\link[=FitSpeciesModels]{FitSpeciesModels()}}) -- no refitting per scenario.
 }
+\examples{
+set.seed(17)
+training <- data.frame(species = "A", climate = seq_len(400) / 400,
+                       Pres = stats::rbinom(400, 1, 0.4))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 9, xmax = 12,
+                 ymin = 54, ymax = 57, vals = seq_len(400) / 400)
+names(r) <- "climate"
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+scenarios <- load_scenario_collection(c(baseline = f))
+PredictScenarios(list(A = ModelSpecies(training)), scenarios)
+unlink(f)
+}

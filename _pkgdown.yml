@@ -2,3 +2,94 @@ url: https://derek-corcoran-barrios.github.io/SpeciesPoolR/
 template:
   bootstrap: 5
 
+reference:
+  - title: Build and inspect a workflow
+    contents:
+      - run_workflow
+      - workflow_steps
+  - title: Query species pools and evaluate plans
+    contents:
+      - build_pool_index
+  - title: Prepare taxa and retrieve occurrences
+    contents:
+      - get_data
+      - Clean_Taxa
+      - Clean_Taxa_Taxize
+      - Clean_Taxa_rgbif
+      - count_presences
+      - count_presences_simple
+      - count_presences_auth
+      - get_presences
+      - GetOccs
+      - filter_valid_presences
+      - wkt_rect_ccw
+      - rtrees_supported_filter
+      - classify_rtrees_group
+  - title: Fit models and project scenarios
+    contents:
+      - make_buffer
+      - Convex_20
+      - SampleEnv
+      - FitSpeciesModels
+      - ModelSpecies
+      - PredictScenarios
+      - PredictSuitability
+      - load_one_scenario
+      - load_scenario_collection
+      - make_landuse_scenarios
+      - create_thresholds
+      - mask_suitability
+      - mask_suitability_scenarios
+      - mask_suitability_stack
+      - threshold_suitability
+      - threshold_suitability_scenarios
+  - title: Audit projections and select files
+    contents:
+      - assess_projection_status
+      - make_projection_audit
+      - projection_status_levels
+      - projection_terminal_statuses
+      - projection_status_record
+      - write_projection_status
+      - read_projection_status
+      - projection_exclusions
+      - select_projection_paths
+      - summarise_model_branches
+  - title: Measure richness and rarity
+    contents:
+      - calc_richness
+      - calc_richness_scenarios
+      - sum_binary_files_tree
+      - calc_range_weights
+      - calc_range_weights_files
+      - calc_range_rarity
+      - calc_range_rarity_files
+      - calc_range_rarity_scenarios
+      - calc_rarity_weight
+      - calc_rarity
+      - calc_rarity_raster
+      - calc_rarity_scenarios
+  - title: Measure phylogenetic diversity
+    contents:
+      - build_rtrees_tree
+      - audit_tree_coverage
+      - generate_tree
+      - calc_pd
+      - calc_pd_raster
+      - calc_pd_files
+      - calc_pd_scenarios
+  - title: Work with habitat tables and export results
+    contents:
+      - generate_landuse_table
+      - generate_long_landuse_table
+      - make_final_presences
+      - export_final_presences
+      - GetLandusePresences
+      - export_pd
+      - export_rarity
+      - export_richness
+      - write_cog
+  - title: Example data
+    contents:
+      - Richness_Rar
+      - Richness_PD

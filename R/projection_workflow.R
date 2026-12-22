@@ -6,7 +6,7 @@
 #' be used in a targets pipeline, an interactive analysis, or another workflow
 #' manager.
 #'
-#' @name projection_workflow
+#' @noRd
 NULL
 
 .projection_status_levels <- c(
@@ -152,6 +152,8 @@ NULL
 #'
 #' @return A character vector of recognized status values.
 #' @export
+#' @examples
+#' projection_status_levels()
 projection_status_levels <- function() {
   .projection_status_levels
 }
@@ -166,6 +168,8 @@ projection_status_levels <- function() {
 #'
 #' @return A character vector containing the default terminal statuses.
 #' @export
+#' @examples
+#' projection_terminal_statuses()
 projection_terminal_statuses <- function() {
   .projection_terminal_statuses
 }
@@ -192,6 +196,9 @@ projection_terminal_statuses <- function() {
 #' @return A one-row data frame following the SpeciesPoolR projection-status
 #'   schema.
 #' @export
+#' @examples
+#' record <- projection_status_record("A", "current", "model_failed")
+#' record
 projection_status_record <- function(
     species,
     scenario,
@@ -279,6 +286,11 @@ projection_status_record <- function(
 #'   that the suitability surface and threshold passed these checks; it does
 #'   not itself write the binary or summary products.
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+#' names(r) <- "A"
+#' th <- data.frame(species = "A", Thres_95 = 0.5)
+#' assess_projection_status(r, th, "A")
 assess_projection_status <- function(
     suitability,
     thresholds,
@@ -447,6 +459,12 @@ assess_projection_status <- function(
 #'
 #' @return `filename`, invisibly.
 #' @export
+#' @examples
+#' record <- projection_status_record("A", "current", "model_failed")
+#' f <- tempfile(fileext = ".csv")
+#' write_projection_status(record, f)
+#' read_projection_status(f)
+#' unlink(f)
 write_projection_status <- function(
     status_record,
     filename,
@@ -477,6 +495,12 @@ write_projection_status <- function(
 #' @return A data frame containing all marker rows plus `status_file`, the
 #'   source path for each row.
 #' @export
+#' @examples
+#' record <- projection_status_record("A", "current", "model_failed")
+#' f <- tempfile(fileext = ".csv")
+#' write_projection_status(record, f)
+#' read_projection_status(f)
+#' unlink(f)
 read_projection_status <- function(paths) {
   paths <- unique(as.character(paths))
   paths <- paths[!is.na(paths) & nzchar(paths)]
@@ -520,6 +544,8 @@ read_projection_status <- function(paths) {
 #'
 #' @return A data frame with `species`, `model_ok`, and `model_class`.
 #' @export
+#' @examples
+#' summarise_model_branches(list(list(A = 1), list(B = NULL)))
 summarise_model_branches <- function(model_branches) {
   if (!is.list(model_branches)) {
     stop("`model_branches` must be a list.", call. = FALSE)
@@ -657,6 +683,10 @@ summarise_model_branches <- function(model_branches) {
 #' @return One row per expected species and scenario, including `model_ok`,
 #'   `projected`, `status`, `reason`, `binary_path`, and marker diagnostics.
 #' @export
+#' @examples
+#' models <- data.frame(species = "A", model_ok = TRUE)
+#' summary <- data.frame(species = "A", scenario = "current", binary_path = "a.tif")
+#' make_projection_audit("A", models, current_summary = summary)
 make_projection_audit <- function(
     valid_presences,
     model_audit,
@@ -817,6 +847,9 @@ make_projection_audit <- function(
 #' @return A species-level data frame with `species`, `status`,
 #'   `trigger_status`, `scenario`, and `reason`.
 #' @export
+#' @examples
+#' record <- projection_status_record("A", "current", "model_failed")
+#' projection_exclusions(record)
 projection_exclusions <- function(
     projection_audit,
     terminal_statuses = projection_terminal_statuses()) {
@@ -912,6 +945,10 @@ projection_exclusions <- function(
 #' @return A named character vector of binary raster paths, with species names
 #'   as names.
 #' @export
+#' @examples
+#' models <- data.frame(species = "A", model_ok = TRUE)
+#' summary <- data.frame(species = "A", scenario = "current", binary_path = "a.tif")
+#' select_projection_paths(summary, models, "current", require_files = FALSE)
 select_projection_paths <- function(
     projection_summary,
     model_audit,
@@ -1101,6 +1138,17 @@ make_predictor_domain <- function(predictors) {
 #' @return A file-backed, single-layer `terra::SpatRaster` containing the
 #'   summed binary rasters.
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' paths <- stats::setNames(rep(NA_character_, 3), names(r))
+#' for (i in 1:3) {
+#'   paths[i] <- tempfile(fileext = ".tif")
+#'   terra::writeRaster(terra::subset(r, i), paths[i])
+#' }
+#' out <- tempfile(fileext = ".tif")
+#' sum_binary_files_tree(paths, r, out, "richness", chunk_size = 2)
+#' unlink(c(paths, out))
 sum_binary_files_tree <- function(
     paths,
     predictors,
@@ -1158,9 +1206,10 @@ sum_binary_files_tree <- function(
   }
 
   current_level <- paths
-  temporary_files <- character()
+  scratch <- new.env(parent = emptyenv())
+  scratch$files <- character()
   on.exit({
-    existing <- temporary_files[file.exists(temporary_files)]
+    existing <- scratch$files[file.exists(scratch$files)]
     if (length(existing) > 0L) unlink(existing, force = TRUE)
   }, add = TRUE)
 
@@ -1200,7 +1249,7 @@ sum_binary_files_tree <- function(
         )
       )
 
-      temporary_files <<- c(temporary_files, partial_path)
+      scratch$files <- c(scratch$files, partial_path)
       rm(partial)
       invisible(gc())
       partial_path
@@ -1236,9 +1285,9 @@ sum_binary_files_tree <- function(
   rm(total, domain)
   invisible(gc())
 
-  existing <- temporary_files[file.exists(temporary_files)]
+  existing <- scratch$files[file.exists(scratch$files)]
   if (length(existing) > 0L) unlink(existing, force = TRUE)
-  temporary_files <- character()
+  scratch$files <- character()
 
   richness
 }

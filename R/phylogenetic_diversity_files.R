@@ -5,7 +5,7 @@
 #' and calculate phylogenetic diversity (PD) from species-level binary raster
 #' files without assembling a complete cells-by-species table in memory.
 #'
-#' @name phylogenetic_diversity_files
+#' @noRd
 NULL
 
 .rtrees_groups <- c(
@@ -97,6 +97,10 @@ NULL
 #'   `"reptile"`, `"shark_ray"`, `"fish"`, `"bee"`, and
 #'   `"butterfly"`.
 #' @export
+#' @examples
+#' classify_rtrees_group(data.frame(kingdom = c("Plantae", "Animalia"),
+#'                                  class = c("Magnoliopsida", "Aves"),
+#'                                 family = c("Fagaceae", "Corvidae")))
 classify_rtrees_group <- function(x) {
   if (!is.data.frame(x)) {
     stop("`x` must be a data frame.", call. = FALSE)
@@ -343,6 +347,10 @@ classify_rtrees_group <- function(x) {
 #' @return One `phylo` object, with requested species, group, and tree index
 #'   recorded as attributes.
 #' @export
+#' @examples
+#' if (interactive() && requireNamespace("rtrees", quietly = TRUE)) {
+#'   build_rtrees_tree(c("Quercus robur", "Fagus sylvatica"), "plant")
+#' }
 build_rtrees_tree <- function(
     species,
     group,
@@ -476,6 +484,9 @@ build_rtrees_tree <- function(
 #'   `group`, `species`, `normalized_species`, `tree_tip`, `matched`,
 #'   `coverage_status`, and `graft_status`.
 #' @export
+#' @examples
+#' tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+#' audit_tree_coverage(c("A", "C", "D"), tree)
 audit_tree_coverage <- function(species, Tree, group = NULL) {
   requested <- .species_names_for_tree_audit(species)
   tree <- .as_single_phylo(Tree)
@@ -690,6 +701,18 @@ audit_tree_coverage <- function(species, Tree, group = NULL) {
 #' @return A file-backed, single-layer `terra::SpatRaster` in the branch-length
 #'   units of `Tree`.
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' paths <- stats::setNames(rep(NA_character_, 3), names(r))
+#' for (i in 1:3) {
+#'   paths[i] <- tempfile(fileext = ".tif")
+#'   terra::writeRaster(terra::subset(r, i), paths[i])
+#' }
+#' out <- tempfile(fileext = ".tif")
+#' tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+#' calc_pd_files(paths, tree, r, out, verbose = FALSE)
+#' unlink(c(paths, out))
 calc_pd_files <- function(
     paths,
     Tree,
@@ -785,7 +808,8 @@ calc_pd_files <- function(
   domain <- .range_rarity_domain(template)
   dir.create(dirname(filename), recursive = TRUE, showWarnings = FALSE)
 
-  temporary_files <- character()
+  scratch <- new.env(parent = emptyenv())
+  scratch$files <- character()
   working_file <- tempfile(
     pattern = "SpeciesPoolR_pd_",
     tmpdir = dirname(filename),
@@ -793,7 +817,7 @@ calc_pd_files <- function(
   )
   on.exit({
     invisible(gc())
-    existing <- c(temporary_files, working_file)
+    existing <- c(scratch$files, working_file)
     existing <- existing[file.exists(existing)]
     if (length(existing) > 0L) unlink(existing, force = TRUE)
   }, add = TRUE)
@@ -806,7 +830,7 @@ calc_pd_files <- function(
       align = align
     )
     if (!is.na(prepared$temporary)) {
-      temporary_files <- c(temporary_files, prepared$temporary)
+      scratch$files <- c(scratch$files, prepared$temporary)
     }
     aligned_paths[[index]] <- if (is.na(prepared$temporary)) {
       unname(paths[[index]])
@@ -931,11 +955,11 @@ calc_pd_files <- function(
   unlink(working_file, force = TRUE)
   working_file <- character()
 
-  existing_temporary <- temporary_files[file.exists(temporary_files)]
+  existing_temporary <- scratch$files[file.exists(scratch$files)]
   if (length(existing_temporary) > 0L) {
     unlink(existing_temporary, force = TRUE)
   }
-  temporary_files <- character()
+  scratch$files <- character()
   result <- terra::rast(filename)
   names(result) <- name
   result

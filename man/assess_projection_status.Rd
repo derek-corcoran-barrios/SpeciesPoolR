@@ -42,3 +42,9 @@ suitability prediction and threshold creation but before binary conversion.
 It automatically flags insufficient predictor-complete occurrences, an
 all-missing suitability raster, and a missing or non-finite threshold.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+th <- data.frame(species = "A", Thres_95 = 0.5)
+assess_projection_status(r, th, "A")
+}

@@ -61,3 +61,8 @@ A taxonomic data frame with \code{species}, \code{genus}, and \code{family} is r
 especially for bees, butterflies, and species absent from a megatree.
 Species names are converted to the underscore format required by \code{rtrees}.
 }
+\examples{
+if (interactive() && requireNamespace("rtrees", quietly = TRUE)) {
+  build_rtrees_tree(c("Quercus robur", "Fagus sylvatica"), "plant")
+}
+}

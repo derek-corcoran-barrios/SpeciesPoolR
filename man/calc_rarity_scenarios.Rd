@@ -25,3 +25,10 @@ Applies \code{\link[=calc_rarity_raster]{calc_rarity_raster()}} to every member 
 weights are calibrated from real occurrence counts, not from any one
 scenario.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+scenarios <- terra::sprc(list(a = r, b = r))
+counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+calc_rarity_scenarios(scenarios, calc_rarity_weight(counts), c("a", "b"))
+}

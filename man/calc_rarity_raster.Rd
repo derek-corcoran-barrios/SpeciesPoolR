@@ -24,3 +24,9 @@ presence/absence stack, rather than the pre-\code{geotargets} version's
 per-land-use-category loop over a long-format table -- same underlying
 calculation, done directly on the raster.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+counts <- data.frame(species = c("A", "B", "C"), N = c(2, 5, 10))
+calc_rarity_raster(r, calc_rarity_weight(counts))
+}

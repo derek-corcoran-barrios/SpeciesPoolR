@@ -23,3 +23,8 @@ wherever every input layer was \code{NA}.
 Sums a multi-layer binary presence/absence stack across species, cell by
 cell.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+calc_richness(r)
+}

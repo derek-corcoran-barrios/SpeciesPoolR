@@ -20,3 +20,12 @@ Applies \code{\link[=mask_suitability_stack]{mask_suitability_stack()}} to every
 \code{SpatRasterCollection} (e.g. \code{\link[=PredictScenarios]{PredictScenarios()}}'s output), reusing the
 same \code{buffer} for each -- buffers don't change per scenario.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+obs <- data.frame(species = "A", genus = "A", family = "F",
+                  decimalLongitude = c(10, 11, 10, 11),
+                  decimalLatitude = c(55, 55, 56, 56))
+scenarios <- terra::sprc(list(a = r, b = r))
+mask_suitability_scenarios(scenarios, list(make_buffer(obs)))
+}

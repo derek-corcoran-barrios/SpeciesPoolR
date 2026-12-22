@@ -24,3 +24,10 @@ Applies \code{\link[=calc_pd_raster]{calc_pd_raster()}} to every member of a sce
 \code{SpatRasterCollection}, reusing the same tree for each -- the
 phylogeny doesn't depend on land use.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+scenarios <- terra::sprc(list(a = r, b = r))
+calc_pd_scenarios(scenarios, list(scenario.3 = tree), c("a", "b"))
+}

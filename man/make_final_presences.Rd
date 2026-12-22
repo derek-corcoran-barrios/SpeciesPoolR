@@ -19,3 +19,10 @@ A data table with the filtered species presences. The returned data table includ
 \description{
 This function takes a long-format land-use table, a buffer data frame of species presences, and a lookup table to determine which species can thrive in which habitats. It filters the species presences to include only those cells that are both within the species' buffer zones and have suitable habitats according to the lookup table.
 }
+\examples{
+make_final_presences(
+  data.frame(cell = 1:2, Habitat = c("forest", "meadow")),
+  data.frame(cell = 1:2, species = "A"),
+  data.frame(species = "A", Landuse = "meadow")
+)
+}

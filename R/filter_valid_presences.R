@@ -8,9 +8,14 @@
 #'
 #' @return A list of cleaned, non-empty presence data frames.
 #'
-#' @importFrom dplyr between distinct filter
+#' @importFrom dplyr distinct filter
 #' @importFrom purrr keep map
 #' @export
+#' @examples
+#' obs <- data.frame(species = "A", genus = "A", family = "F",
+#'                   decimalLongitude = c(10, 11, 10, 11),
+#'                   decimalLatitude = c(55, 55, 56, 56))
+#' filter_valid_presences(rbind(obs, obs))
 filter_valid_presences <- function(x) {
   species <- decimalLongitude <- decimalLatitude <- NULL
 
@@ -43,8 +48,8 @@ filter_valid_presences <- function(x) {
           nzchar(species),
           is.finite(decimalLongitude),
           is.finite(decimalLatitude),
-          between(decimalLongitude, -180, 180),
-          between(decimalLatitude, -90, 90)
+          dplyr::between(decimalLongitude, -180, 180),
+          dplyr::between(decimalLatitude, -90, 90)
         ) |>
         distinct(
           species,

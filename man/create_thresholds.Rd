@@ -26,3 +26,11 @@ predicted suitability raster, evaluated at its own known occurrence
 points -- no re-sampling of the environmental stack needed, since the
 suitability raster already encodes the model.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+obs <- data.frame(species = "A", genus = "A", family = "F",
+                  decimalLongitude = c(10, 11, 10, 11),
+                  decimalLatitude = c(55, 55, 56, 56))
+create_thresholds(r, obs)
+}

@@ -27,3 +27,7 @@ underscores. Terminal stars added by \code{rtrees} to mark grafts are ignored
 during matching. When available, the original \code{rtrees} graft-status text is
 included without using it as a substitute for an actual tip match.
 }
+\examples{
+tree <- ape::read.tree(text = "((A:1,B:1):1,C:2);")
+audit_tree_coverage(c("A", "C", "D"), tree)
+}

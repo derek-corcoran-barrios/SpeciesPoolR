@@ -20,6 +20,6 @@ This function takes the path to a raster file containing land-use suitability va
 HabSut <- system.file("ex/HabSut.tif", package = "SpeciesPoolR")
 
 # Use the function to generate and transform the land-use suitability table
-generate_long_landuse_table(path = HabSut)
+head(generate_long_landuse_table(path = HabSut))
 
 }

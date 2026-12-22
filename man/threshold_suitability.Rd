@@ -27,3 +27,9 @@ presence/absence. Works on a single-species layer or a multi-species
 stack alike -- matches thresholds to layers by name, so \code{Model}'s layer
 names must be species names, matching \code{Thresholds$species}.
 }
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+th <- data.frame(species = "A", Thres_95 = 0.5)
+threshold_suitability(r, th)
+}

@@ -50,3 +50,15 @@ the range size of species \eqn{i} is
 where \eqn{B_{ij}} is binary presence and \eqn{a_j} is cell area in square
 kilometres. The corresponding weight is \eqn{w_i = 1 / A_i}.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+names(r) <- c("A", "B", "C")
+paths <- stats::setNames(rep(NA_character_, 3), names(r))
+for (i in 1:3) {
+  paths[i] <- tempfile(fileext = ".tif")
+  terra::writeRaster(terra::subset(r, i), paths[i])
+}
+out <- tempfile(fileext = ".tif")
+calc_range_weights_files(paths, r, unit = "cells", verbose = FALSE)
+unlink(c(paths, out))
+}

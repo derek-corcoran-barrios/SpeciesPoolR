@@ -37,3 +37,6 @@ invertebrates -- is excluded here, since \code{rtrees} has no megatree for
 them yet. For a typical multi-taxon species list, that excluded set is
 usually most of the list by species count, not a minority.
 }
+\examples{
+rtrees_supported_filter()
+}

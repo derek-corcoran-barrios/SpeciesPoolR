@@ -43,6 +43,10 @@
 #' @importFrom terra global cellSize
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' calc_range_weights(r, unit = "cells")
 calc_range_weights <- function(Binary, unit = c("cells", "km2")) {
   unit <- match.arg(unit)
 
@@ -131,6 +135,10 @@ calc_range_weights <- function(Binary, unit = c("cells", "km2")) {
 #' @importFrom terra app allNA ifel nlyr
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' calc_range_rarity(r, calc_range_weights(r))
 calc_range_rarity <- function(
     Binary,
     Weights,
@@ -222,6 +230,11 @@ calc_range_rarity <- function(
 #' @importFrom purrr map2
 #'
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' scenarios <- terra::sprc(list(a = r, b = r))
+#' calc_range_rarity_scenarios(scenarios, calc_range_weights(r), c("a", "b"))
 calc_range_rarity_scenarios <- function(
     Binary_scenarios,
     Weights,
@@ -247,5 +260,5 @@ calc_range_rarity_scenarios <- function(
     }
   )
 
-  terra::rast(results)
+  terra::rast(unname(results))
 }

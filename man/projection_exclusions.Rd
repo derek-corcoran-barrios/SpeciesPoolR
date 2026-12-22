@@ -26,3 +26,7 @@ is the automatic replacement for maintaining a hard-coded blacklist.
 Unresolved statuses such as \code{"prediction_error"} and
 \code{"projection_missing"} are deliberately not converted to exclusions.
 }
+\examples{
+record <- projection_status_record("A", "current", "model_failed")
+projection_exclusions(record)
+}

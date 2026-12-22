@@ -5,7 +5,7 @@
 #' workflows where combining every species into one `SpatRaster` would use too
 #' much memory.
 #'
-#' @name range_rarity_files
+#' @noRd
 NULL
 
 .range_rarity_assert_scalar_character <- function(x, argument) {
@@ -243,6 +243,17 @@ NULL
 #'   `range_unit`, and `binary_path`. A species with no occupied baseline cells
 #'   receives weight zero.
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' paths <- stats::setNames(rep(NA_character_, 3), names(r))
+#' for (i in 1:3) {
+#'   paths[i] <- tempfile(fileext = ".tif")
+#'   terra::writeRaster(terra::subset(r, i), paths[i])
+#' }
+#' out <- tempfile(fileext = ".tif")
+#' calc_range_weights_files(paths, r, unit = "cells", verbose = FALSE)
+#' unlink(c(paths, out))
 calc_range_weights_files <- function(
     paths,
     template,
@@ -358,6 +369,18 @@ calc_range_weights_files <- function(
 #'
 #' @return A file-backed, single-layer `terra::SpatRaster`.
 #' @export
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 2, nlyrs = 3, vals = c(1, 1, 1, 0, 0, 1))
+#' names(r) <- c("A", "B", "C")
+#' paths <- stats::setNames(rep(NA_character_, 3), names(r))
+#' for (i in 1:3) {
+#'   paths[i] <- tempfile(fileext = ".tif")
+#'   terra::writeRaster(terra::subset(r, i), paths[i])
+#' }
+#' out <- tempfile(fileext = ".tif")
+#' w <- calc_range_weights_files(paths, r, unit = "cells", verbose = FALSE)
+#' calc_range_rarity_files(paths, w, r, out, verbose = FALSE)
+#' unlink(c(paths, out))
 calc_range_rarity_files <- function(
     paths,
     Weights,
@@ -403,9 +426,10 @@ calc_range_rarity_files <- function(
   domain <- .range_rarity_domain(template)
   dir.create(dirname(filename), recursive = TRUE, showWarnings = FALSE)
 
-  temporary_files <- character()
+  scratch <- new.env(parent = emptyenv())
+  scratch$files <- character()
   on.exit({
-    existing <- temporary_files[file.exists(temporary_files)]
+    existing <- scratch$files[file.exists(scratch$files)]
     if (length(existing) > 0L) {
       unlink(existing, force = TRUE)
     }
@@ -434,7 +458,7 @@ calc_range_rarity_files <- function(
     aligned_temporary <- aligned_temporary[
       !is.na(aligned_temporary) & nzchar(aligned_temporary)
     ]
-    temporary_files <<- c(temporary_files, aligned_temporary)
+    scratch$files <- c(scratch$files, aligned_temporary)
 
     weighted_layers <- Map(
       function(x, weight) x$raster * as.numeric(weight),
@@ -451,7 +475,7 @@ calc_range_rarity_files <- function(
       pattern = "SpeciesPoolR_range_rarity_level_1_",
       fileext = ".tif"
     )
-    temporary_files <<- c(temporary_files, partial_path)
+    scratch$files <- c(scratch$files, partial_path)
 
     partial <- terra::app(
       weighted_stack,
@@ -471,7 +495,7 @@ calc_range_rarity_files <- function(
     if (length(existing_aligned) > 0L) {
       unlink(existing_aligned, force = TRUE)
     }
-    temporary_files <<- setdiff(temporary_files, aligned_temporary)
+    scratch$files <- setdiff(scratch$files, aligned_temporary)
 
     if (isTRUE(verbose)) {
       message(
@@ -505,7 +529,7 @@ calc_range_rarity_files <- function(
         ),
         fileext = ".tif"
       )
-      temporary_files <<- c(temporary_files, partial_path)
+      scratch$files <- c(scratch$files, partial_path)
 
       partial <- terra::app(
         terra::rast(group_paths),
@@ -528,7 +552,7 @@ calc_range_rarity_files <- function(
     if (length(existing_obsolete) > 0L) {
       unlink(existing_obsolete, force = TRUE)
     }
-    temporary_files <- setdiff(temporary_files, obsolete)
+    scratch$files <- setdiff(scratch$files, obsolete)
     current_level <- next_level
 
     if (isTRUE(verbose)) {
@@ -564,11 +588,11 @@ calc_range_rarity_files <- function(
 
   rm(total, result, domain)
   invisible(gc())
-  existing <- temporary_files[file.exists(temporary_files)]
+  existing <- scratch$files[file.exists(scratch$files)]
   if (length(existing) > 0L) {
     unlink(existing, force = TRUE)
   }
-  temporary_files <- character()
+  scratch$files <- character()
 
   out
 }

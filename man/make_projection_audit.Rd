@@ -41,3 +41,8 @@ Status markers take precedence over inferred outcomes. Without markers, a
 summary row is treated as \code{"projected"}; a missing row from a successful
 model is treated as the unresolved status \code{"projection_missing"}.
 }
+\examples{
+models <- data.frame(species = "A", model_ok = TRUE)
+summary <- data.frame(species = "A", scenario = "current", binary_path = "a.tif")
+make_projection_audit("A", models, current_summary = summary)
+}

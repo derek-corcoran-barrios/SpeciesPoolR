@@ -12,10 +12,15 @@ write_cog(SpatRaster, Name)
 \item{Name}{Output file path, including the \code{.tif} extension.}
 }
 \value{
-Invisibly, the file path (from \code{terra::writeRaster()}).
+Invisibly, a file-backed \code{SpatRaster}.
 }
 \description{
-Writes a \code{SpatRaster} as a Cloud-Optimized GeoTIFF. Unchanged from the
-pre-\code{geotargets} version -- purely I/O, nothing here depended on the
-old data.table workflow.
+Writes a \code{SpatRaster} using GDAL's Cloud Optimized GeoTIFF driver.
+}
+\examples{
+r <- terra::rast(nrows = 2, ncols = 2, vals = c(1, 0, 1, 1))
+names(r) <- "A"
+f <- tempfile(fileext = ".tif")
+write_cog(r, f)
+unlink(f)
 }

@@ -41,9 +41,8 @@ template later (e.g. if the land-use raster resolution, extent, or CRS
 changes) without repeating the buffering step.
 }
 \examples{
-\dontrun{
-# Assuming Presences contains species occurrence data
-buffer_vect <- make_buffer_rasterized(Presences, dist = 500)
-}
-
+obs <- data.frame(species = "A", genus = "A", family = "F",
+                  decimalLongitude = c(10, 11, 10, 11),
+                  decimalLatitude = c(55, 55, 56, 56))
+make_buffer(obs, dist = 500)
 }

@@ -5,13 +5,19 @@
 \alias{Richness_PD}
 \title{Species Richness and Phylogenetic Diversity Data}
 \format{
-A data.table and data.frame with 26,433 rows and 4 variables:
+A data frame with 26,433 rows and 4 variables:
 \describe{
 \item{PD}{Numeric. The Phylogenetic Diversity calculated with the \code{picante} R package.}
 \item{SR}{Integer. The Species Richness calculated with the \code{picante} R package.}
-\item{cell}{Integer. The cell index in the raster.}
+\item{cell}{Numeric. The cell index in the raster.}
 \item{Landuse}{Character. The type of land use associated with the cell (e.g., "ForestDryPoor").}
 }
+}
+\source{
+Derek Corcoran, SpeciesPoolR repository,
+\code{data-raw/Richness_PD.csv} and its preparation script (MIT licence).
+Cell identifiers are stored as doubles to preserve values above
+the 32-bit integer limit. Use \code{cell} to join the two example tables.
 }
 \usage{
 Richness_PD
@@ -20,9 +26,7 @@ Richness_PD
 A dataset containing species richness and phylogenetic diversity results along with associated land use information.
 }
 \examples{
-\dontrun{
   data(Richness_PD)
   head(Richness_PD)
-}
 }
 \keyword{datasets}
