@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/derek-corcoran-barrios/SpeciesPoolR/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/derek-corcoran-barrios/SpeciesPoolR/blob/main/DESCRIPTION)
 
 Corcoran D (2026). *SpeciesPoolR: Creates Species Pools For Potential
 Habitats*. R package version 1.0.0,

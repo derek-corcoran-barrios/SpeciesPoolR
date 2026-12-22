@@ -70,8 +70,8 @@ species is returned.
 # \donttest{
 Presences <- GetOccs(Species = c("Abies concolor", "Canis lupus"), WriteFile = FALSE)
 #> Starting species 1
-#> 1 of 2 ready! 2026-08-17 11:22:59.118313
+#> 1 of 2 ready! 2026-12-22 08:40:25.644882
 #> Starting species 2
-#> 2 of 2 ready! 2026-08-17 11:23:15.824548
+#> 2 of 2 ready! 2026-12-22 08:41:01.644495
 # }
 ```

@@ -53,6 +53,7 @@ DF <- data.frame(decimalLongitude =
 
 Convex_20(DF, lon = "decimalLongitude", lat = "decimalLatitude",
 proj = "+proj=longlat +datum=WGS84 +no_defs")
+#> Warning: [convHull] method is deprecated, please use 'hull(type='convex')'
 #> class       : SpatVector
 #> geometry    : polygons
 #> dimensions  : 1, 0  (geometries, attributes)
