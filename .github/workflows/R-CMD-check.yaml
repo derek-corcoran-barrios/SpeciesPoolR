@@ -43,6 +43,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
+          # Include test and vignette packages but omit optional Enhances.
+          dependencies: 'c("Depends", "Imports", "LinkingTo", "Suggests")'
           extra-packages: any::rcmdcheck
           needs: check
 
