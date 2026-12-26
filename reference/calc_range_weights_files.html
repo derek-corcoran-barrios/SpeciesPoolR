@@ -23,6 +23,7 @@ cells-by-species raster stack."><meta property="og:image" content="https://derek
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/how_to_use.html">How to use SpeciesPoolR</a></li>
+    <li><a class="dropdown-item" href="../articles/multi-group.html">From several species to a regional species pool</a></li>
     <li><a class="dropdown-item" href="../articles/prioritisation.html">Prioritise habitat restoration with SQLite species pools</a></li>
     <li><a class="dropdown-item" href="../articles/simple-sdm.html">Fit and map a simple species distribution model</a></li>
   </ul></li>
@@ -118,9 +119,9 @@ kilometres. The corresponding weight is \(w_i = 1 / A_i\).</p>
 <span class="r-in"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".tif"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">calc_range_weights_files</span><span class="op">(</span><span class="va">paths</span>, <span class="va">r</span>, unit <span class="op">=</span> <span class="st">"cells"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   species range_size weight range_unit                          binary_path</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       A          2    0.5      cells /tmp/Rtmpd5ysRk/file1e7b6613baff.tif</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2       B          1    1.0      cells /tmp/Rtmpd5ysRk/file1e7b39e896a9.tif</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3       C          1    1.0      cells /tmp/Rtmpd5ysRk/file1e7b32051e29.tif</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       A          2    0.5      cells  /tmp/RtmpWCzVVo/file1e94b3cea00.tif</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       B          1    1.0      cells /tmp/RtmpWCzVVo/file1e942be8ed13.tif</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       C          1    1.0      cells /tmp/RtmpWCzVVo/file1e944f1af43d.tif</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">paths</span>, <span class="va">out</span><span class="op">)</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>

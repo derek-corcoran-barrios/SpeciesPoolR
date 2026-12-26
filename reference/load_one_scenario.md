@@ -55,7 +55,7 @@ load_one_scenario(f)
 #> resolution  : 180, 90  (x, y)
 #> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
-#> source      : file1e7b1d13c1e0.tif
+#> source      : file1e9436e8e14c.tif
 #> name        : A
 #> min value   : 0
 #> max value   : 1

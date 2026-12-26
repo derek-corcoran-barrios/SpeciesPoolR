@@ -21,6 +21,10 @@ After installation, open the guide that fits your question.
 
 - [`vignette("simple-sdm", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/simple-sdm.md)
   fits one species offline, maps suitability and compares three cutoffs.
+- [`vignette("multi-group", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/multi-group.md)
+  fits four species, evaluates held-out spatial blocks and queries a
+  shared SQLite pool. It includes optional local CSV and live GBIF
+  examples.
 - [`vignette("prioritisation", package = "SpeciesPoolR")`](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/prioritisation.md)
   uses one SQLite index to compare richness, species representation and
   turnover across restoration plans.
@@ -30,7 +34,7 @@ After installation, open the guide that fits your question.
 
 ## Installation
 
-Install the package and its three vignettes from the main branch:
+Install the package and its four vignettes from the main branch:
 
 ``` r
 
@@ -732,6 +736,8 @@ Corridors.” *Ecological Indicators*, ahead of print.
 
 - [How to use
   SpeciesPoolR](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/how_to_use.md):
+- [From several species to a regional species
+  pool](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/multi-group.md):
 - [Prioritise habitat restoration with SQLite species
   pools](https://derek-corcoran-barrios.github.io/SpeciesPoolR/articles/prioritisation.md):
 - [Fit and map a simple species distribution

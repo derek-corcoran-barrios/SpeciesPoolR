@@ -119,7 +119,7 @@ calc_pd_files(paths, tree, r, out, verbose = FALSE)
 #> resolution  : 180, 180  (x, y)
 #> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
-#> source      : file1e7b657eba04.tif
+#> source      : file1e943b1412ad.tif
 #> name        : PD
 #> min value   :  2
 #> max value   :  4

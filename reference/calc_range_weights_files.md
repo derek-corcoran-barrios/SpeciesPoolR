@@ -78,8 +78,8 @@ for (i in 1:3) {
 out <- tempfile(fileext = ".tif")
 calc_range_weights_files(paths, r, unit = "cells", verbose = FALSE)
 #>   species range_size weight range_unit                          binary_path
-#> 1       A          2    0.5      cells /tmp/Rtmpd5ysRk/file1e7b6613baff.tif
-#> 2       B          1    1.0      cells /tmp/Rtmpd5ysRk/file1e7b39e896a9.tif
-#> 3       C          1    1.0      cells /tmp/Rtmpd5ysRk/file1e7b32051e29.tif
+#> 1       A          2    0.5      cells  /tmp/RtmpWCzVVo/file1e94b3cea00.tif
+#> 2       B          1    1.0      cells /tmp/RtmpWCzVVo/file1e942be8ed13.tif
+#> 3       C          1    1.0      cells /tmp/RtmpWCzVVo/file1e944f1af43d.tif
 unlink(c(paths, out))
 ```

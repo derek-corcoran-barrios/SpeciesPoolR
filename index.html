@@ -36,6 +36,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/how_to_use.html">How to use SpeciesPoolR</a></li>
+    <li><a class="dropdown-item" href="articles/multi-group.html">From several species to a regional species pool</a></li>
     <li><a class="dropdown-item" href="articles/prioritisation.html">Prioritise habitat restoration with SQLite species pools</a></li>
     <li><a class="dropdown-item" href="articles/simple-sdm.html">Fit and map a simple species distribution model</a></li>
   </ul>
@@ -78,6 +79,8 @@
 <li>
 <code><a href="articles/simple-sdm.html">vignette("simple-sdm", package = "SpeciesPoolR")</a></code> fits one species offline, maps suitability and compares three cutoffs.</li>
 <li>
+<code><a href="articles/multi-group.html">vignette("multi-group", package = "SpeciesPoolR")</a></code> fits four species, evaluates held-out spatial blocks and queries a shared SQLite pool. It includes optional local CSV and live GBIF examples.</li>
+<li>
 <code><a href="articles/prioritisation.html">vignette("prioritisation", package = "SpeciesPoolR")</a></code> uses one SQLite index to compare richness, species representation and turnover across restoration plans.</li>
 <li>
 <code><a href="articles/how_to_use.html">vignette("how_to_use", package = "SpeciesPoolR")</a></code> walks through the multi-species workflow, projection audits and diversity metrics.</li>
@@ -86,7 +89,7 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the package and its three vignettes from the main branch:</p>
+<p>Install the package and its four vignettes from the main branch:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span></span>
