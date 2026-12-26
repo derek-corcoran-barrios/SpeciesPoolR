@@ -30,6 +30,9 @@ After installation, open the guide that fits your question.
 
 - `vignette("simple-sdm", package = "SpeciesPoolR")` fits one species
   offline, maps suitability and compares three cutoffs.
+- `vignette("multi-group", package = "SpeciesPoolR")` fits four species,
+  evaluates held-out spatial blocks and queries a shared SQLite pool. It
+  includes optional local CSV and live GBIF examples.
 - `vignette("prioritisation", package = "SpeciesPoolR")` uses one SQLite
   index to compare richness, species representation and turnover across
   restoration plans.
@@ -38,7 +41,7 @@ After installation, open the guide that fits your question.
 
 ## Installation
 
-Install the package and its three vignettes from the main branch:
+Install the package and its four vignettes from the main branch:
 
 ``` r
 install.packages("remotes")
